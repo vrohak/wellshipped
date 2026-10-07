@@ -12,7 +12,7 @@ a plan and may say `pr`, which sets the plan's Delivery to `pr`: the report then
 request instead of a page. Use the named plan, or the only plan with Status `approved`. Without one, stop and point the
 user at `/planning`. A plan that already has a Base was started before: resume where the plan
 file and the branch show the work stopped, starting with Answers when Waiting for you has
-answered items. Seats follow `~/.claude/pstack/models.md`.
+answered items. Seats follow `~/.claude/models/roles.md`.
 
 Keep the plan file current as you go: it carries the work across context compaction, and the
 triage seat and the report read it.

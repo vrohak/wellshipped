@@ -34,7 +34,7 @@ Write one clear paragraph. If you're unsure about the intent, ask the user befor
 
 ## Step 3, Spawn Reviewers
 
-Launch all reviewers in a single message. Read `~/.claude/pstack/models.md` and start one read-only seat per `interrogate reviewers` entry, labeled Reviewer A, B, and so on.
+Launch all reviewers in a single message. Read `~/.claude/models/roles.md` and start one read-only seat per `interrogate reviewers` entry, labeled Reviewer A, B, and so on.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

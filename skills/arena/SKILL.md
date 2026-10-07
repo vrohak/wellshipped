@@ -25,12 +25,12 @@ The N candidates will receive the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. The rubric is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners. Read `~/.claude/pstack/models.md` and use its `arena runners` role, one seat per entry. Spawn more when the arena covers multiple design directions. Same model N times when the work is generation-bound rather than judgment-sensitive.
-4. Assign output paths. Each candidate writes to its own location, never a shared one: a git worktree for code, otherwise its own directory in the scratchpad. A GPT candidate's location must be under the scratchpad, because its work is a throwaway proposal (`models.md`).
+3. Pick the runners. Read `~/.claude/models/roles.md` and use its `arena runners` role, one seat per entry. Spawn more when the arena covers multiple design directions. Same model N times when the work is generation-bound rather than judgment-sensitive.
+4. Assign output paths. Each candidate writes to its own location, never a shared one: a git worktree for code, otherwise its own directory in the scratchpad. A GPT candidate's location must be under the scratchpad, because its work is a throwaway proposal (`roles.md`).
 
 ## Phase B: Fan out
 
-Start all N seats in one message, as `models.md` describes, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale.
+Start all N seats in one message, as `roles.md` describes, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale.
 
 Each rationale names the alternatives the candidate considered and what it rejected.
 
@@ -38,7 +38,7 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one read-only judge seat on the `arena cross-judge` role in `models.md`. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
+After all Phase B candidates complete, spawn one read-only judge seat on the `arena cross-judge` role in `roles.md`. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
 
 ## Phase D: Pick a base
 

@@ -1,0 +1,47 @@
+# Model roles
+
+Skills that start seats look up their models here. Change a role on its line and every skill follows.
+
+| Role | Seats |
+|---|---|
+| arena runners | Opus, GPT |
+| arena cross-judge | GPT |
+| interrogate reviewers | Opus, GPT |
+| how explorer | GPT |
+| how explainer | Opus |
+| swarm workers | Opus |
+| ultracheck fact-checkers | Opus, GPT |
+| ultracheck scout | Opus |
+| implement writers | Opus |
+| implement checkers | Opus |
+| ship triage | Opus |
+| ship verifier | Opus |
+
+A panel role (arena runners, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena.
+
+## Fanning out
+
+Fan out with subagents: Opus seats through the Agent tool and GPT seats through `codex-run.sh`, as below. Start every seat of a fan-out in one message so they run in parallel. Keep a fan-out under 15 seats; with more items than that, give each seat a group of items.
+
+## Only Opus implements
+
+GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory that is deleted afterwards. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
+
+A role that writes permanent changes, such as swarm workers that edit code, must be Opus.
+
+## Running a seat
+
+A seat sees nothing of the current conversation. Its prompt carries everything it needs.
+
+**Opus.** Use the Agent tool with `subagent_type: general-purpose` and `model: opus`. Tell a read-only seat in its prompt that it must not edit files. Give a seat that writes code `isolation: "worktree"`.
+
+**GPT.** Start GPT seats only through `codex-run.sh`. Write the prompt to a file in the scratchpad, then run it with the Bash tool and `run_in_background: true`:
+
+```bash
+bash ~/.claude/models/codex-run.sh <read-only|scratch> <workdir> <prompt-file> <output-file>
+```
+
+- `read-only` reads and runs commands in `<workdir>`, usually the project, and cannot write anywhere.
+- `scratch` can write only inside `<workdir>`, which must be under the scratchpad or another temp directory. It can still read the project by its path. For a prototype that needs the project's files, create a worktree there with `git worktree add`, and remove it with `git worktree remove` when done.
+
+When the background command finishes, read `<output-file>`. The model and reasoning effort are set in `codex-run.sh`. If a GPT seat fails, or its answer says it could not read the files, run that seat on Opus and say so in the report.

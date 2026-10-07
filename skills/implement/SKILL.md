@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Build from the plan file `.claude/work/<task>/plan.md` (format:
 `~/.claude/skills/planning/plan-template.md`), or from the request in the conversation when
-there is none. Seats follow `~/.claude/pstack/models.md`.
+there is none. Seats follow `~/.claude/models/roles.md`.
 
 When a decision comes up that the plan doesn't settle, follow the Questions section of
 `~/.claude/skills/ship/SKILL.md` if ship is running this skill; otherwise ask the user.

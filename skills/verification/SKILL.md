@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Verification
 
-Start one seat on the `ship verifier` role (`~/.claude/pstack/models.md`). It must not edit
+Start one seat on the `ship verifier` role (`~/.claude/models/roles.md`). It must not edit
 tracked files. Probes and evidence go where the project's verification skill puts them, in paths
 git ignores, otherwise in a scratch directory. Its prompt carries the change's
 intent and acceptance criteria (the plan file, if there is one), the diff range, the repo path
