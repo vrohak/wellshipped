@@ -72,8 +72,9 @@ Fix: the recommended fix and its complexity cost; a cheaper alternative if one e
 
 **Noted**: one line each, with the reason.
 
-**Out of scope**: each with what goes wrong and a recommendation: fix now, make it a separate
-task or leave it.
+**Out of scope**: each with what goes wrong and a recommendation, file it as an issue or leave
+it, with the reason. One worth fixing in this change anyway is a scope trade-off: put it under
+Consider.
 
 Omit Dismissed findings, including counts and summaries. If no findings remain, say "No findings
 to report." When a caller asks for the dismissed findings, as ship does to keep reviewers from

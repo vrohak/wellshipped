@@ -17,6 +17,6 @@ skill: it finds the issue the fix resolves and says how the commit references it
 ## Checkpoints
 
 Commits titled `wip(...)` are checkpoints, not history. Before the work leaves the branch, by
-a push, a PR or a request for a final commit, squash them into commits that stand on their own,
-usually one: `git reset --soft` to the commit before the first checkpoint, then commit. Never
-squash past a commit that was pushed.
+a push, a PR, ship's Land or a request for a final commit, squash them into commits that stand
+on their own, usually one: `git reset --soft` to the commit before the first checkpoint, then
+commit. Never squash past a commit that was pushed.

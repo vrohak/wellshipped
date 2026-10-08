@@ -1,6 +1,6 @@
 ---
 name: report
-description: Present finished work for a reader who skims, as a private HTML page, in the chat or, when asked, as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship ends with it.
+description: Present finished work for a reader who skims, as a private HTML page, in the chat or, when asked, as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship runs it.
 disable-model-invocation: true
 ---
 
@@ -31,7 +31,12 @@ for users, what's risky and what they must decide, and they don't know the code.
 3. **Decided for you**, after an autopilot run: each choice, why, and how to undo it.
 4. The project's final-report sections when its instructions define them; otherwise what
    changed, how it was verified, risks and regressions, cleanup and follow-ups.
-5. **Out-of-scope findings**: what goes wrong, in plain words, and the recommendation.
+5. **Out of scope**: the plan's Out of scope work and Out-of-scope findings: what each is or what
+   goes wrong, in plain words.
+6. **Landing**, while ship's Land waits on the user: the proposed commit title and how to land.
+
+Show each item ship can file, in Out of scope or the follow-ups, with what the plan template gives
+it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
 
 ## Page
 
@@ -53,5 +58,6 @@ showing screenshots.
 
 ## In the terminal
 
-After a page or a PR, give the link, the Waiting for you items as a short list, and anything the
-project's instructions say to tell the user in the session.
+After a page or a PR, give the link; then, as a short list, the Waiting for you items, the
+undecided items to file and, while Land waits on the user, the proposed commit title; then
+anything the project's instructions say to tell the user in the session.

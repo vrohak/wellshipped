@@ -28,7 +28,7 @@ item anywhere but In progress, or close an issue except by fixing it. Do the res
   it short and about the problem only: the title names the problem, and the body says what is
   wrong or missing, how it affects people, and the evidence. Never suggest a fix or how to build
   it. Bulky evidence stays in `.claude/work/<task>/`; name the path. Report the issue's link to
-  the user.
+  the user. Under ship, its File section decides which items get filed and when.
 
 ## Moving an item
 

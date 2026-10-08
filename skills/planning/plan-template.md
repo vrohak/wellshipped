@@ -1,13 +1,18 @@
 # Plan file template
 
-The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning` writes it; the
-ship skills read it and keep the lower sections current as they work. Leave a section empty
-rather than deleting it.
+The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning` writes it; ship
+reads it and keeps the lower sections current as it works. Leave a section empty rather than
+deleting it.
+
+Out of scope, Out-of-scope findings and Follow-ups hold the items ship can file as issues. In a
+repo that tracks work in GitHub issues, each item has an id (F1, F2... across the three sections)
+that it keeps, so a new item takes the next number; a recommendation, file or leave, with the
+reason; and once decided, its outcome: the issue's link, or `left`.
 
 ```markdown
 # <Task title>
 
-Status: planning | approved | shipped
+Status: planning | approved | shipped | landed
 Delivery: page | pr | chat
 Pace: full | fast
 Base: <commit ship started from>
@@ -27,6 +32,8 @@ Checkable outcomes: what a user can do or see, and the test or check that proves
 
 ## Out of scope
 
+Work the task leaves out.
+
 ## Waiting for you
 
 Decisions only the user can make. Each has an id (D1, D2...), lettered options with the
@@ -38,7 +45,11 @@ Choices autopilot made: the option taken, why, and what to change to undo it.
 
 ## Out-of-scope findings
 
-Real problems found outside the task: what goes wrong and the recommendation.
+Real problems found outside the task: what goes wrong.
+
+## Follow-ups
+
+Next features or improvements after this change, as the project's instructions define them.
 
 ## Noted findings
 

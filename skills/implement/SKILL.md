@@ -21,9 +21,9 @@ run on the `implement writers` role, each in its own worktree. Commit the work s
 starting them, since a worktree starts from the last commit, and merge their results here.
 
 Update tests and docs with the change, as the project's instructions say. Run the project's
-checks and fix what the change broke. Record a failure the change didn't cause, or a check that
-can't run, under Verification in the plan file with the reason. Never weaken a test to make it
-pass.
+checks and fix what the change broke. In the plan file, record a failure the change didn't cause
+under Out-of-scope findings and a check that can't run under Verification, each with the reason.
+Never weaken a test to make it pass.
 
 ## Check coverage
 

@@ -1,27 +1,38 @@
 ---
 name: ship
-description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Add `fast` for a lighter run reported in the chat. Use for /ship.
+description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request, `fast` runs lighter. Use for /ship.
 disable-model-invocation: true
 ---
 
 # Ship
 
-Take an approved plan, or a task to plan first, to a verified change and a report. Plans live in
-`.claude/work/<task>/plan.md` (format: `~/.claude/skills/planning/plan-template.md`). The
-arguments may name a plan or describe a task, and may say `pr`, which sets the plan's Delivery to
-`pr`: the report then goes into a pull request instead of a page. They may also say `fast`, which
-sets Pace to `fast` (see Fast). A described task, or a named plan still at Status `planning`,
-starts at Plan. Otherwise use the named plan, or the only plan with Status `approved`; without
-one, stop and point the user at `/planning`. A plan that already has a Base was started before:
-resume where the plan file and the branch show the work stopped, starting with Answers when
-Waiting for you has answered items. Seats follow `~/.claude/models/roles.md`.
+Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
+Plans live in `.claude/work/<task>/plan.md` (format: `~/.claude/skills/planning/plan-template.md`).
+Seats follow `~/.claude/models/roles.md`.
 
 Keep the plan file current as you go: it carries the work across context compaction, and the
 triage seat and the report read it.
 
+## Arguments
+
+`/ship [auto] [pr] [fast] [plan or task]`. The options are leading words, in any order. The plan
+or task starts at the first other word, so a task that mentions "fast" or "pr" sets no option.
+
+- `auto` runs in autopilot (see Questions); without it the run is interactive. The mode belongs
+  to this run, not to the plan.
+- `pr` sets the plan's Delivery to `pr`, including a plan this run writes: the report goes into a
+  pull request instead of a page.
+- `fast` sets Pace to `fast` (see Fast).
+
+A described task, or a named plan still at Status `planning`, starts at Plan. Otherwise use the
+named plan, or the only plan with Status `approved`; without one, stop and point the user at
+`/planning`. A plan that already has a Base was started before: resume where the plan file and the
+branch show the work stopped, starting with Answers when Waiting for you has answered items, and
+at Land when the plan is `shipped`.
+
 ## Questions
 
-`/ship` (interactive) and `/ship-autopilot` differ only in this section.
+Interactive and autopilot runs differ in this section, and in what File and Land say about each.
 
 **Interactive**: ask the user as soon as a decision comes up, in the planning skill's question
 format, and continue with the answer. Decisions that come up together go in one round.
@@ -49,8 +60,7 @@ Stop conditions:
   up the core of the task. Leave the plan at Status `planning` and go straight to the report;
   with nothing committed, a `pr` report goes on a page.
 
-In both modes, look up facts instead of asking. Information that needs no decision, such as
-Noted and Out-of-scope findings, goes in the plan file for the report.
+In both modes, look up facts instead of asking.
 
 ## Branch and checkpoints
 
@@ -91,8 +101,9 @@ autopilot, in the report.
 4. **Verify**: follow `~/.claude/skills/verification/SKILL.md`. Triage and handle its issues as
    in the review loop. If that changed code, run the review loop again, then verify what the
    fixes touched. Verification runs at most twice; Act on issues left go under Waiting for you.
-5. **Report**: follow `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when
-   Waiting for you is empty.
+5. **Report**: do what File says comes before the report, then follow
+   `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when Waiting for you is empty.
+6. **File and land**: as File and Land describe.
 
 ## Review loop
 
@@ -105,18 +116,65 @@ Each start of the loop has up to four rounds. A round:
 2. **Triage**: start one read-only seat on the `ship triage` role. It follows
    `~/.claude/skills/triage-findings/SKILL.md` and returns dismissed findings as a separate list.
    Its prompt carries the plan file path, the merged findings, the diff range and the task's
-   scope. It hasn't seen this
-   conversation and didn't write the code, so it judges the code on its merits.
+   scope. It hasn't seen this conversation and didn't write the code, so it judges the code on
+   its merits.
 3. **Record**: add the Noted, Out-of-scope and Dismissed findings to their sections. Consider
    findings are decisions: handle them as in Questions.
 4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
 The loop ends when a round has no Act on finding, or at the review cap.
 
+## File
+
+The items to file are the plan's Out of scope work, Out-of-scope findings and Follow-ups, in a
+repo that tracks work in GitHub issues. Elsewhere the report lists them, and nothing is asked or
+filed. A run that stops before Implement files nothing.
+
+Before the report, write Follow-ups and give every new item an id and a recommendation, as the
+plan template describes. File an item with the issues skill (`~/.claude/skills/issues/SKILL.md`)
+and record its outcome. Only undecided items are asked about or filed.
+
+- **Interactive**: after the report, ask about the undecided items as one multiSelect question,
+  in one round with Land's question. With up to three items, the options are each item, with the
+  recommended ones marked, and "None"; with more, "The recommended ones", "All" and "None", and
+  the user names ids in Other. File the chosen items, mark the rest `left`, and update the
+  report: edit a page or a PR, or reply with the links in the chat.
+- **Autopilot**: file the recommended items before the report, so it links them, except an item
+  that a Waiting for you decision could change, which waits for that answer. The other items stay
+  undecided, and the user can file one by answering, for example, "F3: file".
+
+## Land
+
+Landing puts a `shipped` plan's work on the default branch as one commit.
+
+- **Interactive**: ask "Land as `<title>`?" in one round with File's question: after the report,
+  or right away on a resumed run. The title is a commit title for the whole change, as the commit
+  skill describes.
+- **Autopilot**: land only when the user answers "land". The report gives the proposed title,
+  and the user can also run `/ship <plan>`. A resumed autopilot run on a `shipped` plan says so
+  and stops.
+- **Delivery `pr`**: the user lands by merging the pull request. A run that finds it merged sets
+  Status to `landed`, switches to the default branch, pulls it and deletes `work/<task-slug>`.
+
+To land, squash the checkpoints into one commit with that title, as
+`~/.claude/skills/commit/SKILL.md` describes. If the default branch moved since Base, rebase the
+commit onto it and run the project's checks again. Fast-forward the default branch to the commit,
+switch to it, delete `work/<task-slug>` and set Status to `landed`. When ship started on a branch
+other than the default, the work stays there: landing squashes it and sets Status to `landed`.
+
+Landing stops, keeps the branch and tells the user why on a conflict, on a failing check other
+than a failure the plan records as not caused by the change, or when uncommitted changes that
+aren't the task's are in the way. It never stashes or discards them, and it never pushes: a push
+stays the user's call.
+
 ## Answers
 
-When the user answers Waiting for you items, after the report or on a later run, apply each
-answer: do the work it unblocks, run the review loop on the new commits, verify what changed,
-move the item out of Waiting for you and update the report. With Delivery `pr`, answers also come
-as comments on the PR (`gh pr view <pr> --comments`). Push the follow-up work to the same PR and
-update its body, as `~/.claude/skills/pr/SKILL.md` describes.
+When the user answers after the report or on a later run, apply each answer and update the
+report. For a Waiting for you item, do the work it unblocks, run the review loop on the new
+commits, verify what changed and move the item out of Waiting for you. "F3: file" files that item
+as in File, and "land" lands as in Land. Then handle the items still undecided as in File. When
+Waiting for you is empty, set Status to `shipped` and continue at Land.
+
+With Delivery `pr`, answers also come as comments on the PR (`gh pr view <pr> --comments`). Push
+the follow-up work to the same PR and update its body, as `~/.claude/skills/pr/SKILL.md`
+describes.
