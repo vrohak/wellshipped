@@ -17,6 +17,7 @@ Delivery: page | pr | chat
 Pace: full | fast
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
+PR comments read: <newest pull request comment ship has applied>
 
 ## Goal
 
@@ -45,7 +46,8 @@ Choices autopilot made: the option taken, why, and what to change to undo it.
 
 ## Out-of-scope findings
 
-Real problems found outside the task: what goes wrong.
+Real problems this change leaves unfixed: found outside the task, or declined by the user. What
+goes wrong, and whether it was declined.
 
 ## Follow-ups
 
