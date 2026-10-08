@@ -11,7 +11,8 @@ one. Its README defines the columns, triage and where specs live; read it once p
 section it concerns instead of restating it. Without a board, skip the board steps.
 
 People triage; agents do not. Never set priority, a milestone or another board field, move an
-item anywhere but In progress, or close an issue except by fixing it. Do the rest without asking:
+item anywhere but In progress, or close an issue except by fixing it. Start and finish without
+asking; file only what the user picks:
 
 - **Start:** when a task works on an issue, move it to In progress, following what the README
   says about parent issues.
@@ -21,14 +22,16 @@ item anywhere but In progress, or close an issue except by fixing it. Do the res
   default branch on GitHub. Partial work references it as `Refs #<n>`, which closes nothing.
   Before the issue closes, comment what changed and how it was verified if the commit does not
   say it.
-- **File:** a bug you found, or follow-up work the task's scope left out, becomes an issue. Search
-  first (`gh issue list --state all --search "<words>"`) and comment on a match instead. Create it
-  with `gh issue create --title <title> --body-file <file>`, adding `--type Bug|Task|Feature` when
-  the repo's owner defines issue types and `--parent <n>` when it belongs to a larger issue. Keep
-  it short and about the problem only: the title names the problem, and the body says what is
-  wrong or missing, how it affects people, and the evidence. Never suggest a fix or how to build
-  it. Bulky evidence stays in `.claude/work/<task>/`; name the path. Report the issue's link to
-  the user. Under ship, its File section decides which items get filed and when.
+- **File:** a bug you found, or follow-up work the task's scope left out, can become an issue.
+  Search for each first (`gh issue list --state all --search "<words>"`); a match gets a comment
+  instead of a new issue. Then ask the user which to file, recommending file or leave for each
+  with the reason, and file only those. Under ship, its File section decides which items get
+  filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
+  adding `--type Bug|Task|Feature` when the repo's owner defines issue types and `--parent <n>`
+  when it belongs to a larger issue. Keep it short and about the problem only: the title names
+  the problem, and the body says what is wrong or missing, how it affects people, and the
+  evidence. Never suggest a fix or how to build it. Bulky evidence stays in
+  `.claude/work/<task>/`; name the path. Report each issue's link to the user.
 
 ## Moving an item
 
