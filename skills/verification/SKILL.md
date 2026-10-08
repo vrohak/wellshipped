@@ -25,5 +25,5 @@ and this brief:
 - Report PASS, ISSUES or BLOCKED for each check, with evidence, and list what remains unverified
   and why.
 
-Run on its own, report the results to the user and judge the issues with the project's
-`triage-findings` skill if there is one. Under ship, hand them back to ship.
+Run on its own, report the results to the user and judge the issues with the `triage-findings`
+skill. Under ship, hand them back to ship.

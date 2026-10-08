@@ -26,9 +26,9 @@ The rest of the change, already reviewed. Read it to understand the code above. 
 
 ## Already Judged
 
-These findings were judged and dismissed in an earlier round, with the reason. Do not raise them again unless the code under review changes that reasoning.
+These findings were judged in an earlier round as not real, not worth fixing or outside the change, with the reason. Do not raise them again unless the code under review changes that reasoning.
 
-{DISMISSED_FINDINGS}
+{JUDGED_FINDINGS}
 
 ## Review Rubric
 

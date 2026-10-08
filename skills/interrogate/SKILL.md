@@ -41,7 +41,7 @@ Read `references/reviewer-prompt.md` and fill in the template with:
 2. The diff or file contents
 3. The review rubric from `references/rubric.md`
 4. The code-quality lens from `references/code-quality-review.md`
-5. Already-reviewed context and findings dismissed in earlier rounds, when the caller provides them; otherwise drop those sections
+5. Already-reviewed context and findings judged in earlier rounds, when the caller provides them; otherwise drop those sections
 
 The same filled template goes to all reviewers, so every model applies the code-quality lens.
 
@@ -57,25 +57,9 @@ As results come back, build a unified picture:
 
 ## Step 5, Lead Judgment
 
-You are the lead reviewer, a pragmatic senior engineer, not a neutral aggregator.
-
 When `ship` runs this skill, stop after Step 4 and return the merged findings, each with the reviewers that raised it. Ship's triage seat judges them.
 
-If the project has a `triage-findings` skill, it owns how this project judges findings. Use it for this step and for the findings part of the report. Keep the Intent, Reviewers and Agreement Map sections below, and skip the rest of this step and the four finding sections of the Output Format.
-
-Otherwise, read `references/lead-judgment.md` for the full framework.
-
-Categorize every finding using these buckets:
-
-- **Act on**. Real issues affecting correctness, security, or maintainability given the actual goals. These would block a real PR.
-- **Consider**. Legitimate points, but you're not sure they outweigh the cost of addressing them right now. Worth the user's attention.
-- **Noted**. Technically valid but not actionable. Context-dependent, premature optimization, or low-impact given the current stage.
-- **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
-
-For each finding, include:
-- Which model(s) raised it
-- The category (act on / consider / noted / dismissed)
-- A one-line rationale for the categorization
+Otherwise, judge the merged findings with the `triage-findings` skill.
 
 ## Output Format
 
@@ -87,17 +71,8 @@ Present the verdict in this structure:
 ### Reviewers
 - Reviewer [label]: [model name], [N findings] (one bullet per reviewer)
 
-### Act On
-[Findings that should be addressed. For each: description, which models raised it, why it matters.]
-
-### Consider
-[Findings worth thinking about. For each: description, which models raised it, tradeoff involved.]
-
-### Noted
-[Valid but low-priority. Brief list.]
-
-### Dismissed
-[Rejected findings with brief rationale.]
+### Findings
+[The triage-findings report.]
 
 ### Agreement Map
 [Where did models agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]

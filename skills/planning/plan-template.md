@@ -40,14 +40,13 @@ Choices autopilot made: the option taken, why, and what to change to undo it.
 
 Real problems found outside the task: what goes wrong and the recommendation.
 
-## Not fixed
+## Noted findings
 
 Real findings judged not worth fixing, one line each with the reason.
 
 ## Dismissed findings
 
-Findings judged not real or already fixed, one line each with the reason. Reviewers get this
-list so they don't raise them again.
+Findings judged not real or already fixed, one line each with the reason.
 
 ## Verification
 

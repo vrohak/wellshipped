@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Build an approved plan end to end. Implement, review in rounds until no high or medium findings are left, verify, then report. Asks the user as soon as a decision comes up. Use for /ship.
+description: Build an approved plan end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Use for /ship.
 disable-model-invocation: true
 ---
 
@@ -39,12 +39,12 @@ Stop conditions:
   changes. Interactive: ask whether to commit, stash or leave them. Autopilot: nothing can start,
   so go straight to the report. Unrelated changes in other files just stay out of the
   checkpoints.
-- **Review cap**: the third round of a loop still has a high or medium finding worth fixing. Don't
-  fix it: serious findings that keep coming point to the design. Interactive: ask whether to run
-  more rounds, rethink the design with `/planning` or stop here. Autopilot: go on to verification.
+- **Review cap**: the third round of a loop still has an Act on finding. Don't fix it: serious
+  findings that keep coming point to the design. Interactive: ask whether to run more rounds,
+  rethink the design with `/planning` or stop here. Autopilot: go on to verification.
 
 In both modes, look up facts instead of asking. Information that needs no decision, such as
-out-of-scope findings and findings not worth fixing, goes in the plan file for the report.
+Noted and Out-of-scope findings, goes in the plan file for the report.
 
 ## Branch and checkpoints
 
@@ -59,10 +59,9 @@ checkpoints when the work leaves the branch.
 
 1. **Implement**: follow `~/.claude/skills/implement/SKILL.md`.
 2. **Review loop**, below.
-3. **Verify**: follow `~/.claude/skills/verification/SKILL.md`. Triage its issues as in the
-   review loop and fix the high and medium ones worth fixing. If that changed code, run the
-   review loop again, then verify what the fixes touched. Verification runs at most twice;
-   issues left go under Waiting for you or Not fixed.
+3. **Verify**: follow `~/.claude/skills/verification/SKILL.md`. Triage and handle its issues as
+   in the review loop. If that changed code, run the review loop again, then verify what the
+   fixes touched. Verification runs at most twice; Act on issues left go under Waiting for you.
 4. **Report**: follow `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when
    Waiting for you is empty.
 
@@ -72,19 +71,18 @@ Each start of the loop has up to three rounds. A round:
 
 1. **Review**: follow `~/.claude/skills/interrogate/SKILL.md`. Review the commits after Last
    reviewed, with the diff from Base as context; while Last reviewed is empty, review the diff
-   from Base. The intent is the plan's goal and decisions. Pass the plan's Dismissed findings.
-   Then set Last reviewed to HEAD.
-2. **Triage**: start one read-only seat on the `ship triage` role. It follows the project's
-   `triage-findings` skill. Without one, it follows
-   `~/.claude/skills/interrogate/references/lead-judgment.md` and counts Act on as high or
-   medium and worth fixing, and Consider and Noted as not worth fixing. It returns dismissed
-   findings as a separate list. Its prompt carries the plan file path, the merged findings, the
-   diff range and the task's scope. It hasn't seen this conversation and didn't write the code,
-   so it judges the code on its merits.
-3. **Record**: add the triage results to Dismissed findings, Not fixed and Out-of-scope findings.
-4. **Fix**: fix the high and medium findings worth fixing, run the project's checks and commit.
+   from Base. The intent is the plan's goal and decisions. Pass the plan's Noted, Out-of-scope
+   and Dismissed findings so reviewers don't raise them again. Then set Last reviewed to HEAD.
+2. **Triage**: start one read-only seat on the `ship triage` role. It follows
+   `~/.claude/skills/triage-findings/SKILL.md` and returns dismissed findings as a separate list.
+   Its prompt carries the plan file path, the merged findings, the diff range and the task's
+   scope. It hasn't seen this
+   conversation and didn't write the code, so it judges the code on its merits.
+3. **Record**: add the Noted, Out-of-scope and Dismissed findings to their sections. Consider
+   findings are decisions: handle them as in Questions.
+4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
-The loop ends when a round has no high or medium finding worth fixing, or at the review cap.
+The loop ends when a round has no Act on finding, or at the review cap.
 
 ## Answers
 
