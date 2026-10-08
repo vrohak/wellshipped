@@ -37,7 +37,7 @@ plan is `shipped`.
 Interactive and autopilot runs differ in this section, and in what File and the closing round say
 about each.
 
-**Interactive**: ask the user as soon as a decision comes up, in the planning skill's question
+**Interactive**: ask the user as soon as a decision comes up, in the grilling skill's question
 format, and continue with the answer. Decisions that come up together go in one round.
 
 **Autopilot**: ask nothing until the report.
@@ -151,7 +151,7 @@ an autopilot run delivered its report as a pull request, watch it instead, as Wa
 describes: the user answers there. A PR the user chose with Open a PR is not watched, since they
 are at the terminal.
 
-1. When Waiting for you has items, ask them first, in the planning skill's question format, and
+1. When Waiting for you has items, ask them first, in the grilling skill's question format, and
    apply the answers as in Answers. Ask again about items the answers add, after updating the
    report. An item the user puts off, by answering "later", stays waiting.
 2. Then ask one round, leaving out items that a decision still waiting could change:
