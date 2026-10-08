@@ -7,7 +7,6 @@ rather than deleting it.
 ```markdown
 # <Task title>
 
-Size: small | medium | large
 Status: planning | approved | shipped
 Delivery: page | pr
 Base: <commit ship started from>

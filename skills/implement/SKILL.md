@@ -41,7 +41,7 @@ read-only seats on the `implement checkers` role in one message, one per area:
 - **Docs, specs and comments** that describe the old behavior or restate the new code.
 - **Features** the plan's decisions made redundant.
 
-For a small task, one seat covers every area. Each finding needs `file:line` and evidence, such
+When the change stays in one part of the codebase, one seat covers all four areas. Each finding needs `file:line` and evidence, such
 as a search that finds no remaining references. Check each finding and apply the ones that hold
 up within the task. Removing a user-facing feature is a decision for the user. Record findings
 outside the task under Out-of-scope findings in the plan file.
