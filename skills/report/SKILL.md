@@ -1,6 +1,6 @@
 ---
 name: report
-description: Present finished work for a reader who skims, as a private HTML page, in the chat or, when asked, as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship runs it.
+description: Present finished work for a reader who skims, as a private HTML page or, when asked, in the chat or as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship runs it.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Build the report from the plan file `.claude/work/<task>/plan.md` and the work done. It goes on a
 private HTML page, into a pull request when the plan's Delivery is `pr` or the user asks for a PR,
-or in the chat when Delivery is `chat`.
+or in the chat when the user asks for it there.
 
 ## The reader
 

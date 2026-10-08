@@ -13,8 +13,7 @@ reason; and once decided, its outcome: the issue's link, or `left`.
 # <Task title>
 
 Status: planning | approved | shipped | landed
-Delivery: page | pr | chat
-Pace: full | fast
+Delivery: page | pr
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
 PR comments read: <newest pull request comment ship has applied>

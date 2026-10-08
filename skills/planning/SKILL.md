@@ -37,9 +37,6 @@ approve the plan by choosing how to build it:
   request.
 - **Later**: build in another session with `/ship` and the options in its Arguments.
 
-Unless the change is risky, ask in the same call whether to build it at Pace `full` or `fast`
-(Fast in `~/.claude/skills/ship/SKILL.md`), and set Pace from the answer.
-
 On approval, set Status to `approved`, set Delivery to `pr` for a PR, and follow
-`~/.claude/skills/ship/SKILL.md` here in the chosen mode. When ship runs this skill, its mode,
-pace and Delivery are already chosen: approval continues ship.
+`~/.claude/skills/ship/SKILL.md` here in the chosen mode. When ship runs this skill, its mode and
+Delivery are already chosen: approval continues ship.
