@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request, `fast` runs lighter. Use for /ship.
+description: "[auto] [pr] [fast] [plan or task]. Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request, `fast` runs lighter. Use for /ship."
 disable-model-invocation: true
 ---
 
