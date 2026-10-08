@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Use for /ship.
+description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Add `fast` for a lighter run reported in the chat. Use for /ship.
 disable-model-invocation: true
 ---
 
@@ -9,12 +9,12 @@ disable-model-invocation: true
 Take an approved plan, or a task to plan first, to a verified change and a report. Plans live in
 `.claude/work/<task>/plan.md` (format: `~/.claude/skills/planning/plan-template.md`). The
 arguments may name a plan or describe a task, and may say `pr`, which sets the plan's Delivery to
-`pr`: the report then goes into a pull request instead of a page. A described task, or a named
-plan still at Status `planning`, starts at Plan. Otherwise use the named plan, or the only plan
-with Status `approved`; without one, stop and point the user at `/planning`. A plan that already
-has a Base was started before: resume where the plan file and the branch show the work stopped,
-starting with Answers when Waiting for you has answered items. Seats follow
-`~/.claude/models/roles.md`.
+`pr`: the report then goes into a pull request instead of a page. They may also say `fast`, which
+sets Pace to `fast` (see Fast). A described task, or a named plan still at Status `planning`,
+starts at Plan. Otherwise use the named plan, or the only plan with Status `approved`; without
+one, stop and point the user at `/planning`. A plan that already has a Base was started before:
+resume where the plan file and the branch show the work stopped, starting with Answers when
+Waiting for you has answered items. Seats follow `~/.claude/models/roles.md`.
 
 Keep the plan file current as you go: it carries the work across context compaction, and the
 triage seat and the report read it.
@@ -47,7 +47,7 @@ Stop conditions:
   rethink the design with `/planning` or stop here. Autopilot: go on to verification.
 - **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds
   up the core of the task. Leave the plan at Status `planning` and go straight to the report;
-  with nothing committed, it goes on a page.
+  with nothing committed, a `pr` report goes on a page.
 
 In both modes, look up facts instead of asking. Information that needs no decision, such as
 Noted and Out-of-scope findings, goes in the plan file for the report.
@@ -60,6 +60,26 @@ commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 (`~/.claude/skills/commit/SKILL.md`), so later review rounds see only what changed. Push only to
 deliver a PR when Delivery is `pr`.
+
+## Fast
+
+Pace `fast` is a lighter run for a change that doesn't need every check. It changes these steps,
+in the phases and in Answers:
+
+- **Implement**: skip its Sweep.
+- **Review loop**: one round. Its fixes aren't reviewed again, and the review cap doesn't apply.
+- **Verify**: instead of the verification skill, drive the change's main user path once in this
+  session, with the project's verification skill (`.claude/skills/verify-*`), or else its e2e
+  harness or run instructions. A failed drive is an Act on finding: fix it, run the checks and
+  drive again, at most twice in all; what still fails goes under Waiting for you. A change that
+  isn't user-facing has no drive: the project's checks from Implement cover it.
+- **Report**: in the chat. Set Delivery to `chat` unless it is `pr`.
+
+Record under Verification what fast skipped, so the report says so.
+
+Fast doesn't apply to a risky change, as planning's Check the plan defines it. When the plan or
+the work shows the change is risky, set Pace to `full` and say why: interactive, right away;
+autopilot, in the report.
 
 ## Phases
 

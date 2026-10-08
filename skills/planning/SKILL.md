@@ -29,9 +29,9 @@ Acceptance criteria are what the implementation is checked against, so make each
 
 ## Check the plan
 
-When the change crosses apps or services, or changes stored data, wire formats, crypto, security
-or a product rule, run `~/.claude/skills/ultracheck/SKILL.md` on the plan. Put every decision it
-changes back to the user in the same question format.
+A change is risky when it crosses apps or services, or changes stored data, wire formats, crypto,
+security or a product rule. Run `~/.claude/skills/ultracheck/SKILL.md` on a risky plan. Put every
+decision it changes back to the user in the same question format.
 
 ## Approve
 
@@ -43,6 +43,9 @@ approve the plan by choosing how to build it:
 - **afk**: asks nothing and delivers the report as a pull request.
 - **Later**: build in another session with `/ship`, `/ship-autopilot` or `/afk`.
 
+Unless the change is risky, ask in the same call whether to build it at Pace `full` or `fast`
+(Fast in `~/.claude/skills/ship/SKILL.md`), and set Pace from the answer.
+
 On approval, set Status to `approved` and follow the chosen skill's
-`~/.claude/skills/<skill>/SKILL.md` here. When ship runs this skill, its mode is already chosen:
-approval continues ship.
+`~/.claude/skills/<skill>/SKILL.md` here. When ship runs this skill, its mode and pace are already
+chosen: approval continues ship.

@@ -1,14 +1,14 @@
 ---
 name: report
-description: Present finished work for a reader who skims, as a private HTML page or, when asked, as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship ends with it.
+description: Present finished work for a reader who skims, as a private HTML page, in the chat or, when asked, as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship ends with it.
 disable-model-invocation: true
 ---
 
 # Report
 
 Build the report from the plan file `.claude/work/<task>/plan.md` and the work done. It goes on a
-private HTML page, or into a pull request when the plan's Delivery is `pr` or the user asks for
-a PR.
+private HTML page, into a pull request when the plan's Delivery is `pr` or the user asks for a PR,
+or in the chat when Delivery is `chat`.
 
 ## The reader
 
@@ -45,7 +45,13 @@ The PR body is the report in GitHub Markdown. Open or update the PR with
 stay at the top. If the PR or its screenshots can't be made, for example without a sign-in, a
 remote or a recent enough `gh`, build the page instead and say why.
 
+## Chat
+
+The report is the reply in the terminal, in Markdown, with the same contents in the same order.
+Without `<details>`, keep the technical detail short. Name evidence files by path instead of
+showing screenshots.
+
 ## In the terminal
 
-Give the link, the Waiting for you items as a short list, and anything the project's instructions
-say to tell the user in the session.
+After a page or a PR, give the link, the Waiting for you items as a short list, and anything the
+project's instructions say to tell the user in the session.

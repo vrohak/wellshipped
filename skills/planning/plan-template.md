@@ -8,7 +8,8 @@ rather than deleting it.
 # <Task title>
 
 Status: planning | approved | shipped
-Delivery: page | pr
+Delivery: page | pr | chat
+Pace: full | fast
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
 
