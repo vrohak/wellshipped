@@ -48,4 +48,4 @@ remote or a recent enough `gh`, build the page instead and say why.
 ## In the terminal
 
 Give the link, the Waiting for you items as a short list, and anything the project's instructions
-say to tell the user in the session. After a page, add a suggested commit title.
+say to tell the user in the session.
