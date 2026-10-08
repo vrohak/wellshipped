@@ -72,13 +72,15 @@ The answer isn't part of the body; it's recorded on resolution (see [Work throug
 
 Run `gh` inside the repo, which it infers from the git remote, and pass multi-line bodies through a heredoc or `--body-file`. Write `#<n>` only with a real number: GitHub links any `#<n>` to whatever issue has that number.
 
+The map and its tickets are issues, so the issues skill (`~/.claude/skills/issues/SKILL.md`) applies to them: searching before creating, issue types, the board and what agents may not do there. Two things differ: map and ticket bodies follow this skill's formats instead of its filing rules, and wayfinder closes its own tickets as this skill describes, including as not planned.
+
 - **Labels**: before charting, run `gh label create <label> --force` for `wayfinder:map` and each `wayfinder:<type>`. `gh issue create` fails on a label the repo lacks.
 - **Create the map**: `gh issue create --label wayfinder:map --title <title> --body-file <file>`.
-- **Create a ticket**: `gh issue create --parent <map> --label wayfinder:<type> --title <title> --body-file <file>`.
+- **Create a ticket**: `gh issue create --parent <map> --label wayfinder:<type> --title <title> --body-file <file>`. When the search finds an open issue that already asks the question, make it the ticket instead: `gh issue edit <n> --parent <map> --add-label wayfinder:<type>`.
 - **Wire blocking**: `gh issue edit <ticket> --add-blocked-by <n>,<n>`.
 - **Load the map**: `gh issue view <map> --json title,body,subIssues`.
 - **Find the frontier**: of the map's sub-issues in order, take the first that `gh issue view <n> --json state,assignees,blockedBy` shows as open, unassigned and with no open issue in `blockedBy`.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
+- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write. Then start it on the board as the issues skill describes.
 - **Resolve**: `gh issue comment <n> --body-file <file>`, then `gh issue close <n>`.
 - **Update the map body**: read it again with `gh issue view <map> --json body` right before writing, because other sessions edit it too, then `gh issue edit <map> --body-file <file>`.
 

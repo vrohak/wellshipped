@@ -51,9 +51,9 @@ Noted and Out-of-scope findings, goes in the plan file for the report.
 On the default branch, create `work/<task-slug>`. If the plan has no Base, record the current
 commit as Base.
 
-After each phase, commit the task's changes with a `wip(<phase>): <what it did>` title, so later
-review rounds see only what changed. Push only to deliver a PR when Delivery is `pr`. Squash the
-checkpoints when the work leaves the branch.
+After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
+(`~/.claude/skills/commit/SKILL.md`), so later review rounds see only what changed. Push only to
+deliver a PR when Delivery is `pr`.
 
 ## Phases
 
@@ -89,5 +89,5 @@ The loop ends when a round has no Act on finding, or at the review cap.
 When the user answers Waiting for you items, after the report or on a later run, apply each
 answer: do the work it unblocks, run the review loop on the new commits, verify what changed,
 move the item out of Waiting for you and update the report. With Delivery `pr`, answers also come
-as comments on the PR (`gh pr view <pr> --comments`). Push the follow-up work to the same PR as
-new commits, never rewriting pushed ones, and update its body.
+as comments on the PR (`gh pr view <pr> --comments`). Push the follow-up work to the same PR and
+update its body, as `~/.claude/skills/pr/SKILL.md` describes.

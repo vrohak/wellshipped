@@ -40,20 +40,10 @@ quickstart with intent `other`, and follow the design guidance it returns.
 
 ## Pull request
 
-The PR body is the report in GitHub Markdown.
-
-- **Screenshots.** Reference each in the body by its local path, as `![alt](path)`, and pass the
-  same path to `--attach` on `gh pr create`, or on `gh pr edit` for an update. gh 2.99.0 or newer
-  uploads the files to GitHub and puts their hosted links in place of the paths. When some
-  uploads fail, gh still creates the PR, exits non-zero and prints its URL: add the missing
-  screenshots with `gh pr edit` rather than opening another PR.
-- **Open it** ready for review, even with items waiting, which stay at the top. Use the
-  project's commit skill when it has one, with this body in place of its body template;
-  otherwise review the diff, run the project's checks, push and use `gh pr create`.
-- **End the body** with what merging triggers, read from the repo's CI workflows, such as a
-  deploy, and the model and harness that did the work.
-- If the PR or its screenshots can't be made, for example without `gh` 2.99.0 or newer, a
-  sign-in or a remote, build the page instead and say why.
+The PR body is the report in GitHub Markdown. Open or update the PR with
+`~/.claude/skills/pr/SKILL.md`, using this body, ready for review even with items waiting, which
+stay at the top. If the PR or its screenshots can't be made, for example without a sign-in, a
+remote or a recent enough `gh`, build the page instead and say why.
 
 ## In the terminal
 
