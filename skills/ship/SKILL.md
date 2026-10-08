@@ -1,18 +1,20 @@
 ---
 name: ship
-description: Build an approved plan end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Use for /ship.
+description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, then report. Asks the user as soon as a decision comes up. Use for /ship.
 disable-model-invocation: true
 ---
 
 # Ship
 
-Take an approved plan from `.claude/work/<task>/plan.md` (format:
-`~/.claude/skills/planning/plan-template.md`) to a verified change and a report. The arguments may name
-a plan and may say `pr`, which sets the plan's Delivery to `pr`: the report then goes into a pull
-request instead of a page. Use the named plan, or the only plan with Status `approved`. Without one, stop and point the
-user at `/planning`. A plan that already has a Base was started before: resume where the plan
-file and the branch show the work stopped, starting with Answers when Waiting for you has
-answered items. Seats follow `~/.claude/models/roles.md`.
+Take an approved plan, or a task to plan first, to a verified change and a report. Plans live in
+`.claude/work/<task>/plan.md` (format: `~/.claude/skills/planning/plan-template.md`). The
+arguments may name a plan or describe a task, and may say `pr`, which sets the plan's Delivery to
+`pr`: the report then goes into a pull request instead of a page. A described task, or a named
+plan still at Status `planning`, starts at Plan. Otherwise use the named plan, or the only plan
+with Status `approved`; without one, stop and point the user at `/planning`. A plan that already
+has a Base was started before: resume where the plan file and the branch show the work stopped,
+starting with Answers when Waiting for you has answered items. Seats follow
+`~/.claude/models/roles.md`.
 
 Keep the plan file current as you go: it carries the work across context compaction, and the
 triage seat and the report read it.
@@ -26,12 +28,13 @@ format, and continue with the answer. Decisions that come up together go in one 
 
 **Autopilot**: ask nothing until the report.
 
-- A choice that can be undone and stays inside the plan: take the recommended option and record
-  it under Decided for you.
+- A choice that can be undone and stays inside what the user asked for, a plan they approved or
+  the task they described: take the recommended option and record it under Decided for you.
 - Any other choice, and every stop condition: don't decide. Record it under Waiting for you and
   go on with the work it doesn't block. Never decide on data loss beyond what is authorized, a
-  security or privacy change, a product change the plan doesn't cover, or a conflict with the
+  security or privacy change, a product change the user didn't ask for, or a conflict with the
   project's instructions.
+- A plan this run wrote: approve it yourself unless a Blocking decision stops planning.
 
 Stop conditions:
 
@@ -42,6 +45,9 @@ Stop conditions:
 - **Review cap**: the last round of a loop still has an Act on finding. Don't fix it: serious
   findings that keep coming point to the design. Interactive: ask whether to run more rounds,
   rethink the design with `/planning` or stop here. Autopilot: go on to verification.
+- **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds
+  up the core of the task. Leave the plan at Status `planning` and go straight to the report;
+  with nothing committed, it goes on a page.
 
 In both modes, look up facts instead of asking. Information that needs no decision, such as
 Noted and Out-of-scope findings, goes in the plan file for the report.
@@ -57,12 +63,15 @@ deliver a PR when Delivery is `pr`.
 
 ## Phases
 
-1. **Implement**: follow `~/.claude/skills/implement/SKILL.md`.
-2. **Review loop**, below.
-3. **Verify**: follow `~/.claude/skills/verification/SKILL.md`. Triage and handle its issues as
+1. **Plan**, for a described task or a plan at Status `planning`: follow
+   `~/.claude/skills/planning/SKILL.md`. Its questions and its approval are decisions: handle
+   them as in Questions.
+2. **Implement**: follow `~/.claude/skills/implement/SKILL.md`.
+3. **Review loop**, below.
+4. **Verify**: follow `~/.claude/skills/verification/SKILL.md`. Triage and handle its issues as
    in the review loop. If that changed code, run the review loop again, then verify what the
    fixes touched. Verification runs at most twice; Act on issues left go under Waiting for you.
-4. **Report**: follow `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when
+5. **Report**: follow `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when
    Waiting for you is empty.
 
 ## Review loop

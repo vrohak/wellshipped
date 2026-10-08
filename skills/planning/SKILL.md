@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Planning
 
-Grill the user about the task until every decision is settled, then write the plan file.
+Grill the user about the task until every decision is settled, then write the plan file. When
+ship runs this skill, ship's Questions section decides how each question and the approval are
+handled, so in autopilot the user isn't asked.
 
 ## Grill
 
@@ -34,7 +36,13 @@ changes back to the user in the same question format.
 ## Approve
 
 Show the goal, decisions and acceptance criteria, say whether ultracheck ran, and ask the user to
-approve the plan. On
-approval, set Status to `approved` and point the user at `/ship`, which asks as decisions come
-up, `/ship-autopilot`, which asks nothing until the final report, or `/afk`, which asks nothing
-and delivers the report as a pull request.
+approve the plan by choosing how to build it:
+
+- **ship**: asks as decisions come up.
+- **ship-autopilot**: asks nothing until the final report.
+- **afk**: asks nothing and delivers the report as a pull request.
+- **Later**: build in another session with `/ship`, `/ship-autopilot` or `/afk`.
+
+On approval, set Status to `approved` and follow the chosen skill's
+`~/.claude/skills/<skill>/SKILL.md` here. When ship runs this skill, its mode is already chosen:
+approval continues ship.
