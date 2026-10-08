@@ -6,6 +6,7 @@ Skills that start seats look up their models here. Change a role on its line and
 |---|---|
 | arena runners | Opus, GPT |
 | arena cross-judge | GPT |
+| blast-radius panel | Opus, GPT |
 | interrogate reviewers | Opus, GPT |
 | how explorer | GPT |
 | how explainer | Opus |
@@ -15,9 +16,9 @@ Skills that start seats look up their models here. Change a role on its line and
 | implement writers | Opus |
 | implement checkers | Opus |
 | ship triage | Opus |
-| ship verifier | Opus |
+| verifier | Opus |
 
-A panel role (arena runners, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena.
+A panel role (arena runners, blast-radius panel, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena.
 
 ## Fanning out
 
