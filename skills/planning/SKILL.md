@@ -29,9 +29,9 @@ Acceptance criteria are what the implementation is checked against, so make each
 
 ## Check the plan
 
-A change is risky when it crosses apps or services, or changes stored data, wire formats, crypto,
-security or a product rule. Run `~/.claude/skills/ultracheck/SKILL.md` on a risky plan. Put every
-decision it changes back to the user in the same question format.
+A change is risky when it changes stored data, wire formats, crypto, security or a product rule.
+Run `~/.claude/skills/ultracheck/SKILL.md` on a plan that is risky or crosses apps or services.
+Put every decision it changes back to the user in the same question format.
 
 ## Approve
 
