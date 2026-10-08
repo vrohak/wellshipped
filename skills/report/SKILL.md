@@ -33,7 +33,8 @@ for users, what's risky and what they must decide, and they don't know the code.
    changed, how it was verified, risks and regressions, cleanup and follow-ups.
 5. **Out of scope**: the plan's Out of scope work and Out-of-scope findings: what each is or what
    goes wrong, in plain words.
-6. **Landing**, while ship's Land waits on the user: the proposed commit title and how to land.
+6. **Next step**, while ship's closing round waits on the user: the proposed commit title and the
+   choices that round offers.
 
 Show each item ship can file, in Out of scope or the follow-ups, with what the plan template gives
 it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
@@ -59,5 +60,5 @@ showing screenshots.
 ## In the terminal
 
 After a page or a PR, give the link; then, as a short list, the Waiting for you items, the
-undecided items to file and, while Land waits on the user, the proposed commit title; then
-anything the project's instructions say to tell the user in the session.
+undecided items to file and, while the next step waits on the user, the proposed commit title;
+then anything the project's instructions say to tell the user in the session.
