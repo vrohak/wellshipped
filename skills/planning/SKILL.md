@@ -30,7 +30,6 @@ Once the shape of the change is clear, ask its size, with your proposal recommen
 ## Write the plan
 
 Write the plan file as [plan-template.md](plan-template.md) describes, with Status `planning`.
-If git doesn't ignore `.claude/work/`, add it to `.git/info/exclude`.
 
 Acceptance criteria are what the implementation is checked against, so make each one checkable.
 
