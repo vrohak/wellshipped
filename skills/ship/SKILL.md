@@ -39,7 +39,7 @@ Stop conditions:
   changes. Interactive: ask whether to commit, stash or leave them. Autopilot: nothing can start,
   so go straight to the report. Unrelated changes in other files just stay out of the
   checkpoints.
-- **Review cap**: the third round of a loop still has an Act on finding. Don't fix it: serious
+- **Review cap**: the last round of a loop still has an Act on finding. Don't fix it: serious
   findings that keep coming point to the design. Interactive: ask whether to run more rounds,
   rethink the design with `/planning` or stop here. Autopilot: go on to verification.
 
@@ -67,7 +67,7 @@ checkpoints when the work leaves the branch.
 
 ## Review loop
 
-Each start of the loop has up to three rounds. A round:
+Each start of the loop has up to four rounds. A round:
 
 1. **Review**: follow `~/.claude/skills/interrogate/SKILL.md`. Review the commits after Last
    reviewed, with the diff from Base as context; while Last reviewed is empty, review the diff
