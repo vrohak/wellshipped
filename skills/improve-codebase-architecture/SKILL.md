@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scan a codebase for deepening opportunities, present them as a visual report on a private Artifact page, then grill through whichever one you pick.
 disable-model-invocation: true
 ---
 
@@ -34,11 +34,11 @@ Then spawn a sub-agent to walk the codebase. Don't follow rigid heuristics; expl
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 
-### 2. Present candidates as an HTML report
+### 2. Present candidates on a page
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Publish the report as a private Artifact, a new one for each run, and give the user the link. It is an HTML page, not a document: start with the Artifact tool's quickstart with intent `other`, and follow the design guidance it returns.
 
-The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
+Draw with **Mermaid** where relationships are graph-shaped (call graphs, dependencies, sequences), and with hand-built HTML and inline SVG where you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
 
 For each candidate, render a card with:
 
@@ -55,9 +55,9 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 **Constraint conflicts**: documented constraints are revisable, but changing one has a cost. If a candidate crosses one (an architectural rule in the instruction file, a spec or protocol invariant, a lint-enforced import rule), surface it only when the friction is real enough to warrant changing the rule. Mark it clearly in the card (e.g. a warning callout: _"crosses the rule that only hooks read the database, but worth changing because…"_) and say what else has to change with it, such as the rule's enforcement and tests. Don't list every theoretical refactor a constraint forbids. If a candidate would change product behaviour or a security or privacy guarantee, present it as a product decision, not as a refactor.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
+See [HTML-REPORT.md](HTML-REPORT.md) for the page's structure, diagram patterns and tone.
 
-Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
+Do NOT propose interfaces yet. After publishing, ask the user: "Which of these would you like to explore?"
 
 ### 3. Grilling loop
 
