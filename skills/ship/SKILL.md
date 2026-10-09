@@ -1,7 +1,7 @@
 ---
 name: ship
 description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` lands on main, pushes and follows CI without asking. Use for /ship.
-argument-hint: "[auto] [pr] [push] [plan or task]"
+argument-hint: "[auto] [pr|push] [plan or task]"
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ across context compaction, and the triage seat and the report read it.
 
 ## Arguments
 
-`/ship [auto] [pr] [push] [plan or task]`. The options are leading words, in any order; the plan
+`/ship [auto] [pr|push] [plan or task]`. The options are leading words, in any order; the plan
 or task starts at the first other word, so a task that mentions "pr" sets no option.
 
 - `auto` runs in autopilot (see Questions) for this run only; without it the run is interactive.
