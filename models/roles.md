@@ -18,7 +18,7 @@ Skills that start seats look up their models here. Change a role on its line and
 | ship triage | Opus |
 | verifier | Opus |
 
-A panel role (arena runners, blast-radius panel, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena.
+A panel role (arena runners, blast-radius panel, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena, so when it can't run on GPT, the arena goes without one.
 
 ## Fanning out
 
@@ -47,4 +47,4 @@ bash <this folder>/codex-run.sh <read-only|scratch> <workdir> <prompt-file> <out
 - `read-only` reads and runs commands in `<workdir>`, usually the project, and cannot write anywhere.
 - `scratch` can write only inside `<workdir>`, which must be under the scratchpad or another temp directory. It can still read the project by its path. For a prototype that needs the project's files, create a worktree there with `git worktree add`, and remove it with `git worktree remove` when done.
 
-When the background command finishes, read `<output-file>`. The model and reasoning effort are set in `codex-run.sh`. If a GPT seat fails, or its answer says it could not read the files, run that seat on Opus and say so in the report. When the script exits 127, the Codex CLI isn't installed: run every GPT seat on Opus for the rest of the session.
+When the background command finishes, read `<output-file>`. The model and reasoning effort are set in `codex-run.sh`. If a GPT seat fails, or its answer says it could not read the files, run that seat on Opus, unless it is the arena cross-judge, and say so in the report. When the script exits 127, the Codex CLI isn't installed: treat every GPT seat that way for the rest of the session.
