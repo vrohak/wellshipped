@@ -1,6 +1,6 @@
 ---
 name: maintain-verification-skill
-description: Check a project's verification skill and feature map against the source and the running app, and leave proven corrections uncommitted for review.
+description: Check a project's verification skill and feature map against the source and the running app, and commit proven corrections.
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ A feature map rots the moment the app changes. This skill is the upkeep loop for
 Pick one, and say which:
 
 - **clean** — every feature got source and live coverage; nothing to correct.
-- **changed** — proven doc, harness, or map corrections, left uncommitted for the user to review.
+- **changed** — proven doc, harness, or map corrections, committed.
 - **blocked** — coverage could not finish or a proven fix could not ship safely. Say exactly what blocked it.
 
 ## Edit scope
@@ -34,6 +34,6 @@ Only edit the verification skill's own directory (its SKILL.md, features/, and a
 
 5. **Triage.** Wrong or missing user-POV description → doc drift, fix it. Working behavior the harness can't drive → harness gap, fix it; a harness fix follows the same helpers rule as generation (scripts executable, invocation documented in the skill body). App behavior that's actually broken → product gap; record it for the user, keep it out of these corrections.
 
-6. **Report.** For changed: re-read every changed file, then report the corrections and leave them uncommitted. Commit or open a PR only if the user asks. For clean or blocked: report the outcome and the coverage honestly.
+6. **Report.** For changed: re-read every changed file, commit the corrections as the [commit](../commit/SKILL.md) skill describes, and report them. Push or open a PR only if the user asks. For clean or blocked: report the outcome and the coverage honestly.
 
 Keep concise run notes (features covered, unreachable prerequisites, confirmed drift, outcome) in a scratch location; don't commit them.
