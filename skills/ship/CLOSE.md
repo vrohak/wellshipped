@@ -20,9 +20,11 @@ are at the terminal.
      **Not yet**. Recommend landing on main. The push option says what the push triggers, read from the repo's
      CI workflows, such as a deploy on staging. Without a remote, offer only Land on main and Not yet.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
-     `Findings`, `Follow-ups` and `Out of scope`. With up to three items, the options are each
-     item, the recommended ones marked, and "None"; with more, "The recommended ones", "All" and
-     "None", and the user names ids in Other.
+     `Findings`, `Follow-ups` and `Out of scope`. Selecting nothing files none, so there is no
+     "None" option. With up to four items, the options are each item, the recommended ones marked;
+     with more, "The recommended ones" and "All", and the user names ids in Other. A question
+     needs two options, so a kind with a single item asks **File it** or **Leave it** instead,
+     recommending what the item does.
 
 File the chosen items, mark the other asked items `left`, take the next step as Land describes, and
 update the report where it went: edit the page or the PR, or reply in the chat.
