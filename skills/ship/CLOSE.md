@@ -17,8 +17,8 @@ are at the terminal.
    - **Next step**, for a `shipped` plan whose Delivery isn't `pr`: "The work is ready as
      `<title>`. What next?", with a commit title for the whole change as the commit skill
      describes. The options are **Land on main**, **Open a PR**, **Land on main and push** and
-     **Not yet**. Recommend landing on main, or opening a PR when the change is risky as planning's
-     Check the plan defines it. The push option says what the push triggers, read from the repo's
+     **Not yet**. Recommend landing on main, or opening a PR when the change touches stored data,
+     wire formats, crypto, security or a product rule. The push option says what the push triggers, read from the repo's
      CI workflows, such as a deploy. Without a remote, offer only Land on main and Not yet.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
      `Findings`, `Follow-ups` and `Out of scope`. With up to three items, the options are each
