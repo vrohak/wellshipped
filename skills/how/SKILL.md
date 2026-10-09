@@ -29,7 +29,7 @@ Each explorer gets the prompt in `references/explorer-prompt.md` with its angle 
 
 Spawn one seat on the `how explainer` role that explores and explains in one pass.
 
-Build its prompt from `references/explainer-prompt.md` without the explorer-findings section. Go to Step 4.
+Build its prompt from `references/explainer-prompt.md` without the Explorer Findings section. Go to Step 4.
 
 ## Step 3. Synthesize (complex questions only)
 
