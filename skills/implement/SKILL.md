@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build a planned change, check it against the plan, then sweep the codebase for what the change made unnecessary. Use for /implement; /ship runs it.
+description: Build a planned change, check it against the plan, then sweep the codebase for what the change made unnecessary. /ship runs it.
 disable-model-invocation: true
 ---
 

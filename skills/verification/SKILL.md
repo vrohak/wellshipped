@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. Use for /verification; /ship runs it.
+description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. /ship runs it.
 disable-model-invocation: true
 ---
 

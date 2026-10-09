@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Plan a change with the user, grilling until every decision is settled, then write the plan file that /ship builds from. Use for /planning.
+description: Plan a change with the user, grilling until every decision is settled, then write the plan file that /ship builds from.
 disable-model-invocation: true
 ---
 

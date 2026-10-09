@@ -1,6 +1,6 @@
 ---
 name: report
-description: Present finished work for a reader who skims, as a private HTML page or, when asked, in the chat or as a pull request with screenshots. Decisions waiting come first and nothing is overstated. Use for /report; /ship runs it.
+description: Present finished work for a reader who skims, as a private HTML page or, when asked, in the chat or as a pull request with screenshots. Decisions waiting come first and nothing is overstated. /ship runs it.
 disable-model-invocation: true
 ---
 

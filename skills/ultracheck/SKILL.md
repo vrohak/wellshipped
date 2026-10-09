@@ -1,6 +1,6 @@
 ---
 name: ultracheck
-description: Check a plan against the codebase before building it, for work it misses and claims about the code that are false. Use for /ultracheck; /planning also runs it on large or complex plans.
+description: Check a plan against the codebase before building it, for work it misses and claims about the code that are false. /planning runs it on large or complex plans.
 disable-model-invocation: true
 ---
 

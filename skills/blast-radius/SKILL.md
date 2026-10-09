@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Blast radius
 
-Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
+Find what a change breaks somewhere else, before it ships.
 
 Companion to `how`. `how` tells you what the code does. Blast radius tells you what it breaks somewhere else.
 
