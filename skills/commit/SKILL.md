@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit work in a git repo, including checkpoint commits and squashing them. Use whenever committing; pushing and pull requests belong to the pr skill.
+description: Commit work in a git repo, including checkpoint commits, squashing them and landing a work branch on the default branch. Use whenever committing or landing; pushing and pull requests belong to the pr skill.
 ---
 
 # Commit
@@ -17,6 +17,36 @@ skill: it finds the issue the fix resolves and says how the commit references it
 ## Checkpoints
 
 Commits titled `wip(...)` are checkpoints, not history. Before the work leaves the branch, by
-a push, a PR, ship's Land or a request for a final commit, squash them into commits that stand
+a push, a PR, a landing or a request for a final commit, squash them into commits that stand
 on their own, usually one: `git reset --soft` to the commit before the first checkpoint, then
 commit. Never squash past a commit that was pushed.
+
+## Land
+
+Landing puts a work branch on the default branch, locally; pushing it belongs to the pr skill.
+
+1. Update the default branch: when it tracks a remote, fetch and fast-forward it to its
+   upstream. When it can't fast-forward, leave it as it is.
+2. When the default branch has commits the work doesn't, catch up on them, as below.
+3. Squash the checkpoints, rebase the work onto the default branch and run the project's checks.
+4. Fast-forward the default branch to the work, switch to it and delete the work branch.
+
+Landing stops and keeps the work branch when a check fails or when uncommitted changes that
+aren't the work's are in the way. It never stashes or discards them.
+
+## Catching up
+
+Before rebasing work onto commits it doesn't have, read them: each commit's message and files,
+and its diff where it touches code, tests or rules the work changes or relies on. Ask the user
+before going on, naming the commits and what they affect, when they:
+
+- conflict with the work: `git merge-tree --write-tree <target> <work>` lists conflicts without
+  touching the working tree;
+- contradict the work or a decision behind it, from a ship plan or this session;
+- add something the work should also cover, such as a new caller, screen or path where its
+  behavior or rule belongs.
+
+The options are adapting the work to them, going on as it is when nothing conflicts, and
+stopping with the work where it is. Adapting rebases the work, resolving any conflicts, makes
+the changes and runs the project's checks. Abort a rebase that conflicts all the same, and ask.
+When nothing needs asking, say in a line how many commits came in and that none affect the work.

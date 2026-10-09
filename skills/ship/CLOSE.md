@@ -35,18 +35,16 @@ update says what the push triggered and the final CI status.
 
 ## Land
 
-- **Land on main**: squash the checkpoints into one commit with the title, as
-  [commit](../commit/SKILL.md) describes. Update the default branch as
-  [Branch and checkpoints](SKILL.md#branch-and-checkpoints) describes. If it moved since Base,
-  rebase the commit onto it and run the project's checks again. Fast-forward the default branch
-  to the commit, switch to it, delete `work/<task-slug>` and set Status to `landed`.
+- **Land on main**: land `work/<task-slug>` as [commit](../commit/SKILL.md#land) describes,
+  squashed into one commit with the title, and set Status to `landed`. When catching up asks and
+  the user chooses to adapt the work, rebase it, set Base to the commit it now sits on and clear
+  Last reviewed, then handle the choice as a Waiting for you answer (Answers), so the review and
+  verification cover the work against the new code.
 - **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as the report
   skill describes.
-- **Land on main and push**: land on main, then push the default branch and follow its CI, as
-  [pr](../pr/SKILL.md) describes. When the push is rejected because the remote moved, rebase the
-  default branch onto its upstream, run the project's checks again and push once more. Stop and
-  tell the user why when that rebase conflicts (abort it), a check fails or the push is rejected
-  again; the commit stays on the local default branch.
+- **Land on main and push**: when the default branch can't fast-forward to its upstream, first
+  bring it up to date as [pr](../pr/SKILL.md)'s Push describes, so the work lands on what the push
+  will meet. Then land on main, push the default branch and follow its CI, as pr describes.
 - **Not yet**: keep the branch. The report says how to land later: answer, for example, "land",
   or run `/ship <plan>`.
 
@@ -57,9 +55,8 @@ With an open pull request, the user lands the work by merging it, so an answer s
 doesn't apply. A run that finds it merged sets Status to `landed`, switches to the default branch,
 pulls it and deletes `work/<task-slug>`.
 
-Landing stops, keeps the branch and tells the user why on a conflict, on a failing check the plan
-doesn't record as not caused by the change, or when uncommitted changes that aren't the task's are
-in the way. It never stashes or discards them, and it pushes only when the user chose to.
+A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
+only when the user chose to.
 
 ## Watching the PR
 
