@@ -36,13 +36,17 @@ update says what the push triggered and the final CI status.
 ## Land
 
 - **Land on main**: squash the checkpoints into one commit with the title, as
-  [commit](../commit/SKILL.md) describes. If the default branch moved since Base, rebase the
-  commit onto it and run the project's checks again. Fast-forward the default branch to the
-  commit, switch to it, delete `work/<task-slug>` and set Status to `landed`.
+  [commit](../commit/SKILL.md) describes. Update the default branch as
+  [Branch and checkpoints](SKILL.md#branch-and-checkpoints) describes. If it moved since Base,
+  rebase the commit onto it and run the project's checks again. Fast-forward the default branch
+  to the commit, switch to it, delete `work/<task-slug>` and set Status to `landed`.
 - **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as the report
   skill describes.
 - **Land on main and push**: land on main, then push the default branch and follow its CI, as
-  [pr](../pr/SKILL.md) describes.
+  [pr](../pr/SKILL.md) describes. When the push is rejected because the remote moved, rebase the
+  default branch onto its upstream, run the project's checks again and push once more. Stop and
+  tell the user why when that rebase conflicts (abort it), a check fails or the push is rejected
+  again; the commit stays on the local default branch.
 - **Not yet**: keep the branch. The report says how to land later: answer, for example, "land",
   or run `/ship <plan>`.
 

@@ -64,9 +64,11 @@ Stop conditions:
 
 ## Branch and checkpoints
 
-On the default branch, create `work/<task-slug>`. If the plan has no Base, record the current
-commit as Base. After each phase, commit the task's changes as a `wip(<phase>): <what it did>`
-checkpoint ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
+On the default branch, update it first: when it tracks a remote, fetch and fast-forward it to
+its upstream, or go on from it as it is when it can't fast-forward. Then create
+`work/<task-slug>`. If the plan has no Base, record the current commit as Base. After each
+phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
+([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or to land with a push as CLOSE.md describes.
 
 ## Phases
