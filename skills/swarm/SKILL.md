@@ -22,7 +22,7 @@ Open a todolist with one entry per phase before launching anything.
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
 3. Set N from the user or derive it from the shape. N is total workers.
-4. Read `~/.claude/models/roles.md`. Workers run on its `swarm workers` role. For a model race, name each arm's model up front. A GPT arm may only read, measure or report, never make a change that lands.
+4. Read [roles.md](../../models/roles.md). Workers run on its `swarm workers` role. For a model race, name each arm's model up front. A GPT arm may only read, measure or report, never make a change that lands.
 5. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out

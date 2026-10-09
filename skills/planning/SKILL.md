@@ -22,7 +22,7 @@ Acceptance criteria are what the implementation is checked against, so make each
 
 ## Check the plan
 
-Run `~/.claude/skills/ultracheck/SKILL.md` only on a large or complex plan, where building on a
+Run [ultracheck](../ultracheck/SKILL.md) only on a large or complex plan, where building on a
 wrong premise is costly to undo.
 Put every decision it changes back to the user in grilling's question format.
 
@@ -38,5 +38,5 @@ approve the plan by choosing how to build it:
 - **Later**: build in another session with `/ship` and the options in its Arguments.
 
 On approval, set Status to `approved`, set Delivery to `pr` for a PR, and follow
-`~/.claude/skills/ship/SKILL.md` here in the chosen mode. When ship runs this skill, its mode and
+[ship](../ship/SKILL.md) here in the chosen mode. When ship runs this skill, its mode and
 Delivery are already chosen: approval continues ship.

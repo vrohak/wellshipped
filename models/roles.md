@@ -36,13 +36,13 @@ A seat sees nothing of the current conversation. Its prompt carries everything i
 
 **Opus.** Use the Agent tool with `subagent_type: general-purpose` and `model: opus`. Tell a read-only seat in its prompt that it must not edit files. Give a seat that writes code `isolation: "worktree"`.
 
-**GPT.** Start GPT seats only through `codex-run.sh`. Write the prompt to a file in the scratchpad, then run it with the Bash tool and `run_in_background: true`:
+**GPT.** Start GPT seats only through `codex-run.sh`, which sits next to this file. Write the prompt to a file in the scratchpad, then run it by its full path with the Bash tool and `run_in_background: true`:
 
 ```bash
-bash ~/.claude/models/codex-run.sh <read-only|scratch> <workdir> <prompt-file> <output-file>
+bash <this folder>/codex-run.sh <read-only|scratch> <workdir> <prompt-file> <output-file>
 ```
 
 - `read-only` reads and runs commands in `<workdir>`, usually the project, and cannot write anywhere.
 - `scratch` can write only inside `<workdir>`, which must be under the scratchpad or another temp directory. It can still read the project by its path. For a prototype that needs the project's files, create a worktree there with `git worktree add`, and remove it with `git worktree remove` when done.
 
-When the background command finishes, read `<output-file>`. The model and reasoning effort are set in `codex-run.sh`. If a GPT seat fails, or its answer says it could not read the files, run that seat on Opus and say so in the report.
+When the background command finishes, read `<output-file>`. The model and reasoning effort are set in `codex-run.sh`. If a GPT seat fails, or its answer says it could not read the files, run that seat on Opus and say so in the report. When the script exits 127, the Codex CLI isn't installed: run every GPT seat on Opus for the rest of the session.

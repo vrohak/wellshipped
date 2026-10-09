@@ -35,7 +35,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 3. Look where grep stops. Read the source of the library you call, and check its pinned version and any local patch. Work out when things run: microtasks, unmount and teardown, Solid versus React. Follow what a symbol search misses: the JSON an API returns, a DB column, a wire format, another language reading the same bytes, a feature flag, code three hops downstream.
 4. Be honest about each risk. Give it a real chance of happening and a real cost if it does. Keep the risks you confirmed. List the ones you checked and cleared separately. Cite a real `file:line`, a search that finds nothing is still an answer, and never make up a caller or an API.
 5. Prove the one fact. Write a script or test that runs the real code, run it, and paste what happened.
-6. For a big or wide change, ask a panel. Start one seat per `blast-radius panel` entry in `~/.claude/models/roles.md`, each running steps 1-5 on the same change with its probes in a scratch directory, then merge their answers and check any disagreement against the code yourself. Different models catch different real bugs.
+6. For a big or wide change, ask a panel. Start one seat per `blast-radius panel` entry in [roles.md](../../models/roles.md), each running steps 1-5 on the same change with its probes in a scratch directory, then merge their answers and check any disagreement against the code yourself. Different models catch different real bugs.
 
 ## What to hand back
 
@@ -45,6 +45,6 @@ Step 4 is usually one small script that imports the same library the app ships a
 - **Cleared.** What you checked and why it's fine.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 
-Write it following `~/.claude/skills/unslop/SKILL.md`, cite real code, and strip anything private before it goes anywhere public.
+Write it following [unslop](../unslop/SKILL.md), cite real code, and strip anything private before it goes anywhere public.
 
 **Reply:** the writeup above, with the one safety fact either proven or marked unproven.

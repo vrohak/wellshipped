@@ -1,0 +1,8 @@
+{
+  "name": "vrohak-skills",
+  "description": "Vlatko Rohak's Claude Code skills.",
+  "owner": { "name": "Vlatko Rohak" },
+  "plugins": [
+    { "name": "vrohak-skills", "source": "." }
+  ]
+}

@@ -1,8 +1,8 @@
 # Plan file template
 
-The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning` writes it; ship
-reads it and keeps the lower sections current as it works. Leave a section empty rather than
-deleting it.
+The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning` writes it,
+first adding `.claude/work/` to `.git/info/exclude` when git doesn't ignore it; ship reads it and
+keeps the lower sections current as it works. Leave a section empty rather than deleting it.
 
 Out of scope, Out-of-scope findings, Follow-ups and Not worth fixing hold the items ship can file
 as issues. In a repo that tracks work in GitHub issues, each item has an id (F1, F2... across the

@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Ultracheck
 
 Check the plan in `.claude/work/<task>/plan.md`, or the plan in the conversation, before anything
-is built. Seats follow `~/.claude/models/roles.md`. Every seat is read-only and gets the plan,
+is built. Seats follow [roles.md](../../models/roles.md). Every seat is read-only and gets the plan,
 the repo path and what it must return.
 
 ## 1. List the claims
@@ -22,7 +22,7 @@ the claims.
 Start in one message:
 
 - **Scout**, on the `ultracheck scout` role. It follows steps 1-4 of
-  `~/.claude/skills/blast-radius/SKILL.md` with the plan in place of a diff, writing probes only
+  [blast-radius](../blast-radius/SKILL.md) with the plan in place of a diff, writing probes only
   in a scratch directory, and returns what the plan misses: callers, stored data, wire formats,
   other apps, tests, docs and specs that would also have to change, each with `file:line`.
 - **Fact-checkers**, on the `ultracheck fact-checkers` role. Every seat of the panel checks the

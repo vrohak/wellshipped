@@ -1,0 +1,47 @@
+# vrohak-skills
+
+My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
+most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
+each review, exploration and build seat.
+
+## Install
+
+You need read access to this repo, and git credentials Claude Code can use for it
+(`gh auth setup-git` sets them up). In each repo where you want the skills:
+
+```sh
+claude plugin install vrohak-skills --marketplace vrohak/vrohak-skills --scope local
+```
+
+`--scope local` turns the plugin on for you in that repo only; `--scope user` turns it on
+everywhere. Call skills by name, such as `/ship`. If another command has the same name, use
+`/vrohak-skills:ship`.
+
+Turn on updates once: `/plugin` → Marketplaces → vrohak-skills → Enable auto-update. Every push
+here is a new version. To update by hand, run `claude plugin marketplace update vrohak-skills`
+and `claude plugin update vrohak-skills@vrohak-skills`, then restart Claude Code.
+
+GPT seats run through the [Codex CLI](https://github.com/openai/codex). Without it they run on
+Opus.
+
+## Editing
+
+This repo is checked out at `~/.claude/skills/vrohak-skills/`, where Claude Code loads it in place
+as `vrohak-skills@skills-dir`. Edits apply after `/reload-plugins`. Don't also install it from the
+marketplace: the installed copy takes precedence, and local edits stop applying.
+
+Skills link to each other and to `models/` by relative path, so the links work wherever the plugin
+is installed. The manifest has no `version`, so every commit counts as a new version.
+
+## Credits
+
+Some skills started as copies of MIT-licensed skills. They are maintained here and don't follow
+upstream. The license texts are in [LICENSES](LICENSES).
+
+- arena, blast-radius, create-verification-skill, how, interrogate, maintain-verification-skill,
+  swarm and unslop come from [pstack](https://github.com/cursor/plugins/tree/main/pstack),
+  copyright Lauren Tan, forked at `d0ef80d`. triage-findings includes guidance from interrogate's
+  lead judgment.
+- codebase-design, domain-modeling, grilling, improve-codebase-architecture, prototype,
+  to-questionnaire, wait-what and wayfinder come from
+  [mattpocock/skills](https://github.com/mattpocock/skills), copyright Matt Pocock.

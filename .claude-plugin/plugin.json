@@ -1,0 +1,6 @@
+{
+  "name": "vrohak-skills",
+  "description": "Plan, build, review, verify and land changes with /ship, plus the skills it runs and a few that stand alone.",
+  "author": { "name": "Vlatko Rohak" },
+  "repository": "https://github.com/vrohak/vrohak-skills"
+}

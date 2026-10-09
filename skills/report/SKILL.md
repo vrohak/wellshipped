@@ -50,7 +50,7 @@ quickstart with intent `other`, and follow the design guidance it returns.
 ## Pull request
 
 The PR body is the report in GitHub Markdown. Open or update the PR with
-`~/.claude/skills/pr/SKILL.md`, using this body, ready for review even with items waiting, which
+[pr](../pr/SKILL.md), using this body, ready for review even with items waiting, which
 stay at the top. If the PR or its screenshots can't be made, for example without a sign-in, a
 remote or a recent enough `gh`, build the page instead and say why.
 

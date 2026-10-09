@@ -8,8 +8,8 @@ disable-model-invocation: true
 # Ship
 
 Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
-Plans live in `.claude/work/<task>/plan.md` (format: `~/.claude/skills/planning/plan-template.md`).
-Seats follow `~/.claude/models/roles.md`. Keep the plan file current as you go: it carries the work
+Plans live in `.claude/work/<task>/plan.md` (format: [plan-template.md](../planning/plan-template.md)).
+Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
 across context compaction, and the triage seat and the report read it.
 
 ## Arguments
@@ -66,33 +66,33 @@ Stop conditions:
 
 On the default branch, create `work/<task-slug>`. If the plan has no Base, record the current
 commit as Base. After each phase, commit the task's changes as a `wip(<phase>): <what it did>`
-checkpoint (`~/.claude/skills/commit/SKILL.md`), so later review rounds see only what changed.
+checkpoint ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or to land with a push as CLOSE.md describes.
 
 ## Phases
 
 1. **Plan**, for a described task or a plan at Status `planning`: follow
-   `~/.claude/skills/planning/SKILL.md`. Its questions and its approval are decisions, handled as
+   [planning](../planning/SKILL.md). Its questions and its approval are decisions, handled as
    in Questions.
-2. **Implement**: follow `~/.claude/skills/implement/SKILL.md`.
+2. **Implement**: follow [implement](../implement/SKILL.md).
 3. **Review loop**, below.
-4. **Verify**: follow `~/.claude/skills/verification/SKILL.md`, then triage and handle its issues
+4. **Verify**: follow [verification](../verification/SKILL.md), then triage and handle its issues
    as in the review loop. If that changed code, run the review loop again and verify what the
    fixes touched. Verification runs at most twice; Act on issues left go under Waiting for you.
 5. **Report**: do what File says comes before the report, then follow
-   `~/.claude/skills/report/SKILL.md`. Set Status to `shipped` only when Waiting for you is empty.
+   [report](../report/SKILL.md). Set Status to `shipped` only when Waiting for you is empty.
 6. **Close**: follow [CLOSE.md](CLOSE.md).
 
 ## Review loop
 
 Each start of the loop has up to four rounds. A round:
 
-1. **Review**: follow `~/.claude/skills/interrogate/SKILL.md` on the commits after Last reviewed,
+1. **Review**: follow [interrogate](../interrogate/SKILL.md) on the commits after Last reviewed,
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
    intent is the plan's goal and decisions. Pass the plan's Not worth fixing, Out-of-scope and
    Dismissed findings so reviewers don't raise them again. Set Last reviewed to HEAD.
 2. **Triage**: start one read-only seat on the `ship triage` role. It follows
-   `~/.claude/skills/triage-findings/SKILL.md` and returns dismissed findings as a separate list.
+   [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a separate list.
    Its prompt carries the plan file path, the merged findings, the diff range and the task's
    scope. It hasn't seen this conversation and didn't write the code, so it judges the code on
    its merits.
@@ -113,5 +113,5 @@ file one by answering, for example, "F4: file".
 Each item gets an id and a recommendation when it is recorded, as the plan template describes.
 Before the report, write Follow-ups. Autopilot then files the recommended items, so the report
 links them, except an item a Waiting for you decision could change, which waits for that answer.
-The closing round asks about the items still undecided. File an item with `~/.claude/skills/issues/SKILL.md` and
+The closing round asks about the items still undecided. File an item with [issues](../issues/SKILL.md) and
 record its outcome: the issue's link, or `left` for an item the user chose not to file.

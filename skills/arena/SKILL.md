@@ -25,7 +25,7 @@ The N candidates will receive the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. The rubric is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners. Read `~/.claude/models/roles.md` and use its `arena runners` role, one seat per entry. Spawn more when the arena covers multiple design directions. Same model N times when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners. Read [roles.md](../../models/roles.md) and use its `arena runners` role, one seat per entry. Spawn more when the arena covers multiple design directions. Same model N times when the work is generation-bound rather than judgment-sensitive.
 4. Assign output paths. Each candidate writes to its own location, never a shared one: a git worktree for code, otherwise its own directory in the scratchpad. A GPT candidate's location must be under the scratchpad, because its work is a throwaway proposal (`roles.md`).
 
 ## Phase B: Fan out
