@@ -4,6 +4,20 @@ My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and 
 most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
 each review, exploration and build seat.
 
+## Requirements
+
+- **Opus as the session model.** `/ship` and `/implement` write code in the session that runs
+  them, and `models/roles.md` lets only Opus make changes that land.
+- **A claude.ai sign-in.** `report` and `improve-codebase-architecture` publish their pages with
+  Claude Code's Artifact tool. Without it, a report can still go into a pull request or the chat.
+- **The GitHub CLI**, signed in, for `issues`, `pr`, `wayfinder` and pull requests from `/ship`.
+- **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, triage, checkers and a
+  verifier. Expect it to take a large share of a smaller plan's limits.
+- **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
+  account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
+  which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
+  is rerun on Opus.
+
 ## Install
 
 You need read access to this repo, and git credentials Claude Code can use for it
@@ -20,9 +34,6 @@ everywhere. Call skills by name, such as `/ship`. If another command has the sam
 Turn on updates once: `/plugin` → Marketplaces → vrohak-skills → Enable auto-update. Every push
 here is a new version. To update by hand, run `claude plugin marketplace update vrohak-skills`
 and `claude plugin update vrohak-skills@vrohak-skills`, then restart Claude Code.
-
-GPT seats run through the [Codex CLI](https://github.com/openai/codex). Without it they run on
-Opus.
 
 ## Editing
 
