@@ -42,12 +42,20 @@ and its diff where it touches code, tests or rules the work changes or relies on
 before going on, naming the commits and what they affect, when they:
 
 - conflict with the work: `git merge-tree --write-tree <target> <work>` lists conflicts without
-  touching the working tree;
+  touching the working tree, and `git show <tree>:<file>` shows each one in the tree it wrote;
 - contradict the work or a decision behind it, from a ship plan or this session;
 - add something the work should also cover, such as a new caller, screen or path where its
   behavior or rule belongs.
 
-The options are adapting the work to them, going on as it is when nothing conflicts, and
-stopping with the work where it is. Adapting rebases the work, resolving any conflicts, makes
-the changes and runs the project's checks. Abort a rebase that conflicts all the same, and ask.
-When nothing needs asking, say in a line how many commits came in and that none affect the work.
+For each item, say what adapting would do: for a conflict, what each side changes there and the
+combined version you would write; for the rest, the change you would make. The options are
+adapting as proposed, going on as it is when nothing conflicts, and stopping with the work where
+it is. When nothing needs asking, say in a line how many commits came in and that none affect
+the work.
+
+Adapting rebases the work, resolves the conflicts as proposed, makes the changes and runs the
+project's checks. When the rebase meets a conflict the proposal didn't cover, abort it and ask.
+Then compare each rebased commit with its original (`git range-diff`), including commits that
+aren't the work's, such as the user's other local commits before a push. Ask before going on
+when a difference goes beyond what the user approved, and show the user the differences once
+the landing or push is done.

@@ -48,8 +48,10 @@ Catching up can ask twice: when landing, about new commits on the local default 
 before the push, about new commits on its upstream. When the user chooses to adapt the work,
 rebase it, set Base to the commit it now sits on and clear Last reviewed, so the review covers the
 work against the new code. Make the changes where the work is, on its branch or already landed,
-run the review loop and verify what changed, as for a Waiting for you answer. Then squash the
-work back into one commit with the title and go on with the landing or the push.
+run the review loop and verify what changed, as for a Waiting for you answer. When the rebase
+resolved conflicts in commits that aren't the work's, the first review round also covers how
+those commits changed, from their range-diff. Then squash the work back into one commit with the
+title and go on with the landing or the push.
 
 When ship started on a branch other than the default, the work stays there: the options name that
 branch, landing squashes the work on it, a push pushes it and a PR is opened from it.
