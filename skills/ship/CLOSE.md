@@ -36,17 +36,20 @@ update says what the push triggered and the final CI status.
 ## Land
 
 - **Land on main**: land `work/<task-slug>` as [commit](../commit/SKILL.md#land) describes,
-  squashed into one commit with the title, and set Status to `landed`. When catching up asks and
-  the user chooses to adapt the work, rebase it, set Base to the commit it now sits on and clear
-  Last reviewed, then handle the choice as a Waiting for you answer (Answers), so the review and
-  verification cover the work against the new code.
+  squashed into one commit with the title, and set Status to `landed`.
 - **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as the report
   skill describes.
-- **Land on main and push**: when the default branch can't fast-forward to its upstream, first
-  bring it up to date as [pr](../pr/SKILL.md)'s Push describes, so the work lands on what the push
-  will meet. Then land on main, push the default branch and follow its CI, as pr describes.
+- **Land on main and push**: land on main, then push the default branch and follow its CI, as
+  [pr](../pr/SKILL.md) describes.
 - **Not yet**: keep the branch. The report says how to land later: answer, for example, "land",
   or run `/ship <plan>`.
+
+Catching up can ask twice: when landing, about new commits on the local default branch, and
+before the push, about new commits on its upstream. When the user chooses to adapt the work,
+rebase it, set Base to the commit it now sits on and clear Last reviewed, so the review covers the
+work against the new code. Make the changes where the work is, on its branch or already landed,
+run the review loop and verify what changed, as for a Waiting for you answer. Then squash the
+work back into one commit with the title and go on with the landing or the push.
 
 When ship started on a branch other than the default, the work stays there: the options name that
 branch, landing squashes the work on it, a push pushes it and a PR is opened from it.

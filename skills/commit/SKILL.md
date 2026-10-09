@@ -28,7 +28,8 @@ Landing puts a work branch on the default branch, locally; pushing it belongs to
 1. Update the default branch: when it tracks a remote, fetch and fast-forward it to its
    upstream. When it can't fast-forward, leave it as it is.
 2. When the default branch has commits the work doesn't, catch up on them, as below.
-3. Squash the checkpoints, rebase the work onto the default branch and run the project's checks.
+3. Squash the checkpoints, rebase only the work's own commits onto the default branch
+   (`git rebase --onto <default> <where the work started>`) and run the project's checks.
 4. Fast-forward the default branch to the work, switch to it and delete the work branch.
 
 Landing stops and keeps the work branch when a check fails or when uncommitted changes that
