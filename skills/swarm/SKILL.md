@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: Fan out parallel workers over slices of a task, or race them on one brief, and return one report.
 disable-model-invocation: true
 ---
 
