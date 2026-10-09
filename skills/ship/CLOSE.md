@@ -19,6 +19,9 @@ are at the terminal.
      describes. The options are **Land on main**, **Open a PR**, **Land on main and push** and
      **Not yet**. Recommend landing on main. The push option says what the push triggers, read from the repo's
      CI workflows, such as a deploy on staging. Without a remote, offer only Land on main and Not yet.
+     A run started with `push` doesn't ask: it takes Land on main and push before the rest of the
+     round, so the push and CI don't wait on an answer. Without a remote it stops with the branch
+     kept and says why.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
      `Findings`, `Follow-ups` and `Out of scope`. Selecting nothing files none, so there is no
      "None" option. With up to four items, the options are each item, the recommended ones marked;
@@ -27,7 +30,8 @@ are at the terminal.
      recommending what the item does.
 
 File the chosen items, mark the other asked items `left`, take the next step as Land describes, and
-update the report where it went: edit the page or the PR, or reply in the chat.
+update the report where it went: edit the page or the PR, or reply in the chat. After a push, the
+update says what the push triggered and the final CI status.
 
 ## Land
 
