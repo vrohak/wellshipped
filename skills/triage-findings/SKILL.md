@@ -48,9 +48,8 @@ With many findings, verify them in parallel with subagents, one per finding or g
   flow fails, a feature misbehaves noticeably, or the code becomes materially harder to change
   safely; and the fix is worth its cost.
 - **Consider**: the call is the user's, such as a product, security, privacy or scope trade-off.
-  Decide everything else as Act on or Noted.
-- **Noted**: real but not worth fixing: rare, cosmetic or minor, or the fix costs more than it
-  buys.
+  Decide everything else as Act on or Not worth fixing.
+- **Not worth fixing**: real, but rare, cosmetic or minor, or the fix costs more than it buys.
 - **Out of scope**: real, but outside the change.
 - **Dismissed**: not real, already fixed, a preference, or the reviewer missed context.
 
@@ -70,7 +69,13 @@ Fix: the recommended fix and its complexity cost; a cheaper alternative if one e
 
 **Consider**: the same shape, with the options and what each costs in place of one fix.
 
-**Noted**: one line each, with the reason.
+**Not worth fixing**: one line each: what goes wrong in plain words, then why it isn't worth
+fixing.
+
+```
+**#5** A failed save leaves the editor open with no message. Not worth fixing: writes rarely
+fail, and the profile editor behaves the same.
+```
 
 **Out of scope**: each with what goes wrong and a recommendation, file it as an issue or leave
 it, with the reason. One worth fixing in this change anyway is a scope trade-off: put it under

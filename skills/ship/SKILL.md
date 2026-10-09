@@ -86,15 +86,15 @@ Each start of the loop has up to four rounds. A round:
 
 1. **Review**: follow `~/.claude/skills/interrogate/SKILL.md` on the commits after Last reviewed,
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
-   intent is the plan's goal and decisions. Pass the plan's Noted, Out-of-scope and Dismissed
-   findings so reviewers don't raise them again. Set Last reviewed to HEAD.
+   intent is the plan's goal and decisions. Pass the plan's Not worth fixing, Out-of-scope and
+   Dismissed findings so reviewers don't raise them again. Set Last reviewed to HEAD.
 2. **Triage**: start one read-only seat on the `ship triage` role. It follows
    `~/.claude/skills/triage-findings/SKILL.md` and returns dismissed findings as a separate list.
    Its prompt carries the plan file path, the merged findings, the diff range and the task's
    scope. It hasn't seen this conversation and didn't write the code, so it judges the code on
    its merits.
-3. **Record**: add the Noted, Out-of-scope and Dismissed findings to their sections. Consider
-   findings are decisions, handled as in Questions.
+3. **Record**: add the Not worth fixing, Out-of-scope and Dismissed findings to their sections.
+   Consider findings are decisions, handled as in Questions.
 4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
 The loop ends when a round has no Act on finding, or at the review cap.
@@ -102,8 +102,10 @@ The loop ends when a round has no Act on finding, or at the review cap.
 ## File
 
 In a repo that tracks work in GitHub issues, ship can file the plan's Out of scope work,
-Out-of-scope findings and Follow-ups; elsewhere the report lists them, and nothing is asked or
-filed. A run that stops before Implement files nothing.
+Out-of-scope findings, Follow-ups and Not worth fixing findings; elsewhere the report lists them,
+and nothing is asked or filed. A run that stops before Implement files nothing. Not worth fixing
+items start as `left`, so neither autopilot nor the closing round files them; the user can still
+file one by answering, for example, "F4: file".
 
 Each item gets an id and a recommendation when it is recorded, as the plan template describes.
 Before the report, write Follow-ups. Autopilot then files the recommended items, so the report

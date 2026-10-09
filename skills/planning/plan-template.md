@@ -4,10 +4,11 @@ The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning`
 reads it and keeps the lower sections current as it works. Leave a section empty rather than
 deleting it.
 
-Out of scope, Out-of-scope findings and Follow-ups hold the items ship can file as issues. In a
-repo that tracks work in GitHub issues, each item has an id (F1, F2... across the three sections)
-that it keeps, so a new item takes the next number; a recommendation, file or leave, with the
-reason; and once decided, its outcome: the issue's link, or `left`.
+Out of scope, Out-of-scope findings, Follow-ups and Not worth fixing hold the items ship can file
+as issues. In a repo that tracks work in GitHub issues, each item has an id (F1, F2... across the
+four sections) that it keeps, so a new item takes the next number; a recommendation, file or
+leave, with the reason; and once decided, its outcome: the issue's link, or `left`. A Not worth
+fixing item is decided when it is recorded: leave, with outcome `left`.
 
 ```markdown
 # <Task title>
@@ -52,9 +53,10 @@ goes wrong, and whether it was declined.
 
 Next features or improvements after this change, as the project's instructions define them.
 
-## Noted findings
+## Not worth fixing
 
-Real findings judged not worth fixing, one line each with the reason.
+Real findings left unfixed on purpose, one line each: what goes wrong, then why it isn't worth
+fixing.
 
 ## Dismissed findings
 

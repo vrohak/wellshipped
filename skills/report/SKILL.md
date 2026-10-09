@@ -33,11 +33,14 @@ for users, what's risky and what they must decide, and they don't know the code.
    changed, how it was verified, risks and regressions, cleanup and follow-ups.
 5. **Out of scope**: the plan's Out of scope work and Out-of-scope findings: what each is or what
    goes wrong, in plain words.
-6. **Next step**, while ship's closing round waits on the user: the proposed commit title and the
+6. **Not worth fixing**: one visible line, such as "4 real findings left unfixed on purpose;
+   answer "F4: file" to file one", with the plan's entries collapsed below it, one line each.
+7. **Next step**, while ship's closing round waits on the user: the proposed commit title and the
    choices that round offers.
 
-Show each item ship can file, in Out of scope or the follow-ups, with what the plan template gives
-it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
+Show each item ship can file, in Out of scope, Not worth fixing or the follow-ups, with what the
+plan template gives it: its id, recommendation and outcome. The reader answers, for example,
+"F3: file".
 
 ## Page
 
