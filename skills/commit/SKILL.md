@@ -12,7 +12,8 @@ example `fix(pwa): tiles no longer flash when replaced`. The scope is the app, p
 feature the change is about. Follow the repo's own convention when its history uses another.
 
 Before committing a fix in a repo that tracks work in GitHub issues, follow Finish in the issues
-skill: it finds the issue the fix resolves and says how the commit references it.
+skill: it finds the issue the fix resolves and says how the commit references it. Checkpoints skip
+it; the commit that squashes them doesn't.
 
 ## Checkpoints
 
