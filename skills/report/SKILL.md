@@ -12,12 +12,13 @@ or in the chat when the user asks for it there.
 
 ## The reader
 
-Write for a reader who reads like a project manager. They want to know what changed
-for users, what's risky and what they must decide, and they don't know the code.
+Write for the reader the user's instructions describe for reports. Without one, write for a
+reader who skims and doesn't know the code. Either way, they want to know what changed for users,
+what's risky and what they must decide.
 
 - Open every section with a summary of two or three sentences in plain words, without code
   names. Put the technical detail below it, collapsed in `<details>`.
-- Keep chunks short, headings clear and statuses easy to scan. Some warmth and fun is welcome.
+- Keep chunks short, headings clear and statuses easy to scan.
 - Never overstate. Separate what was verified from what is assumed, and keep each risk as big as
   it is.
 - Put screenshots from the verification evidence beside the claims they prove.
