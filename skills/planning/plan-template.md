@@ -4,11 +4,10 @@ The plan file is `.claude/work/<task-slug>/plan.md` in the repo root. `planning`
 first adding `.claude/work/` to `.git/info/exclude` when git doesn't ignore it; ship reads it and
 keeps the lower sections current as it works. Leave a section empty rather than deleting it.
 
-Out of scope, Out-of-scope findings, Follow-ups and Not worth fixing hold the items ship can file
-as issues. In a repo that tracks work in GitHub issues, each item has an id (F1, F2... across the
-four sections) that it keeps, so a new item takes the next number; a recommendation, file or
-leave, with the reason; and once decided, its outcome: the issue's link, or `left`. A Not worth
-fixing item is decided when it is recorded: leave, with outcome `left`.
+Out of scope, Out-of-scope findings and Follow-ups hold the items ship can file as issues. In a
+repo that tracks work in GitHub issues, each item has an id (F1, F2... across the three sections)
+that it keeps, so a new item takes the next number; a recommendation, file or leave, with the
+reason; and once decided, its outcome: the issue's link, or `left`.
 
 ```markdown
 # <Task title>
@@ -17,7 +16,6 @@ Status: planning | approved | shipped | landed
 Delivery: page | pr
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
-PR comments read: <newest pull request comment ship has applied>
 
 ## Goal
 

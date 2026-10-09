@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Multiple LLM reviewers challenge changes from independent angles."
+description: Adversarial review of code changes by one reviewer per configured model, merged and judged with triage-findings.
 disable-model-invocation: true
 ---
 
@@ -40,12 +40,18 @@ Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent
 2. The diff or file contents
 3. The review rubric from `references/rubric.md`
-4. The code-quality lens from `references/code-quality-review.md`
-5. Already-reviewed context and findings judged in earlier rounds, when the caller provides them; otherwise drop those sections
+4. The code-quality lens from `references/code-quality-review.md`, except in a fix round
+5. Already-reviewed context, findings judged in earlier rounds and, in a fix round, the findings the code fixes, when the caller provides them; otherwise drop those sections
 
-The same filled template goes to all reviewers, so every model applies the code-quality lens.
+The same filled template goes to all reviewers.
+
+A fix round reviews code that only fixes findings from an earlier round. Its reviewers check that each fix works and what it breaks, not the design of the whole change again, so they get no code-quality lens.
+
+When the caller names an output directory, each reviewer's findings go to `<dir>/<label>.md`: a GPT seat's through the output file of `codex-run.sh`, and an Opus seat's by writing that file itself and replying with only its path.
 
 ## Step 4, Synthesize
+
+When `ship` runs this skill, stop before this step: its triage seat merges and judges the reviewers' files.
 
 As results come back, build a unified picture:
 
@@ -57,9 +63,7 @@ As results come back, build a unified picture:
 
 ## Step 5, Lead Judgment
 
-When `ship` runs this skill, stop after Step 4 and return the merged findings, each with the reviewers that raised it. Ship's triage seat judges them.
-
-Otherwise, judge the merged findings with the `triage-findings` skill.
+Judge the merged findings with the `triage-findings` skill.
 
 ## Output Format
 

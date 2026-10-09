@@ -34,7 +34,9 @@ A role that writes permanent changes, such as swarm workers that edit code, must
 
 A seat sees nothing of the current conversation. Its prompt carries everything it needs.
 
-**Opus.** Use the Agent tool with `subagent_type: general-purpose` and `model: opus`. Tell a read-only seat in its prompt that it must not edit files. Give a seat that writes code `isolation: "worktree"`.
+A read-only seat changes nothing in the project except the output file its prompt names. An Opus one may still write scratch files, such as a probe, in the scratchpad.
+
+**Opus.** Use the Agent tool with `subagent_type: general-purpose` and `model: opus`. Tell a read-only seat in its prompt what it may write. Give a seat that writes code `isolation: "worktree"`.
 
 **GPT.** Start GPT seats only through `codex-run.sh`, which sits next to this file. Write the prompt to a file in the scratchpad, then run it by its full path with the Bash tool and `run_in_background: true`:
 

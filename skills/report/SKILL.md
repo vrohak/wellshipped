@@ -27,21 +27,20 @@ what's risky and what they must decide.
 
 1. **TL;DR**: what changed for users, in three lines or fewer, and an overall status.
 2. **Waiting for you**: each decision with its id, lettered options with the recommended one
-   marked, and what each option means. The reader answers in the terminal, or in a PR comment,
-   for example "D2: B".
+   marked, and what each option means. The reader answers in the terminal, for example "D2: B".
 3. **Decided for you**, after an autopilot run: each choice, why, and how to undo it.
 4. The project's final-report sections when its instructions define them; otherwise what
    changed, how it was verified, risks and regressions, cleanup and follow-ups.
 5. **Out of scope**: the plan's Out of scope work and Out-of-scope findings: what each is or what
    goes wrong, in plain words.
-6. **Not worth fixing**: one visible line, such as "4 real findings left unfixed on purpose;
-   answer "F4: file" to file one", with the plan's entries collapsed below it, one line each.
+6. **Not worth fixing**: one visible line with the count, such as "10 real findings left unfixed
+   on purpose", and every entry collapsed below it, one line each: what goes wrong, then why it
+   isn't worth fixing. The reader scans them to check the calls, and can name one to file.
 7. **Next step**, while ship's closing round waits on the user: the proposed commit title and the
    choices that round offers.
 
-Show each item ship can file, in Out of scope, Not worth fixing or the follow-ups, with what the
-plan template gives it: its id, recommendation and outcome. The reader answers, for example,
-"F3: file".
+Show each item ship can file, in Out of scope or the follow-ups, with what the plan template gives
+it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
 
 ## Page
 

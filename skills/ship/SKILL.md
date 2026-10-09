@@ -27,9 +27,8 @@ or task starts at the first other word, so a task that mentions "pr" sets no opt
 A described task, or a named plan at Status `planning`, starts at Plan. Otherwise use the named
 plan, or the only plan at Status `approved`; without one, stop and point the user at `/planning`.
 A plan that has a Base was started before: resume where the plan file and the branch show the work
-stopped. When the user has answered, in the plan file or on an open pull request, start with
-Answers in [CLOSE.md](CLOSE.md); with a `shipped` plan and no answers, start with the closing round
-there.
+stopped. When the user has answered, in the plan file or with the request, start with Answers in
+[CLOSE.md](CLOSE.md); with a `shipped` plan and no answers, start with the closing round there.
 
 ## Questions
 
@@ -52,12 +51,13 @@ declined, so File can offer it.
 
 Stop conditions:
 
-- **Tangled changes**: uncommitted changes that aren't the task's touch files the task changes.
+- **Tangled changes**: uncommitted changes that aren't the task's, in files the task changes.
   Interactive: ask whether to commit, stash or leave them. Autopilot: nothing can start, so go
   straight to the report. Unrelated changes in other files just stay out of the checkpoints.
-- **Review cap**: the last round of a loop still has an Act on finding. Don't fix it: serious
-  findings that keep coming point to the design. Interactive: ask whether to run more rounds,
-  rethink the design with `/planning` or stop here. Autopilot: go on to verification.
+- **Review cap**: the last round of a loop still has an Act on finding whose fix changes more
+  than comments or docs. Don't fix it: serious findings that keep coming point to the design.
+  Interactive: ask whether to run more rounds, rethink the design with `/planning` or stop here.
+  Autopilot: go on to verification.
 - **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds up
   the core of the task. Leave the plan at Status `planning` and go straight to the report; with
   nothing committed, a `pr` report goes on a page.
@@ -77,39 +77,43 @@ Push only to deliver a PR when Delivery is `pr`, or to land with a push as CLOSE
    in Questions.
 2. **Implement**: follow [implement](../implement/SKILL.md).
 3. **Review loop**, below.
-4. **Verify**: follow [verification](../verification/SKILL.md), then triage and handle its issues
-   as in the review loop. If that changed code, run the review loop again and verify what the
-   fixes touched. Verification runs at most twice; Act on issues left go under Waiting for you.
+4. **Verify**: follow [verification](../verification/SKILL.md), then triage its issues and handle
+   them as in the review loop, with the verifier's report in place of the review files. If that
+   changed code, run the review loop again and verify what the fixes touched. Verification runs
+   at most twice; Act on issues left go under Waiting for you.
 5. **Report**: do what File says comes before the report, then follow
    [report](../report/SKILL.md). Set Status to `shipped` only when Waiting for you is empty.
 6. **Close**: follow [CLOSE.md](CLOSE.md).
 
 ## Review loop
 
-Each start of the loop has up to four rounds. A round:
+Each start of the loop has up to four rounds, numbered across the run. A round:
 
 1. **Review**: follow [interrogate](../interrogate/SKILL.md) on the commits after Last reviewed,
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
    intent is the plan's goal and decisions. Pass the plan's Not worth fixing, Out-of-scope and
-   Dismissed findings so reviewers don't raise them again. Set Last reviewed to HEAD.
+   Dismissed findings so reviewers don't raise them again. When the commits only fix findings
+   from review or verification, it is a fix round: also pass the findings they fix. The output
+   directory is `.claude/work/<task>/reviews/<round>/`. Set Last reviewed to HEAD.
 2. **Triage**: start one read-only seat on the `ship triage` role. It follows
    [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a separate list.
-   Its prompt carries the plan file path, the merged findings, the diff range and the task's
+   Its prompt carries the plan file path, the round's review files, the diff range and the task's
    scope. It hasn't seen this conversation and didn't write the code, so it judges the code on
-   its merits.
+   its merits. Read its report, not the review files.
 3. **Record**: add the Not worth fixing, Out-of-scope and Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
 4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
-The loop ends when a round has no Act on finding, or at the review cap.
+The loop ends when a round has no Act on finding, when its fixes change only comments or docs, or
+at the review cap.
 
 ## File
 
 In a repo that tracks work in GitHub issues, ship can file the plan's Out of scope work,
-Out-of-scope findings, Follow-ups and Not worth fixing findings; elsewhere the report lists them,
-and nothing is asked or filed. A run that stops before Implement files nothing. Not worth fixing
-items start as `left`, so neither autopilot nor the closing round files them; the user can still
-file one by answering, for example, "F4: file".
+Out-of-scope findings and Follow-ups; elsewhere the report lists them, and nothing is asked or
+filed. A run that stops before Implement files nothing. Not worth fixing findings are never
+offered, but ship files one the user names, for example "file the one about the cleanup cron",
+and adds the issue's link to its line.
 
 Each item gets an id and a recommendation when it is recorded, as the plan template describes.
 Before the report, write Follow-ups. Autopilot then files the recommended items, so the report

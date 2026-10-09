@@ -30,6 +30,12 @@ These findings were judged in an earlier round as not real, not worth fixing or 
 
 {JUDGED_FINDINGS}
 
+## Findings These Fixes Address
+
+The code under review fixes these findings from an earlier round. Check that each fix works and what it breaks. Don't review the design of the whole change again.
+
+{FIXED_FINDINGS}
+
 ## Review Rubric
 
 {RUBRIC_CONTENTS}
@@ -40,7 +46,7 @@ These findings were judged in an earlier round as not real, not worth fixing or 
 
 ## Instructions
 
-Review the code through every lens in the rubric and the code-quality lens above that you find relevant. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
+Review the code through every lens above that you find relevant: the rubric's, and the code-quality lens when there is one. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
 
 For each finding, provide:
 
