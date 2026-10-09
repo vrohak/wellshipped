@@ -12,7 +12,7 @@ reason; and once decided, its outcome: the issue's link, or `left`.
 ```markdown
 # <Task title>
 
-Status: planning | approved | shipped | landed
+Status: planning | approved | shipped
 Delivery: page | pr
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>

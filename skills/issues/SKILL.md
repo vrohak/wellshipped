@@ -30,8 +30,9 @@ asking; file only what the user picks:
   adding `--type Bug|Task|Feature` when the repo's owner defines issue types and `--parent <n>`
   when it belongs to a larger issue. Keep it short and about the problem only: the title names
   the problem, and the body says what is wrong or missing, how it affects people, and the
-  evidence. Never suggest a fix or how to build it. Bulky evidence stays in
-  `.claude/work/<task>/`; name the path. Report each issue's link to the user.
+  evidence. Never suggest a fix or how to build it. Give the evidence as text, such as the steps,
+  the failing assertion or the error, never as a local path: other machines can't open it, and
+  working files get deleted. Report each issue's link to the user.
 
 ## Moving an item
 
