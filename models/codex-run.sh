@@ -32,8 +32,11 @@ esac
 codex=codex
 if ! command -v codex >/dev/null 2>&1; then
   # Windows installs the CLI here, but a shell started before the install may not have it on PATH.
-  codex="$(cygpath -u "${LOCALAPPDATA:-}")/Programs/OpenAI/Codex/bin/codex.exe"
-  [ -x "$codex" ] || { echo "Codex CLI not found" >&2; exit 127; }
+  codex=
+  if [ -n "${LOCALAPPDATA:-}" ] && command -v cygpath >/dev/null 2>&1; then
+    codex="$(cygpath -u "$LOCALAPPDATA")/Programs/OpenAI/Codex/bin/codex.exe"
+  fi
+  [ -n "$codex" ] && [ -x "$codex" ] || { echo "Codex CLI not found" >&2; exit 127; }
 fi
 
 # A seat gets only the shell and file edits, which the sandbox confines. Ignoring the user's config drops
