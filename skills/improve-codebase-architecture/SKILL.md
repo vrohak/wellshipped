@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 This command is _informed_ by the project's own language and constraints and built on a shared design vocabulary:
 
-- Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in the architectural analysis, and don't use "component," "service," "API," or "boundary" as loose stand-ins for them. Things the project itself names keep their names: a React component is still a component, and a lint-enforced import boundary is still a boundary.
+- Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles, such as the deletion test. Use its terms in the architectural analysis as its glossary says.
 - The domain terms are the ones the code and specs already use, and they give names to good seams. The constraints live in the project's instruction file (`CLAUDE.md` or `AGENTS.md`), the specs and architecture docs it points to, and any lint config that restricts imports between modules. There is no glossary or ADR folder; don't create one.
 
 ## Process
