@@ -36,26 +36,11 @@ Apply the **deletion test** to anything you suspect is shallow: would deleting i
 
 ### 2. Present candidates on a page
 
-Publish the report as a private Artifact, a new one for each run, and give the user the link. It is an HTML page, not a document: start with the Artifact tool's quickstart with intent `other`, and follow the design guidance it returns.
-
-Draw with **Mermaid** where relationships are graph-shaped (call graphs, dependencies, sequences), and with hand-built HTML and inline SVG where you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
-
-For each candidate, render a card with:
-
-- **Files**: which files/modules are involved
-- **Problem**: why the current architecture is causing friction
-- **Solution**: plain English description of what would change
-- **Benefits**: explained in terms of locality and leverage, and how tests would improve
-- **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
-- **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
-
-End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
+Publish the report as a private Artifact, a new one for each run, and give the user the link. It is an HTML page, not a document: start with the Artifact tool's quickstart with intent `other`, and follow the design guidance it returns. [HTML-REPORT.md](HTML-REPORT.md) sets what goes on the page: one card per candidate, built around a before/after diagram, and a top recommendation.
 
 **Use the project's own terms for the domain, and the `/codebase-design` vocabulary for the architecture.** If the code and specs call it an "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
-**Constraint conflicts**: documented constraints are revisable, but changing one has a cost. If a candidate crosses one (an architectural rule in the instruction file, a spec or protocol invariant, a lint-enforced import rule), surface it only when the friction is real enough to warrant changing the rule. Mark it clearly in the card (e.g. a warning callout: _"crosses the rule that only hooks read the database, but worth changing because…"_) and say what else has to change with it, such as the rule's enforcement and tests. Don't list every theoretical refactor a constraint forbids. If a candidate would change product behaviour or a security or privacy guarantee, present it as a product decision, not as a refactor.
-
-See [HTML-REPORT.md](HTML-REPORT.md) for the page's structure, diagram patterns and tone.
+**Constraint conflicts**: documented constraints are revisable, but changing one has a cost. If a candidate crosses one (an architectural rule in the instruction file, a spec or protocol invariant, a lint-enforced import rule), surface it only when the friction is real enough to warrant changing the rule, and give its card a constraint callout. Don't list every theoretical refactor a constraint forbids. If a candidate would change product behaviour or a security or privacy guarantee, present it as a product decision, not as a refactor.
 
 Do NOT propose interfaces yet. After publishing, ask the user: "Which of these would you like to explore?"
 
