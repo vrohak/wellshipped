@@ -1,6 +1,6 @@
 ---
 name: issues
-description: Start, finish and file work on a repo's GitHub issues and the project board linked to it. Use in repos that track work in GitHub issues, when a task names an issue, before committing a fix, or when a task ends with a bug or follow-up work outside its scope.
+description: Pick, start, finish and file work on a repo's GitHub issues and the project board linked to it. Use in repos that track work in GitHub issues, when the user asks what to work on, when a task names an issue, before committing a fix, or when a task ends with a bug or follow-up work outside its scope.
 ---
 
 # Issues and the board
@@ -15,6 +15,8 @@ it, never set priority, a milestone or another board field, move an item anywher
 progress, or close an issue except by fixing it. Start and finish without asking; file only what
 the user picks:
 
+- **Pick:** when the user asks what to work on, list the board's Ready issues with the command
+  below and offer them in the order the README gives, leaving out any it says aren't next.
 - **Start:** when a task works on an issue, move it to In progress, following what the README
   says about parent issues.
 - **Finish:** before committing a fix, search open issues for the problem it solves
@@ -50,6 +52,28 @@ the user picks:
 
 These need the token's `project` scope; if they fail on scope, ask the user to run
 `gh auth refresh -s project`.
+
+List a column's open issues with their milestone and priority, which `gh project item-list` leaves
+out when priority is an issue field:
+
+```sh
+owner=$(gh repo view --json owner --jq .owner.login)
+number=<board number>
+column=Ready
+gh api graphql -f owner="$owner" -F number="$number" -f filter="status:\"$column\" is:open" \
+  -f query='query($owner: String!, $number: Int!, $filter: String!) {
+  repositoryOwner(login: $owner) { ... on ProjectV2Owner { projectV2(number: $number) {
+    items(first: 100, query: $filter) { nodes {
+      board: fieldValueByName(name: "Priority") {
+        ... on ProjectV2ItemFieldSingleSelectValue { name } }
+      content { ... on Issue { number title milestone { title }
+        issueFieldValues(first: 20) { nodes { ... on IssueFieldSingleSelectValue {
+          name field { ... on IssueFieldSingleSelect { name } } } } } } } } } } } } }' \
+  --jq '.data.repositoryOwner.projectV2.items.nodes[]
+    | (.board.name // ([.content.issueFieldValues.nodes[]
+        | select(.field.name == "Priority") | .name] | first)) as $p
+    | "#\(.content.number)\t\(.content.milestone.title // "-")\t\($p // "-")\t\(.content.title)"'
+```
 
 Move an item to a column:
 
