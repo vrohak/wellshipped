@@ -60,9 +60,10 @@ With an open pull request, the user lands the work by merging it, so an answer s
 doesn't apply. A run that finds it merged updates the default branch, then leaves and deletes the
 work branch, as steps 1 and 5 of [Land](../commit/SKILL.md#land) describe.
 
-Once the work is on the default branch and the report says so, after any push and its CI, delete
-the task folder, `.claude/work/<task-slug>/`. Its plan, reviews and evidence then describe
-finished work, and a later agent that finds them could take them as current.
+Once the work is on the default branch, the report says so and the closing round has nothing left
+undecided, after any push and its CI, delete the task folder, `.claude/work/<task-slug>/`. Its
+plan and reviews then describe finished work, and a later agent that finds them could take them as
+current.
 
 A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
 only when the user chose to.

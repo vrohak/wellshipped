@@ -8,7 +8,8 @@ disable-model-invocation: true
 
 Build the report from the plan file `.claude/work/<task>/plan.md` and the work done. It goes on a
 private HTML page, into a pull request when the plan's Delivery is `pr` or the user asks for a PR,
-or in the chat when the user asks for it there.
+or in the chat when the user asks for it there. Set the plan's Report to where it went, so a later
+run updates the same report.
 
 ## The reader
 

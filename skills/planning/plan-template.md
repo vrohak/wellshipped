@@ -14,6 +14,7 @@ reason; and once decided, its outcome: the issue's link, or `left`.
 
 Status: planning | approved | shipped
 Delivery: page | pr
+Report: <link to the page or PR the report went to, or chat>
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
 

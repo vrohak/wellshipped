@@ -7,10 +7,10 @@ disable-model-invocation: true
 # Verification
 
 Start one seat on the `verifier` role ([roles.md](../../models/roles.md)). It must not edit
-tracked files. Probes and evidence go where the project's verification skill puts them, in paths
-git ignores, otherwise in a scratch directory. Its prompt carries the change's
-intent and acceptance criteria (the plan file, if there is one), the diff range, the repo path
-and this brief:
+tracked files. Probes go in a scratch directory. Evidence goes where the project's verification
+skill puts it, otherwise in `.claude/work/keep/<task-slug>/`, so a report's links to it outlive
+the session and the task folder. Its prompt carries the change's intent and acceptance criteria
+(the plan file, if there is one), the diff range, the repo path and this brief:
 
 - Use every kind of verification the change can affect, and name the kinds skipped and why:
   the project's checks and tests, the build, API contracts, migrations against existing data,
