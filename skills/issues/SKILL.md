@@ -27,13 +27,15 @@ issue except by fixing it. Start and finish without asking; file only what the u
   instead of a new issue. Then ask the user which to file, recommending file or leave for each
   with the reason, and file only those. Under ship, its File section decides which items get
   filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
-  adding `--type Bug|Task|Feature` when the repo's owner defines issue types and `--parent <n>`
-  when it belongs to a larger issue. Keep it short and about the problem only: the title names
-  the problem, and the body says what is wrong or missing, how it affects people, and the
-  evidence. Never suggest a fix or how to build it. Give the evidence as text, such as the steps,
-  the failing assertion or the error, never as a local path: other machines can't open it, and
-  working files get deleted. Suggest each filed issue's priority, as below, with a one-sentence
-  rationale from the README's priority definitions. Report each issue's link to the user.
+  adding `--type Bug|Task|Feature` when the repo's owner defines issue types, `--parent <n>`
+  when it belongs to a larger issue and `--label` for each existing label whose description fits.
+  Never create a label; if a new one seems useful, say so in your report. Keep it short and about
+  the problem only: the title names the problem, and the body says what is wrong or missing, how
+  it affects people, and the evidence. Never suggest a fix or how to build it. Give the evidence
+  as text, such as the steps, the failing assertion or the error, never as a local path: other
+  machines can't open it, and working files get deleted. Suggest each filed issue's priority, as
+  below, with a one-sentence rationale from the README's priority definitions. Report each
+  issue's link to the user.
 - **Triage:** when the user decides an issue's priority, milestone, column or that it won't be
   done, apply that and whatever the README's triage says follows from it, such as moving the issue
   to Ready once it has a priority. Close what won't be done with
