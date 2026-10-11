@@ -29,7 +29,7 @@ what's risky and what they must decide.
 2. **Waiting for you**: each decision with its id, lettered options with the recommended one
    marked, and what each option means. The reader answers in the terminal, for example "D2: B".
 3. **Decided for you**, after an autopilot run: each choice, why, and how to undo it.
-4. The project's final-report sections when its instructions define them; otherwise what
+4. The final-report sections the user's or project's instructions define; otherwise what
    changed, how it was verified, risks and regressions, cleanup and follow-ups.
 5. **Out of scope**: the plan's Out of scope work and Out-of-scope findings: what each is or what
    goes wrong, in plain words.
@@ -64,4 +64,4 @@ showing screenshots.
 
 After a page or a PR, give the link; then, as a short list, the Waiting for you items, the
 undecided items to file and, while the next step waits on the user, the proposed commit title;
-then anything the project's instructions say to tell the user in the session.
+then anything the user's or project's instructions say to tell the user in the session.

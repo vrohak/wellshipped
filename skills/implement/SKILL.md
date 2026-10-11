@@ -20,11 +20,11 @@ share no files, such as separate packages, or for one mechanical edit across man
 run on the `implement writers` role, each in its own worktree. Commit the work so far before
 starting them, since a worktree starts from the last commit, and merge their results here.
 
-Update tests and docs with the change, as the project's instructions say. Run the project's
-checks and fix what the change broke. In the plan file, record each with the reason: a failure
-the change didn't cause under Out-of-scope findings; a check that can't run under Verification,
-and also under Out-of-scope findings when the repo itself keeps it from running, such as a broken
-harness. Never weaken a test to make it pass.
+Update the tests and docs the change affects. Run the project's checks and fix what the change
+broke. In the plan file, record each with the reason: a failure the change didn't cause under
+Out-of-scope findings; a check that can't run under Verification, and also under Out-of-scope
+findings when the repo itself keeps it from running, such as a broken harness. Never weaken a
+test to make it pass.
 
 ## Check coverage
 

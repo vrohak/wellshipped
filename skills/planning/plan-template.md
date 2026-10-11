@@ -49,7 +49,8 @@ goes wrong, and whether it was declined.
 
 ## Follow-ups
 
-Next features or improvements after this change, as the project's instructions define them.
+Next features or improvements after this change, as the user's or project's instructions define
+them.
 
 ## Not worth fixing
 
