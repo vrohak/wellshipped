@@ -11,6 +11,11 @@ Use a Conventional Commit title in plain language that says why the change matte
 example `fix(pwa): tiles no longer flash when replaced`. The scope is the app, package or
 feature the change is about. Follow the repo's own convention when its history uses another.
 
+Mark a change that breaks what is already installed or deployed, such as stored data that needs
+a reset, apps on an older version or an API's callers, with `!` after the scope
+(`feat(api)!: ...`), and add a `BREAKING CHANGE:` footer, beside any `Fixes #<n>`, that says
+what breaks and the reset, migration or deployment step it needs.
+
 Before committing a fix in a repo that tracks work in GitHub issues, follow Finish in the issues
 skill: it finds the issue the fix resolves and says how the commit references it. Checkpoints skip
 it; the commit that squashes them doesn't.
