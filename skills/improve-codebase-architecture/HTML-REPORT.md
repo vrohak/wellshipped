@@ -30,7 +30,7 @@ Each candidate is one `<article>`:
 - **Before / After diagram**: the centrepiece. Side by side on a wide screen, stacked on a phone. See patterns below.
 - **Problem**: one sentence. What hurts.
 - **Solution**: one sentence. What changes.
-- **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
+- **Wins**: bullets of six words or fewer, such as "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
 - **Constraint callout** (if applicable): one line in an amber-tinted box naming the documented rule the candidate crosses and why changing it pays off.
 
 No paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.
