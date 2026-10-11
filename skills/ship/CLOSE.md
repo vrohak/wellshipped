@@ -34,7 +34,7 @@ update says what the push triggered and the final CI status.
 
 ## Land
 
-- **Land on main**: land `work/<task-slug>` as [commit](../commit/SKILL.md#land) describes,
+- **Land on main**: land the work branch as [commit](../commit/SKILL.md#land) describes,
   squashed into one commit with the title.
 - **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as the report
   skill describes.
@@ -52,12 +52,13 @@ resolved conflicts in commits that aren't the work's, the first review round als
 those commits changed, from their range-diff. Then squash the work back into one commit with the
 title and go on with the landing or the push.
 
-When ship started on a branch other than the default, the work stays there: the options name that
-branch, landing squashes the work on it, a push pushes it and a PR is opened from it.
+When ship started on a branch other than the default that it didn't make the work branch, the work
+stays there: the options name that branch, landing squashes the work on it, a push pushes it and a
+PR is opened from it.
 
 With an open pull request, the user lands the work by merging it, so an answer such as "land"
-doesn't apply. A run that finds it merged switches to the default branch, pulls it and deletes
-`work/<task-slug>`.
+doesn't apply. A run that finds it merged updates the default branch, then leaves and deletes the
+work branch, as steps 1 and 5 of [Land](../commit/SKILL.md#land) describe.
 
 Once the work is on the default branch and the report says so, after any push and its CI, delete
 the task folder, `.claude/work/<task-slug>/`. Its plan, reviews and evidence then describe

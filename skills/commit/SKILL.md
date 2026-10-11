@@ -36,10 +36,27 @@ Landing puts a work branch on the default branch, locally; pushing it belongs to
 2. When the default branch has commits the work doesn't, catch up on them, as below.
 3. Squash the checkpoints, rebase only the work's own commits onto the default branch
    (`git rebase --onto <default> <where the work started>`) and run the project's checks.
-4. Fast-forward the default branch to the work, switch to it and delete the work branch.
+4. Fast-forward the default branch to the work. When it moved after step 2, for example because
+   another session landed meanwhile, go back to step 2.
+5. Switch to the default branch and delete the work branch.
 
 Landing stops and keeps the work branch when a check fails or when uncommitted changes that
 aren't the work's are in the way. It never stashes or discards them.
+
+### From a worktree
+
+Git won't move or switch to a branch that another worktree has checked out. When the work is in a
+linked worktree and another checkout has the default branch:
+
+- Move the default branch by pushing to it from the worktree, `git push . <commit>:<default>`, in
+  steps 1 and 4. A push only fast-forwards, so a rejected one means the default branch moved.
+- With `receive.denyCurrentBranch` set to `updateInstead`, the push also updates that checkout's
+  files, and is refused while it has uncommitted changes. Set it in the repo's config when it
+  isn't.
+- A push refused with `Up-to-date check failed` can mean another landing holds that checkout's
+  `index.lock`. Wait and push again; never delete the lock.
+- In step 5, detach at the default branch (`git switch --detach <default>`) instead of switching
+  to it.
 
 ## Catching up
 
