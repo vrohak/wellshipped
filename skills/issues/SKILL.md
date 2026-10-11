@@ -34,13 +34,13 @@ issue except by fixing it. Start and finish without asking; file only what the u
   the failing assertion or the error, never as a local path: other machines can't open it, and
   working files get deleted. Suggest each filed issue's priority, as below, with a one-sentence
   rationale from the README's priority definitions. Report each issue's link to the user.
-- **Triage:** when the user decides an issue's priority, milestone or that it won't be done,
-  apply that and whatever the README's triage says follows from it, such as moving the issue to
-  Ready once it has a priority. Close what won't be done with
-  `gh issue close <n> --reason "not planned" --comment <the user's reason>`. When the user asks to
-  triage, suggest a priority for each open issue that has none and no pending suggestion, and move
-  on, as the README's triage says, any issue that is still untriaged on the board but now has a
-  priority.
+- **Triage:** when the user decides an issue's priority, milestone, column or that it won't be
+  done, apply that and whatever the README's triage says follows from it, such as moving the issue
+  to Ready once it has a priority. Close what won't be done with
+  `gh issue close <n> --reason "not planned"`, adding the user's reason as `--comment` when they
+  give one. When the user asks to triage, suggest a priority for each issue in the untriaged
+  column that has none and no pending suggestion, and move on, as the README's triage says, any
+  issue in that column that now has a priority.
 
 ## Board commands
 
