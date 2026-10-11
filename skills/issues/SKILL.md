@@ -10,9 +10,9 @@ one. Its README defines the columns, triage and where specs live; read it once p
 `gh project view <number> --owner <owner> --format json --jq .readme`. An issue links the spec
 section it concerns instead of restating it. Without a board, skip the board steps.
 
-People triage; agents do not. Never set priority, a milestone or another board field, move an
-item anywhere but In progress, or close an issue except by fixing it. Start and finish without
-asking; file only what the user picks:
+People triage; agents only carry out what the user decides. Unless the user decided it, never set
+priority, a milestone or another board field, move an item anywhere but In progress, or close an
+issue except by fixing it. Start and finish without asking; file only what the user picks:
 
 - **Start:** when a task works on an issue, move it to In progress, following what the README
   says about parent issues.
@@ -33,20 +33,46 @@ asking; file only what the user picks:
   evidence. Never suggest a fix or how to build it. Give the evidence as text, such as the steps,
   the failing assertion or the error, never as a local path: other machines can't open it, and
   working files get deleted. Report each issue's link to the user.
+- **Triage:** when the user decides an issue's priority, milestone or that it won't be done,
+  apply that and whatever the README's triage says follows from it, such as moving the issue to
+  Ready once it has a priority. Close what won't be done with
+  `gh issue close <n> --reason "not planned" --comment <the user's reason>`.
 
-## Moving an item
+## Board commands
 
-These commands need the token's `project` scope; if they fail on scope, ask the user to run
+These need the token's `project` scope; if they fail on scope, ask the user to run
 `gh auth refresh -s project`.
+
+Move an item to a column:
 
 ```sh
 owner=$(gh repo view --json owner --jq .owner.login)
 number=<board number>
+column='In progress'
 project=$(gh project view "$number" --owner "$owner" --format json --jq .id)
 status='.fields[] | select(.name=="Status")'
 field=$(gh project field-list "$number" --owner "$owner" --format json --jq "$status | .id")
 option=$(gh project field-list "$number" --owner "$owner" --format json \
-  --jq "$status | .options[] | select(.name | ascii_downcase == \"in progress\") | .id")
+  --jq "$status | .options[] | select(.name | ascii_downcase == (\"$column\" | ascii_downcase)) | .id")
 item=$(gh project item-add "$number" --owner "$owner" --url <issue-url> --format json --jq .id)
 gh project item-edit --project-id "$project" --id "$item" --field-id "$field" --single-select-option-id "$option"
+```
+
+A board's single-select field is set the same way with its name in place of Status. A field the
+board lists with no options, such as Priority in an organization, is the organization's issue
+field and is set on the issue:
+
+```sh
+name=Priority
+value=High
+ids=$(gh api graphql -f owner="$owner" -f query='query($owner: String!) {
+  organization(login: $owner) { issueFields(first: 50) { nodes {
+    ... on IssueFieldSingleSelect { id name options { id name } } } } } }' \
+  --jq ".data.organization.issueFields.nodes[] | select(.name == \"$name\")
+    | \"\(.id) \(.options[] | select(.name == \"$value\") | .id)\"")
+issue=$(gh issue view <n> --json id --jq .id)
+gh api graphql -f issue="$issue" -f field="${ids% *}" -f option="${ids#* }" -f query='
+  mutation($issue: ID!, $field: ID!, $option: ID!) { setIssueFieldValue(input: {
+    issueId: $issue, issueFields: [{ fieldId: $field, singleSelectOptionId: $option }] }) {
+    issue { number } } }'
 ```
