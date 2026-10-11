@@ -2,7 +2,8 @@
 # Runs one GPT seat (see roles.md) through Codex CLI and writes its final message to <output-file>.
 # Usage: codex-run.sh <read-only|scratch> <workdir> <prompt-file> <output-file>
 # GPT never changes real files: `read-only` cannot write at all, and `scratch` can write only inside
-# a <workdir> under the temp directory. Codex's own transcript goes to <output-file>.log.
+# a <workdir> under the temp directory. Codex's own transcript goes to a temp file, kept only when the
+# run fails, so it never lands next to <output-file> where a reader of the seat's answers would find it.
 set -euo pipefail
 
 if [ $# -ne 4 ]; then
@@ -10,6 +11,7 @@ if [ $# -ne 4 ]; then
   exit 2
 fi
 mode=$1 workdir=$2 prompt=$3 out=$4
+tmp=${TMPDIR:-${TEMP:-/tmp}}
 
 canonical() {
   (cd "$1" && if command -v cygpath >/dev/null 2>&1; then cygpath -m "$(pwd -P)"; else pwd -P; fi) |
@@ -20,7 +22,7 @@ case $mode in
   read-only) sandbox=read-only ;;
   scratch)
     sandbox=workspace-write
-    temp_root=$(canonical "${TMPDIR:-${TEMP:-/tmp}}")
+    temp_root=$(canonical "$tmp")
     case "$(canonical "$workdir")/" in
       "$temp_root"/*) ;;
       *) echo "scratch workdir must be under $temp_root, got: $workdir" >&2; exit 2 ;;
@@ -39,6 +41,8 @@ if ! command -v codex >/dev/null 2>&1; then
   [ -n "$codex" ] && [ -x "$codex" ] || { echo "Codex CLI not found" >&2; exit 127; }
 fi
 
+log=$(mktemp "$tmp/codex-run.XXXXXX")
+
 # A seat gets only the shell and file edits, which the sandbox confines. Ignoring the user's config drops
 # its MCP servers and plugins, and the disabled features cover the default-on tools that act outside
 # the sandbox: ChatGPT apps on the account, computer use and the browser. Auth still comes from
@@ -47,13 +51,14 @@ fi
 if ! timeout 60m "$codex" exec --ignore-user-config -c 'windows.sandbox="elevated"' \
   --disable apps --disable plugins --disable computer_use --disable browser_use \
   -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"' -s "$sandbox" --ephemeral \
-  --skip-git-repo-check -C "$workdir" -o "$out" - <"$prompt" >"$out.log" 2>&1; then
-  echo "codex exec failed or timed out; last lines of $out.log:" >&2
-  tail -n 20 "$out.log" >&2
+  --skip-git-repo-check -C "$workdir" -o "$out" - <"$prompt" >"$log" 2>&1; then
+  echo "codex exec failed or timed out; last lines of $log:" >&2
+  tail -n 20 "$log" >&2
   exit 1
 fi
 if [ ! -s "$out" ]; then
-  echo "codex exec wrote no final message; see $out.log" >&2
+  echo "codex exec wrote no final message; see $log" >&2
   exit 1
 fi
+rm -f "$log"
 echo "done: $out"
