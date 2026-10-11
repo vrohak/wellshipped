@@ -2,7 +2,7 @@
 
 My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
 most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
-each review, exploration and build seat.
+each review, exploration and build seat, and at what effort.
 
 ## Requirements
 
