@@ -10,9 +10,10 @@ one. Its README defines the columns, triage and where specs live; read it once p
 `gh project view <number> --owner <owner> --format json --jq .readme`. An issue links the spec
 section it concerns instead of restating it. Without a board, skip the board steps.
 
-People triage; agents only carry out what the user decides. Unless the user decided it, never set
-priority, a milestone or another board field, move an item anywhere but In progress, or close an
-issue except by fixing it. Start and finish without asking; file only what the user picks:
+People triage; agents only carry out what the user decides. Unless the user or the README decided
+it, never set priority, a milestone or another board field, move an item anywhere but In
+progress, or close an issue except by fixing it. Start and finish without asking; file only what
+the user picks:
 
 - **Start:** when a task works on an issue, move it to In progress, following what the README
   says about parent issues.
@@ -28,8 +29,9 @@ issue except by fixing it. Start and finish without asking; file only what the u
   with the reason, and file only those. Under ship, its File section decides which items get
   filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
   adding `--type Bug|Task|Feature` when the repo's owner defines issue types, `--parent <n>`
-  when it belongs to a larger issue and `--label` for each existing label whose description fits.
-  Never create a label; if a new one seems useful, say so in your report. Keep it short and about
+  when it belongs to a larger issue, `--label` for each existing label whose description fits, and
+  `--milestone <title>` when the README's triage gives new issues one. Never create a label; if a
+  new one seems useful, say so in your report. Keep it short and about
   the problem only: the title names the problem, and the body says what is wrong or missing, how
   it affects people, and the evidence. Never suggest a fix or how to build it. Give the evidence
   as text, such as the steps, the failing assertion or the error, never as a local path: other
