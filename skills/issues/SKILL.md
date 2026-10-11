@@ -32,11 +32,15 @@ issue except by fixing it. Start and finish without asking; file only what the u
   the problem, and the body says what is wrong or missing, how it affects people, and the
   evidence. Never suggest a fix or how to build it. Give the evidence as text, such as the steps,
   the failing assertion or the error, never as a local path: other machines can't open it, and
-  working files get deleted. Report each issue's link to the user.
+  working files get deleted. Suggest each filed issue's priority, as below, with a one-sentence
+  rationale from the README's priority definitions. Report each issue's link to the user.
 - **Triage:** when the user decides an issue's priority, milestone or that it won't be done,
   apply that and whatever the README's triage says follows from it, such as moving the issue to
   Ready once it has a priority. Close what won't be done with
-  `gh issue close <n> --reason "not planned" --comment <the user's reason>`.
+  `gh issue close <n> --reason "not planned" --comment <the user's reason>`. When the user asks to
+  triage, suggest a priority for each open issue that has none and no pending suggestion, and move
+  on, as the README's triage says, any issue that is still untriaged on the board but now has a
+  priority.
 
 ## Board commands
 
@@ -76,3 +80,8 @@ gh api graphql -f issue="$issue" -f field="${ids% *}" -f option="${ids#* }" -f q
     issueId: $issue, issueFields: [{ fieldId: $field, singleSelectOptionId: $option }] }) {
     issue { number } } }'
 ```
+
+To suggest a value instead of setting it, add `suggest: true, confidence: LOW|MEDIUM|HIGH,
+rationale: "<why>"` to the field input; the user accepts or declines it on the issue. Suggesting
+isn't setting: it needs no decision from the user. Where priority is a board field rather than an
+issue field, there are no suggestions; give it in your report instead.
