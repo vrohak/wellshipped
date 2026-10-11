@@ -30,8 +30,8 @@ the user picks:
   filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
   adding `--type Bug|Task|Feature` when the repo's owner defines issue types, `--parent <n>`
   when it belongs to a larger issue, `--label` for each existing label whose description fits, and
-  `--milestone <title>` when the README's triage gives new issues one. Never create a label; if a
-  new one seems useful, say so in your report. Keep it short and about
+  `--milestone <title>` when the README's triage gives new issues one. Never create a label unless
+  the user asks for it; if a new one seems useful, say so in your report. Keep it short and about
   the problem only: the title names the problem, and the body says what is wrong or missing, how
   it affects people, and the evidence. Never suggest a fix or how to build it. Give the evidence
   as text, such as the steps, the failing assertion or the error, never as a local path: other
