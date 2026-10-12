@@ -20,7 +20,7 @@ worktrees they reuse.
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
   is rerun on Opus.
-- **For `worktree-session` to open a window:** Windows Terminal on Windows, or tmux on Linux
+- **For `spin-up` to open a window:** Windows Terminal on Windows, or tmux on Linux
   with Claude Code running inside it. Without them, it prints the command that opens the session.
 
 ## Install

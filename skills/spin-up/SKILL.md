@@ -1,12 +1,14 @@
 ---
-name: worktree-session
-description: Start a separate Claude Code session in a worktree slot to work on a task, and open it in a terminal window the user can watch. Use when the user asks to spin up, start or open a new session or worktree for a task, or for a `claude -w` session.
+name: spin-up
+description: Start a separate Claude Code session in the background for a task of its own, and open it in a terminal window the user can watch. Use when the user asks to spin up, start or open a new session, agent or worktree for a task. Pieces of the current task go to subagents instead.
 ---
 
-# Worktree session
+# Spin up
 
-The new session is a Claude Code background session in a [worktree slot](../../worktrees.md),
-on a new work branch that lands on its target. Closing the window that shows it leaves it running.
+The new session works on its own: in a [worktree slot](../../worktrees.md), on a new work branch
+that lands on its target, and the user can attach to it and talk to it. Closing the window that
+shows it leaves it running. Pieces of the current task go to subagents instead, whose work the
+session that started them merges.
 
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
    `fix-invite-expiry`. The name is the session's and its work branch's, so pick one that no
