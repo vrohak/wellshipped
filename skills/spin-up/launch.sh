@@ -57,20 +57,27 @@ start_session() {
   fi
 }
 
-if ! start_session; then
+if ! out=$(start_session 2>&1); then
+  printf '%s\n' "$out" >&2
   bash "$worktree_sh" remove "$worktree" >/dev/null
   echo "the session didn't start, so $worktree is removed" >&2
   exit 1
 fi
+printf '%s\n' "$out"
 echo "worktree: $worktree"
 
-if [ -n "${TMUX:-}" ]; then
+# Attach by id: `claude attach <name>` also matches other sessions whose task text mentions the
+# name, such as briefs of sessions started together, and then refuses as ambiguous.
+id=$(printf '%s\n' "$out" | awk '$1 == "backgrounded" { print $3; exit }')
+if [ -z "$id" ]; then
+  echo "Couldn't read the session's id above. Open it from: claude agents"
+elif [ -n "${TMUX:-}" ]; then
   # A tmux window gets the tmux server's environment, not this script's.
   clean=()
   for marker in "${markers[@]}"; do clean+=(-u "$marker"); done
-  tmux new-window -n "$name" -c "$PWD" env "${clean[@]}" claude attach "$name"
+  tmux new-window -n "$name" -c "$PWD" env "${clean[@]}" claude attach "$id"
 elif command -v wt.exe >/dev/null 2>&1 && [ -z "${SSH_CONNECTION:-}" ]; then
-  wt.exe -d "$(cygpath -w "$PWD")" claude attach "$name"
+  wt.exe -d "$(cygpath -w "$PWD")" claude attach "$id"
 else
-  echo "Open it with: claude attach $name"
+  echo "Open it with: claude attach $id"
 fi
