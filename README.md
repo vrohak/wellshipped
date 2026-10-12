@@ -10,8 +10,10 @@ change a repo and keep a task's working files, and which branch their work lands
 
 - **Opus as the session model.** `/ship` and `/implement` write code in the session that runs
   them, and `models/roles.md` lets only Opus make changes that land.
-- **A claude.ai sign-in.** `report` and `improve-codebase-architecture` publish their pages with
-  Claude Code's Artifact tool. Without it, a report can still go into a pull request or the chat.
+- **A claude.ai sign-in.** `report`, `improve-codebase-architecture` and `prototype` publish their
+  pages with Claude Code's Artifact tool, and `to-questionnaire` writes a Claude Doc. Without it, a
+  report can still go into a pull request or the chat, a logic prototype is a local file and a
+  questionnaire a Markdown file.
 - **The GitHub CLI**, signed in, for `issues`, `pr`, `wayfinder` and pull requests from `/ship`.
 - **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, triage, checkers and a
   verifier. Expect it to take a large share of a smaller plan's limits.
