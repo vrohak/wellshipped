@@ -52,8 +52,8 @@ wherever the plugin is installed. The manifest has no `version`, so every commit
 Some skills started as copies of MIT-licensed skills. They are maintained here and don't follow
 upstream. The license texts are in [LICENSES](LICENSES).
 
-- arena, blast-radius, create-verification-skill, how, interrogate, maintain-verification-skill,
-  swarm and unslop come from [pstack](https://github.com/cursor/plugins/tree/main/pstack),
+- arena, blast-radius, create-verification-skill, how, interrogate, maintain-verification-skill
+  and unslop come from [pstack](https://github.com/cursor/plugins/tree/main/pstack),
   copyright Lauren Tan, forked at `d0ef80d`. triage-findings includes guidance from interrogate's
   lead judgment.
 - codebase-design, domain-modeling, grilling, improve-codebase-architecture, prototype,

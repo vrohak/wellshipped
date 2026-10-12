@@ -10,7 +10,6 @@ Skills that start seats look up their models here. Change a role on its line and
 | interrogate reviewers | Opus, GPT |
 | how explorer | GPT |
 | how explainer | Opus |
-| swarm workers | Opus |
 | ultracheck fact-checkers | Opus, GPT |
 | ultracheck scout | Opus |
 | implement writers | Opus |
@@ -28,7 +27,7 @@ Fan out with subagents: Opus seats through the Agent tool and GPT seats through 
 
 GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory that is deleted afterwards. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
 
-A role that writes permanent changes, such as swarm workers that edit code, must be Opus.
+A role that writes permanent changes, such as implement writers, must be Opus.
 
 ## Running a seat
 
