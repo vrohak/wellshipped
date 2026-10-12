@@ -72,7 +72,7 @@ The answer isn't part of the body; it's recorded on resolution (see [Work throug
 
 Run `gh` inside the repo, which it infers from the git remote, and pass multi-line bodies through a heredoc or `--body-file`. Write `#<n>` only with a real number: GitHub links any `#<n>` to whatever issue has that number.
 
-The map and its tickets are issues, so the issues skill ([issues](../issues/SKILL.md)) applies to them: searching before creating, issue types, the board and what agents may not do there. Two things differ: map and ticket bodies follow this skill's formats instead of its filing rules, and wayfinder closes its own tickets as this skill describes, including as not planned.
+The map and its tickets are issues, so the issues skill ([issues](../issues/SKILL.md)) applies to them: searching before creating, issue types, the board and what agents may not do there. Three things differ: map and ticket bodies follow this skill's formats instead of its filing rules, wayfinder creates the `wayfinder:*` labels below, and it closes its own tickets as this skill describes, including as not planned.
 
 - **Labels**: before charting, run `gh label create <label> --force` for `wayfinder:map` and each `wayfinder:<type>`. `gh issue create` fails on a label the repo lacks.
 - **Create the map**: `gh issue create --label wayfinder:map --title <title> --body-file <file>`.
