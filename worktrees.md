@@ -16,7 +16,9 @@ A subagent works where it is started and leaves landing to the session that star
 Each task works on its own branch and lands it on its target: the branch the user names, otherwise
 the branch checked out where the session started, or the default branch where none is. The target
 is recorded as `branch.<work branch>.target` in git config; a work branch without one lands on the
-default branch. A session keeps its target for its later tasks unless the user names another.
+default branch. The default branch is the one `origin/HEAD` points to, or the main checkout's
+branch when there is no `origin/HEAD`. A session keeps its target for its later tasks unless the
+user names another.
 
 ## Adding a worktree
 

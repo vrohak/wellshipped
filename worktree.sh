@@ -31,6 +31,16 @@ copy_included() {
   done < "$main/.worktreeinclude"
 }
 
+# The default branch, as worktrees.md defines it.
+default_branch() {
+  local ref
+  if ref=$(git -C "$main" symbolic-ref --short -q refs/remotes/origin/HEAD); then
+    printf '%s\n' "${ref#origin/}"
+  else
+    git -C "$main" symbolic-ref --short HEAD
+  fi
+}
+
 add() {
   local work=$1 target=$2 worktree="$worktrees/$1" exclude dir tries=0
   case $work in
@@ -77,7 +87,7 @@ remove() {
   fi
   [ -z "$(git -C "$top" status --porcelain)" ] || fail "uncommitted changes in $top"
   if work=$(git -C "$top" symbolic-ref --short -q HEAD); then
-    target=$(git -C "$main" config "branch.$work.target") || target=$(git -C "$main" symbolic-ref --short HEAD)
+    target=$(git -C "$main" config "branch.$work.target") || target=$(default_branch)
     git -C "$main" merge-base --is-ancestor "$work" "$target" || fail "$work hasn't landed on $target"
   fi
 
