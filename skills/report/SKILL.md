@@ -23,7 +23,7 @@ what's risky and what they must decide.
 - Never overstate. Separate what was verified from what is assumed, and keep each risk as big as
   it is.
 - Put screenshots from the verification evidence beside the claims they prove. The page and the
-  pull request carry their own copies, since releasing the slot deletes the evidence.
+  pull request carry their own copies, since removing the task's worktree deletes the evidence.
 
 ## Contents, in order
 

@@ -5,14 +5,14 @@ description: Start a separate Claude Code session in the background for a task o
 
 # Spin up
 
-The new session works on its own: in a [worktree slot](../../worktrees.md), on a new work branch
-that lands on its target, and the user can attach to it and talk to it. Closing the window that
-shows it leaves it running. Pieces of the current task go to subagents instead, whose work the
-session that started them merges.
+The new session works on its own: in a [worktree](../../worktrees.md) of its own, on a new work
+branch that lands on its target, and the user can attach to it and talk to it. Closing the window
+that shows it leaves it running. Pieces of the current task go to subagents instead, whose work
+the session that started them merges.
 
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
-   `fix-invite-expiry`. The name is the session's and its work branch's, so pick one that no
-   branch has.
+   `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick
+   one that no branch has.
 2. **Pick the target**: the branch the user names, otherwise your own
    [target](../../worktrees.md#target). Sessions started for one effort, such as tasks on a
    feature branch, share its target and land there.
@@ -22,11 +22,12 @@ session that started them merges.
    constraints this conversation settled. Leave out what the repository's instructions already
    say. To have the session run a skill, such as `/ship`, start the brief with its command.
 4. **Launch** it from anywhere in the repository with
-   `bash <this skill's directory>/launch.sh <name> <target> <brief-file>`.
-5. **Tell the user** the name, the id the script printed, the target and the slot.
+   `bash <this skill's directory>/launch.sh <name> <target> <brief-file>`. It adds the session's
+   worktree and tells the session to enter it.
+5. **Tell the user** the name, the id the script printed, the target and the worktree.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
    after an hour unattended or a reboot. `claude agents` lists the sessions, and `claude rm <id>`
-   deletes one once it has released its slot, which stays for the next task.
+   deletes one once it has removed its worktree.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
 gets one, and in a new Windows Terminal window on a Windows desktop. Anywhere else, such as over

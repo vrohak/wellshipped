@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Ship
 
 Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
-The plan is `.claude/work/plan.md` in the task's slot (format: [plan-template.md](../planning/plan-template.md)).
+The plan is `.claude/work/plan.md` in the task's worktree (format: [plan-template.md](../planning/plan-template.md)).
 Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
 across context compaction, and the triage seat and the report read it.
 
@@ -64,9 +64,9 @@ Stop conditions:
 
 ## Worktree, branch and checkpoints
 
-Ship works in a [worktree slot](../../worktrees.md). Started outside the task's slot, it moves with
-the EnterWorktree tool's `path` into the slot that holds the task's plan, or else takes a slot for
-a work branch named after the task. While the work branch has no commits of
+Ship works in the [task's worktree](../../worktrees.md). Started outside it, ship moves with the
+EnterWorktree tool's `path` into the worktree that holds the task's plan, or else adds one for a
+work branch named after the task. While the work branch has no commits of
 its own, update the target as step 1 of [Land](../commit/LAND.md#land) describes and fast-forward
 the work branch to it. If the plan has no Base, record the current commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint

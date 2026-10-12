@@ -22,11 +22,11 @@ title and go on with the landing or the push.
 With an open pull request, the user lands the work by merging it. A run that finds it merged
 updates the target as step 1 of [Land](../commit/LAND.md#land) describes, then detaches at the
 target and deletes the work branch with `git branch -D`, since a squash merge leaves the branch
-looking unlanded to `slot.sh release`.
+looking unlanded to `worktree.sh remove`.
 
 Once the work has landed, the report says so and the closing round has nothing left undecided,
-after any push and its CI, release the slot as [worktrees.md](../../worktrees.md#releasing-a-slot)
-describes.
+after any push and its CI, remove the task's worktree as
+[worktrees.md](../../worktrees.md#removing-a-worktree) describes.
 
 A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
 only when the user chose to.

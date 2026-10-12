@@ -3,9 +3,9 @@
 ## Land
 
 Landing puts a work branch on its [target](../../worktrees.md#target), locally; pushing it
-belongs to the pr skill. Work lands from its linked worktree, usually its
-[slot](../../worktrees.md), where git won't switch to the target, so landing moves the target by
-pushing to it: `git push . <commit>:<target>`.
+belongs to the pr skill. Work lands from its linked worktree, usually the
+[task's worktree](../../worktrees.md), where git won't switch to the target, so landing moves the
+target by pushing to it: `git push . <commit>:<target>`.
 
 1. Update the target: when it tracks a remote, fetch and push its upstream to it. When that can't
    fast-forward, leave the target as it is.
@@ -15,8 +15,8 @@ pushing to it: `git push . <commit>:<target>`.
 4. Push the work to the target. A push only fast-forwards, so a rejected one means the target
    moved, for example because another session landed meanwhile: go back to step 2.
 5. Stay on the work branch until the task is done, so later work goes on it and lands the same
-   way. Releasing the slot removes it, as [worktrees.md](../../worktrees.md#releasing-a-slot)
-   describes.
+   way. Removing the task's worktree deletes the branch, as
+   [worktrees.md](../../worktrees.md#removing-a-worktree) describes.
 
 Landing stops when a check fails or when uncommitted changes that aren't the work's are in the
 way. It never stashes or discards them.

@@ -4,7 +4,7 @@ My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and 
 most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
 each review, exploration and build seat, and at what effort. `worktrees.md` sets where sessions
 change a repo and keep a task's working files, and which branch their work lands on, and
-`slot.sh` takes and releases the worktrees they reuse.
+`worktree.sh` adds and removes each task's worktree.
 
 ## Requirements
 
