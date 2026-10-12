@@ -36,8 +36,8 @@ update says what the push triggered and the final CI status.
 
 - **Land on main**: land the work branch as [commit](../commit/SKILL.md#land) describes,
   squashed into one commit with the title.
-- **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as the report
-  skill describes.
+- **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as
+  [report](../report/SKILL.md#pull-request) describes.
 - **Land on main and push**: land on main, then push the default branch and follow its CI, as
   [pr](../pr/SKILL.md) describes.
 - **Not yet**: keep the branch. The report says how to land later: answer, for example, "land",
