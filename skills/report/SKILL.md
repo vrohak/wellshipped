@@ -38,8 +38,8 @@ what's risky and what they must decide.
 7. **Not worth fixing**: one visible line with the count, such as "10 real findings left unfixed
    on purpose", and every entry collapsed below it, one line each: what goes wrong, then why it
    isn't worth fixing. The reader scans them to check the calls, and can name one to file.
-8. **Next step**, while ship's closing round waits on the user: the proposed commit title and the
-   choices that round offers.
+8. **Next step**, for work ship lands: the commit title it lands as and, while ship's closing round
+   waits on the user, the push that round offers.
 
 Show each item ship can file, in the follow-ups or Left to fix, with what the plan template gives
 it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
@@ -65,6 +65,5 @@ showing screenshots.
 ## In the terminal
 
 After a page or a PR, give the link; then, as a short list, the Waiting for you items, the
-undecided items to file under Follow-ups and Left to fix and, while the next step waits on the
-user, the proposed commit title; then anything the user's or project's instructions say to tell
-the user in the session.
+undecided items to file under Follow-ups and Left to fix and, for work ship lands, the commit
+title; then anything the user's or project's instructions say to tell the user in the session.

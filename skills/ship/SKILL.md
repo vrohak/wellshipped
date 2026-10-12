@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` picks landing on main and pushing as the next step.
+description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` also pushes the landed commit.
 argument-hint: "[auto] [pr|push] [plan or task]"
 disable-model-invocation: true
 ---
@@ -20,7 +20,7 @@ or task starts at the first other word, so a task that mentions "pr" sets no opt
 - `auto` runs in autopilot (see Questions) for this run only; without it the run is interactive.
 - `pr` sets the plan's Delivery to `pr`, including a plan this run writes: the report goes into a
   pull request instead of a page.
-- `push` answers the closing round's Next step with **Land on main and push**, for this run only
+- `push` answers the closing round's Push question with **Push**, for this run only
   ([CLOSE.md](CLOSE.md)). It is the user's go-ahead for that push and for whatever the push
   triggers, such as a deploy. With `pr` it changes nothing: the user lands a PR by merging it.
 
@@ -28,7 +28,7 @@ A described task, or a named plan at Status `planning`, starts at Plan. Otherwis
 plan, or the only plan at Status `approved`; without one, stop and point the user at `/planning`.
 A plan that has a Base was started before: resume where the plan file and the branch show the work
 stopped. When the user has answered, in the plan file or with the request, start with Answers in
-[CLOSE.md](CLOSE.md); with a `shipped` plan and no answers, start with the closing round there.
+[CLOSE.md](CLOSE.md); with a `shipped` plan and no answers, start with Land there.
 
 ## Questions
 
@@ -64,14 +64,14 @@ Stop conditions:
 
 ## Worktree, branch and checkpoints
 
-Ship never works on the default branch in the main checkout. Started there, it moves into a linked
-worktree with the EnterWorktree tool before writing anything: the one whose `.claude/work/` holds
-the task's folder, or else a new one named after the task. In a linked worktree on a branch with no commits of its own, update the default branch as
+Started in the main checkout, ship moves with the EnterWorktree tool into the linked worktree whose
+`.claude/work/` holds the task's folder, or else a new one named after the task. In a linked
+worktree on a branch with no commits of its own, update the default branch as
 step 1 of [Land](../commit/LAND.md#land) describes, fast-forward the worktree's branch to it and
 make that branch the work branch. If the plan has no Base, record the current commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
-Push only to deliver a PR when Delivery is `pr`, or to land with a push as CLOSE.md describes.
+Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
 
 ## Phases
 
