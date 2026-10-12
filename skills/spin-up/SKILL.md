@@ -26,7 +26,7 @@ session that started them merges.
 5. **Tell the user** the name, the id the script printed, the target and the slot.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
    after an hour unattended or a reboot. `claude agents` lists the sessions, and `claude rm <id>`
-   deletes one once its work has landed; its slot stays for the next task.
+   deletes one once it has released its slot, which stays for the next task.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
 gets one, and in a new Windows Terminal window on a Windows desktop. Anywhere else, such as over

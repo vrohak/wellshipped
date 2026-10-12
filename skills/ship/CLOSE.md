@@ -20,8 +20,9 @@ those commits changed, from their range-diff. Then squash the work back into one
 title and go on with the landing or the push.
 
 With an open pull request, the user lands the work by merging it. A run that finds it merged
-updates the target, then leaves and deletes the work branch, as steps 1 and 5 of
-[Land](../commit/LAND.md#land) describe.
+updates the target as step 1 of [Land](../commit/LAND.md#land) describes, then detaches at the
+target and deletes the work branch with `git branch -D`, since a squash merge leaves the branch
+looking unlanded to `slot.sh release`.
 
 Once the work has landed, the report says so and the closing round has nothing left undecided,
 after any push and its CI, delete the task folder as [work-folders.md](../../work-folders.md)

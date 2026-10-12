@@ -1,9 +1,9 @@
 # Worktree slots
 
-Sessions change a repo only in a slot: a linked worktree under `.claude/worktrees/` of the main
-checkout. A task holds a slot from its first change until its work lands, then releases it to the
-next task, which finds its dependencies and build caches already there. A repo has as many slots
-as it has had tasks running at once.
+Sessions change a repo only in a slot: a linked worktree named `slot-<n>` under
+`.claude/worktrees/` of the main checkout. A task holds a slot from its first change until it is
+done, then releases it to the next task, which finds its dependencies and build caches already
+there. A repo has as many slots as it has had tasks running at once.
 
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Only the keep folder that
@@ -20,26 +20,33 @@ default branch. A session keeps its target for its later tasks unless the user n
 
 ## Taking a slot
 
-A session that starts on a work branch in a slot carries on there. Any other session takes a slot
-before its first change to the repo, its task folder included:
+A session that starts on a work branch in a slot, or in a worktree Claude Code made for it, carries
+on there. Any other session takes a slot before its first change to the repo, its task folder
+included:
 
 1. Name the work branch after the task, in a few lowercase words joined by hyphens.
 2. Run `bash slot.sh take <work branch> <target>` from anywhere in the repo, with the path of the
-   `slot.sh` beside this file. It takes a free slot, or creates one when every slot is busy, checks out the work branch there
-   from the target and prints the slot's path.
-3. Move into the slot with the EnterWorktree tool's `path`.
+   `slot.sh` beside this file. It takes a free slot, preferring the one it runs from, or creates
+   one when every slot is busy, checks out the work branch there from the target and prints the
+   slot's path.
+3. Move into the slot with the EnterWorktree tool's `path`, unless it is the slot you are in.
 
 In a slot, bring dependencies up to date with the project's install commands before running
 anything. A slot that has them takes seconds.
 
 A slot is free when it is unlocked, has no branch checked out and has no uncommitted changes.
 Taking one locks it, with the work branch in the lock's reason, which `git worktree list` shows.
-Claude Code also locks the worktrees its live sessions created, so those are never taken.
+Claude Code's own worktrees beside the slots are never taken.
 
 ## Releasing a slot
 
-A task keeps its slot after landing until it is done, its task folder deleted included. Then run
-`bash slot.sh release` in the slot: it leaves a work branch that has landed and unlocks the slot.
-It refuses while the slot has uncommitted changes or a task folder, or while the work hasn't
-landed. To release a slot whose work the user dropped, detach it at the target and delete the
-branch with `git branch -D` first.
+A task keeps its slot and its work branch after landing until it is done, its task folder deleted
+included. Work that comes up before then, such as a fix the user asks for after the landing, goes
+on the same branch and lands again. Then run `bash slot.sh release` in the slot: it leaves the work
+branch, which has landed, and unlocks the slot. It refuses while the slot has uncommitted changes
+or a task folder, or while the work hasn't landed. To release a slot whose work the user dropped,
+detach it at the target and delete the branch with `git branch -D` first.
+
+Once released, the slot can go to another task at any time, so a session's next task takes a slot
+again. A worktree Claude Code made isn't released: Claude Code offers to remove it when the session
+ends.

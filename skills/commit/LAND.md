@@ -12,11 +12,12 @@ belongs to the pr skill.
    target (`git rebase --onto <target> <where the work started>`) and run the project's checks.
 4. Fast-forward the target to the work. When it moved after step 2, for example because another
    session landed meanwhile, go back to step 2.
-5. Detach at the target (`git switch --detach <target>`) and delete the work branch. A slot stays
-   taken until the task is done, as [worktrees.md](../../worktrees.md#releasing-a-slot) describes.
+5. Stay on the work branch until the task is done, so later work goes on it and lands the same
+   way. Releasing the slot removes it, as [worktrees.md](../../worktrees.md#releasing-a-slot)
+   describes.
 
-Landing stops and keeps the work branch when a check fails or when uncommitted changes that
-aren't the work's are in the way. It never stashes or discards them.
+Landing stops when a check fails or when uncommitted changes that aren't the work's are in the
+way. It never stashes or discards them.
 
 ### From a worktree
 
