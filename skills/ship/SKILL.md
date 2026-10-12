@@ -64,11 +64,11 @@ Stop conditions:
 
 ## Worktree, branch and checkpoints
 
-Started in the main checkout, ship moves with the EnterWorktree tool into the linked worktree whose
-`.claude/work/` holds the task's folder, or else a new one named after the task. In a linked
-worktree on a branch with no commits of its own, update the default branch as
-step 1 of [Land](../commit/LAND.md#land) describes, fast-forward the worktree's branch to it and
-make that branch the work branch. If the plan has no Base, record the current commit as Base.
+Ship works in a [worktree slot](../../worktrees.md). Started outside the task's slot, it moves with
+the EnterWorktree tool's `path` into the slot whose `.claude/work/` holds the task's folder, or
+else takes a slot for a work branch named after the task. While the work branch has no commits of
+its own, update the target as step 1 of [Land](../commit/LAND.md#land) describes and fast-forward
+the work branch to it. If the plan has no Base, record the current commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.

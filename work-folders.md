@@ -14,7 +14,7 @@ Skills keep a task's working files in the repo, out of git, and delete them when
 - **Ignore**: before writing the first file, add `.claude/work/` to the exclude file that
   `git rev-parse --git-path info/exclude` names, unless git already ignores it. In a linked
   worktree `.git` is a file, so `.git/info/exclude` doesn't exist there.
-- **Cleanup**: delete a task's folder once its commits are on the default branch, or once the user
-  says a task without commits is finished. A finished task's plan and reviews describe old work,
+- **Cleanup**: delete a task's folder once its work has landed, or once the user says a task
+  without commits is finished. A finished task's plan and reviews describe old work,
   and a later agent that finds them could take them as current. Never delete another task's
   folder or anything in `keep/`.

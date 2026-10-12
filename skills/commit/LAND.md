@@ -2,35 +2,34 @@
 
 ## Land
 
-Landing puts a work branch on the default branch, locally; pushing it belongs to the pr skill.
+Landing puts a work branch on its [target](../../worktrees.md#target), locally; pushing it
+belongs to the pr skill.
 
-1. Update the default branch: when it tracks a remote, fetch and fast-forward it to its
-   upstream. When it can't fast-forward, leave it as it is.
-2. When the default branch has commits the work doesn't, catch up on them, as below.
+1. Update the target: when it tracks a remote, fetch and fast-forward it to its upstream. When it
+   can't fast-forward, leave it as it is.
+2. When the target has commits the work doesn't, catch up on them, as below.
 3. Squash the [checkpoints](SKILL.md#checkpoints), rebase only the work's own commits onto the
-   default branch (`git rebase --onto <default> <where the work started>`) and run the project's
-   checks.
-4. Fast-forward the default branch to the work. When it moved after step 2, for example because
-   another session landed meanwhile, go back to step 2.
-5. Switch to the default branch and delete the work branch.
+   target (`git rebase --onto <target> <where the work started>`) and run the project's checks.
+4. Fast-forward the target to the work. When it moved after step 2, for example because another
+   session landed meanwhile, go back to step 2.
+5. Detach at the target (`git switch --detach <target>`) and delete the work branch. A slot stays
+   taken until the task is done, as [worktrees.md](../../worktrees.md#releasing-a-slot) describes.
 
 Landing stops and keeps the work branch when a check fails or when uncommitted changes that
 aren't the work's are in the way. It never stashes or discards them.
 
 ### From a worktree
 
-Git won't move or switch to a branch that another worktree has checked out. When the work is in a
-linked worktree and another checkout has the default branch:
+Git won't move or switch to a branch that another worktree has checked out. From a linked
+worktree:
 
-- Move the default branch by pushing to it from the worktree, `git push . <commit>:<default>`, in
-  steps 1 and 4. A push only fast-forwards, so a rejected one means the default branch moved.
-- With `receive.denyCurrentBranch` set to `updateInstead`, the push also updates that checkout's
-  files, and is refused while it has uncommitted changes. Set it in the repo's config when it
-  isn't.
+- Move the target by pushing to it, `git push . <commit>:<target>`, in steps 1 and 4. A push only
+  fast-forwards, so a rejected one means the target moved.
+- When another checkout has the target checked out, the push also updates that checkout's files
+  if `receive.denyCurrentBranch` is `updateInstead`, and is refused while it has uncommitted
+  changes. Set it in the repo's config when it isn't.
 - A push refused with `Up-to-date check failed` can mean another landing holds that checkout's
   `index.lock`. Wait and push again; never delete the lock.
-- In step 5, detach at the default branch (`git switch --detach <default>`) instead of switching
-  to it.
 
 ## Catching up
 

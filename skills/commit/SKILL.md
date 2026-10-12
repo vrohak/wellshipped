@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit work in a git repo, including checkpoint commits, squashing them and landing a work branch on the default branch. Use whenever committing or landing; pushing and pull requests belong to the pr skill.
+description: Commit work in a git repo, including checkpoint commits, squashing them and landing a work branch on its target branch. Use whenever committing or landing; pushing and pull requests belong to the pr skill.
 ---
 
 # Commit
@@ -29,5 +29,5 @@ commit. Never squash past a commit that was pushed.
 
 ## Landing and catching up
 
-To land a work branch on the default branch, or to catch up on commits the work doesn't have
+To land a work branch on its target, or to catch up on commits the work doesn't have
 before a landing or a push, follow [LAND.md](LAND.md).

@@ -16,7 +16,7 @@ Call the Skill tool with `grilling` and follow it.
 
 ## Write the plan
 
-In the main checkout, first move into a linked worktree as ship's
+Outside the task's slot, first move into one as ship's
 [Worktree, branch and checkpoints](../ship/SKILL.md#worktree-branch-and-checkpoints) describes.
 Write the plan file as [plan-template.md](plan-template.md) describes, with Status `planning`.
 
