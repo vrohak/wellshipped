@@ -3,15 +3,17 @@
 ## Land
 
 Landing puts a work branch on its [target](../../worktrees.md#target), locally; pushing it
-belongs to the pr skill.
+belongs to the pr skill. Work lands from its linked worktree, usually its
+[slot](../../worktrees.md), where git won't switch to the target, so landing moves the target by
+pushing to it: `git push . <commit>:<target>`.
 
-1. Update the target: when it tracks a remote, fetch and fast-forward it to its upstream. When it
-   can't fast-forward, leave it as it is.
+1. Update the target: when it tracks a remote, fetch and push its upstream to it. When that can't
+   fast-forward, leave the target as it is.
 2. When the target has commits the work doesn't, catch up on them, as below.
 3. Squash the [checkpoints](SKILL.md#checkpoints), rebase only the work's own commits onto the
    target (`git rebase --onto <target> <where the work started>`) and run the project's checks.
-4. Fast-forward the target to the work. When it moved after step 2, for example because another
-   session landed meanwhile, go back to step 2.
+4. Push the work to the target. A push only fast-forwards, so a rejected one means the target
+   moved, for example because another session landed meanwhile: go back to step 2.
 5. Stay on the work branch until the task is done, so later work goes on it and lands the same
    way. Releasing the slot removes it, as [worktrees.md](../../worktrees.md#releasing-a-slot)
    describes.
@@ -19,18 +21,10 @@ belongs to the pr skill.
 Landing stops when a check fails or when uncommitted changes that aren't the work's are in the
 way. It never stashes or discards them.
 
-### From a worktree
-
-Git won't move or switch to a branch that another worktree has checked out. From a linked
-worktree:
-
-- Move the target by pushing to it, `git push . <commit>:<target>`, in steps 1 and 4. A push only
-  fast-forwards, so a rejected one means the target moved.
-- When another checkout has the target checked out, the push also updates that checkout's files
-  if `receive.denyCurrentBranch` is `updateInstead`, and is refused while it has uncommitted
-  changes. Set it in the repo's config when it isn't.
-- A push refused with `Up-to-date check failed` can mean another landing holds that checkout's
-  `index.lock`. Wait and push again; never delete the lock.
+When another checkout has the target checked out, the push also updates that checkout's files if
+`receive.denyCurrentBranch` is `updateInstead`, and is refused while it has uncommitted changes.
+Set it in the repo's config when it isn't. A push refused with `Up-to-date check failed` can mean
+another landing holds that checkout's `index.lock`. Wait and push again; never delete the lock.
 
 ## Catching up
 

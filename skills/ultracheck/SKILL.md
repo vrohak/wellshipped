@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ultracheck
 
-Check the plan in `.claude/work/<task>/plan.md`, or the plan in the conversation, before anything
+Check the plan in `.claude/work/plan.md`, or the plan in the conversation, before anything
 is built. Seats follow [roles.md](../../models/roles.md). Every seat is read-only and gets the plan,
 the repo path and what it must return.
 

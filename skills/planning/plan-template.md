@@ -1,7 +1,7 @@
 # Plan file template
 
-The plan file is `plan.md` in the task folder, `.claude/work/<task-slug>/`, which
-[work-folders.md](../../work-folders.md) describes. `planning` writes it; ship reads it and keeps
+The plan file is `.claude/work/plan.md` in the task's slot, with the task's other
+[working files](../../worktrees.md#working-files). `planning` writes it; ship reads it and keeps
 the lower sections current as it works. Leave a section empty rather than deleting it.
 
 Follow-ups and Left to fix hold the items ship can file as issues. In a repo that tracks work in

@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Ship
 
 Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
-Plans live in `.claude/work/<task>/plan.md` (format: [plan-template.md](../planning/plan-template.md)).
+The plan is `.claude/work/plan.md` in the task's slot (format: [plan-template.md](../planning/plan-template.md)).
 Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
 across context compaction, and the triage seat and the report read it.
 
@@ -65,8 +65,8 @@ Stop conditions:
 ## Worktree, branch and checkpoints
 
 Ship works in a [worktree slot](../../worktrees.md). Started outside the task's slot, it moves with
-the EnterWorktree tool's `path` into the slot whose `.claude/work/` holds the task's folder, or
-else takes a slot for a work branch named after the task. While the work branch has no commits of
+the EnterWorktree tool's `path` into the slot that holds the task's plan, or else takes a slot for
+a work branch named after the task. While the work branch has no commits of
 its own, update the target as step 1 of [Land](../commit/LAND.md#land) describes and fast-forward
 the work branch to it. If the plan has no Base, record the current commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
@@ -97,7 +97,7 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
    intent is the plan's goal and acceptance criteria, not its decisions. Pass the plan's Left to
    fix, Not worth fixing and Dismissed findings so reviewers don't raise them again. When the
    commits only fix findings from review or verification, it is a fix round: also pass the
-   findings they fix. The output directory is `.claude/work/<task>/reviews/<round>/`. Set Last
+   findings they fix. The output directory is `.claude/work/reviews/<round>/`. Set Last
    reviewed to HEAD.
 2. **Triage**: when every review file exists and reports no findings, skip Triage and Record: the
    round has no Act on finding. Otherwise start one read-only seat on the `ship triage` role. It

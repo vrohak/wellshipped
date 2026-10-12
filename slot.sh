@@ -9,7 +9,8 @@
 #     slot's path.
 #   slot.sh release
 #     Run in a slot whose task is done: leaves a work branch that has landed, detaching at its
-#     target, and unlocks the slot. Refuses while the slot has uncommitted changes or a task folder.
+#     target, deletes the task's working files in .claude/work/ and unlocks the slot. Refuses
+#     while the slot has uncommitted changes.
 set -euo pipefail
 
 fail() { echo "slot.sh: $*" >&2; exit 1; }
@@ -71,6 +72,12 @@ take() {
     fail "branch $work already exists"
   fi
 
+  # Keeps slots and working files out of git in a repo that doesn't ignore them.
+  exclude=$(git -C "$main" rev-parse --path-format=absolute --git-path info/exclude)
+  for dir in .claude/worktrees/ .claude/work/; do
+    git -C "$main" check-ignore -q "${dir}x" || { mkdir -p "$(dirname "$exclude")"; echo "$dir" >> "$exclude"; }
+  done
+
   # Two takes at once can both pass git's check that a slot is unlocked; only the one whose
   # reason the lock keeps goes on.
   while IFS= read -r path; do
@@ -84,11 +91,6 @@ take() {
   done < <(candidates "$(git rev-parse --show-toplevel)")
 
   if [ -z "$slot" ]; then
-    git -C "$main" check-ignore -q .claude/worktrees/slot || {
-      exclude=$(git -C "$main" rev-parse --path-format=absolute --git-path info/exclude)
-      mkdir -p "$(dirname "$exclude")"
-      echo '.claude/worktrees/' >> "$exclude"
-    }
     # Creating the folder claims the name, so two takes at once don't create the same slot.
     mkdir -p "$slots"
     until mkdir "$slots/slot-$n" 2>/dev/null; do
@@ -115,22 +117,18 @@ take() {
 }
 
 release() {
-  local here work target folder
+  local here work target
   here=$(git rev-parse --show-toplevel)
   # Only slot-<n> itself, not a worktree nested in one.
   case ${here#"$slots/slot-"} in "$here" | '' | *[!0-9]*) fail "not in a slot: $here" ;; esac
   [ -z "$(git status --porcelain)" ] || fail "uncommitted changes in $here"
-  for folder in "$here"/.claude/work/*/; do
-    if [ -d "$folder" ] && [ "$(basename "$folder")" != keep ]; then
-      fail "a task folder is left: $folder"
-    fi
-  done
   if work=$(git symbolic-ref --short -q HEAD); then
     target=$(git config "branch.$work.target") || target=$(git -C "$main" symbolic-ref --short HEAD)
     git merge-base --is-ancestor "$work" "$target" || fail "$work hasn't landed on $target"
     git switch --quiet --detach "$target"
     git branch --quiet -D "$work"
   fi
+  rm -rf "$here/.claude/work"
   # Unlock only a slot's own lock, not one someone else set.
   case $(lock_reason "$here") in "$lock_prefix"*) git -C "$main" worktree unlock "$here" ;; esac
   echo "released $here"

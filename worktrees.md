@@ -6,8 +6,7 @@ done, then releases it to the next task, which finds its dependencies and build 
 there. A repo has as many slots as it has had tasks running at once.
 
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
-and is refused while it has uncommitted changes. Only the keep folder that
-[work-folders.md](work-folders.md) describes is written in the main checkout.
+and is refused while it has uncommitted changes. Sessions never write in the main checkout.
 
 A subagent works where it is started and leaves landing to the session that started it.
 
@@ -21,8 +20,8 @@ default branch. A session keeps its target for its later tasks unless the user n
 ## Taking a slot
 
 A session that starts on a work branch in a slot, or in a worktree Claude Code made for it, carries
-on there. Any other session takes a slot before its first change to the repo, its task folder
-included:
+on there. Any other session takes a slot before its first change to the repo or its first working
+file:
 
 1. Name the work branch after the task, in a few lowercase words joined by hyphens.
 2. Run `bash slot.sh take <work branch> <target>` from anywhere in the repo, with the path of the
@@ -38,15 +37,23 @@ A slot is free when it is unlocked, has no branch checked out and has no uncommi
 Taking one locks it, with the work branch in the lock's reason, which `git worktree list` shows.
 Claude Code's own worktrees beside the slots are never taken.
 
+## Working files
+
+A task's working files, such as its plan, reviews and verification evidence, go in `.claude/work/`
+at the root of its slot. A slot holds one task, so everything there is that task's. `slot.sh` keeps
+the folder out of git and deletes it on release. Files the user asks to keep go where the user
+says.
+
 ## Releasing a slot
 
-A task keeps its slot and its work branch after landing until it is done, its task folder deleted
-included. Work that comes up before then, such as a fix the user asks for after the landing, goes
-on the same branch and lands again. Then run `bash slot.sh release` in the slot: it leaves the work
-branch, which has landed, and unlocks the slot. It refuses while the slot has uncommitted changes
-or a task folder, or while the work hasn't landed. To release a slot whose work the user dropped,
-detach it at the target and delete the branch with `git branch -D` first.
+A task keeps its slot and its work branch until it is done, which for a task without commits is
+when the user says so. Work that comes up before then, such as a fix the user asks for after the
+landing, goes on the same branch and lands again. Then run `bash slot.sh release` in the slot: it
+leaves the work branch, which has landed, deletes the working files, so the slot's next task can't
+take a finished plan as current, and unlocks the slot. It refuses while the slot has uncommitted
+changes or while the work hasn't landed. To release a slot whose work the user dropped, detach it
+at the target and delete the branch with `git branch -D` first.
 
 Once released, the slot can go to another task at any time, so a session's next task takes a slot
-again. A worktree Claude Code made isn't released: Claude Code offers to remove it when the session
-ends.
+again. A worktree Claude Code made isn't released: Claude Code offers to remove it, working files
+included, when the session ends.

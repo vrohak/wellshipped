@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Implement
 
-Build from the plan file `.claude/work/<task>/plan.md` (format:
+Build from the plan file `.claude/work/plan.md` (format:
 [plan-template.md](../planning/plan-template.md)), or from the request in the conversation when
 there is none. Seats follow [roles.md](../../models/roles.md).
 

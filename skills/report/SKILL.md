@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Report
 
-Build the report from the plan file `.claude/work/<task>/plan.md` and the work done. It goes on a
+Build the report from the plan file `.claude/work/plan.md` and the work done. It goes on a
 private HTML page, into a pull request when the plan's Delivery is `pr` or the user asks for a PR,
 or in the chat when the user asks for it there. Set the plan's Report to where it went, so a later
 run updates the same report.
@@ -22,7 +22,8 @@ what's risky and what they must decide.
 - Keep chunks short, headings clear and statuses easy to scan.
 - Never overstate. Separate what was verified from what is assumed, and keep each risk as big as
   it is.
-- Put screenshots from the verification evidence beside the claims they prove.
+- Put screenshots from the verification evidence beside the claims they prove. The page and the
+  pull request carry their own copies, since releasing the slot deletes the evidence.
 
 ## Contents, in order
 

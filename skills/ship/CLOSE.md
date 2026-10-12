@@ -25,8 +25,8 @@ target and deletes the work branch with `git branch -D`, since a squash merge le
 looking unlanded to `slot.sh release`.
 
 Once the work has landed, the report says so and the closing round has nothing left undecided,
-after any push and its CI, delete the task folder as [work-folders.md](../../work-folders.md)
-describes and release the slot as [worktrees.md](../../worktrees.md#releasing-a-slot) describes.
+after any push and its CI, release the slot as [worktrees.md](../../worktrees.md#releasing-a-slot)
+describes.
 
 A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
 only when the user chose to.
