@@ -19,8 +19,9 @@ esac
 
 worktree_sh="$(cd "$(dirname "$0")/../.." && pwd)/worktree.sh"
 worktree=$(bash "$worktree_sh" add "$name" "$target")
-# The session starts outside its worktree, so it can leave it and remove it when done: Windows
-# can't delete a folder a process runs in.
+# Windows can't delete a folder a process runs in. The session runs where it is launched, and so
+# does the background daemon the first launch starts, for as long as it runs. Launching from the
+# main checkout lets the session leave its worktree and remove it when done.
 cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 
 # Where to work goes after the brief, so a brief that starts with a slash command still runs it.
