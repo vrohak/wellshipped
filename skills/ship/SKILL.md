@@ -99,11 +99,12 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
    commits only fix findings from review or verification, it is a fix round: also pass the
    findings they fix. The output directory is `.claude/work/<task>/reviews/<round>/`. Set Last
    reviewed to HEAD.
-2. **Triage**: start one read-only seat on the `ship triage` role. It follows
-   [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a separate list.
-   Its prompt carries the plan file path, the round's review files, the diff range and the task's
-   scope. It hasn't seen this conversation and didn't write the code, so it judges the code on
-   its merits. Read its report, not the review files.
+2. **Triage**: when every review file exists and reports no findings, skip Triage and Record: the
+   round has no Act on finding. Otherwise start one read-only seat on the `ship triage` role. It
+   follows [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a
+   separate list. Its prompt carries the plan file path, the round's review files, the diff range
+   and the task's scope. It hasn't seen this conversation and didn't write the code, so it judges
+   the code on its merits. Read its report, not the review files.
 3. **Record**: add the Not worth fixing, Out-of-scope and Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
 4. **Fix**: fix the Act on findings, run the project's checks and commit.
