@@ -23,7 +23,6 @@ The target is the branch the user names, otherwise the work branch's
 [target](../../worktrees.md#target). A target the remote doesn't have yet needs a push of its own,
 so ask before pushing it.
 
-- A PR needs its own branch. If the work is on the target branch, create one before committing.
 - Fetch the target from the destination remote. Review the full branch diff against that
   fetched target and the outgoing commit list, for example `git diff origin/<target>...HEAD`
   and `git log origin/<target>..HEAD` when the remote is `origin`. Confirm they contain the

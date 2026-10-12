@@ -16,7 +16,7 @@ Identify what to review from context:
 
 - If the user points at specific files or a diff, use that
 - If the work is uncommitted, review `git diff HEAD` plus untracked files
-- If on a feature branch, run `git diff main...HEAD` (or the appropriate base branch) for the full changeset
+- If on a work branch, run `git diff <target>...HEAD` against its [target](../../worktrees.md#target) for the full changeset
 - If the user's message references recent work, gather the relevant files
 
 Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
