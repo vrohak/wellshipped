@@ -12,7 +12,8 @@ report went into a pull request.
 1. Ask the Waiting for you items first, in the grilling skill's question format, and apply the
    answers as in Answers. Ask again about items the answers add, after updating the report. An item the
    user puts off by answering "later" stays waiting.
-2. Then ask one round, leaving out items that a decision still waiting could change:
+2. Then ask one round, or more when its questions don't fit in one, leaving out items that a
+   decision still waiting could change:
    - **Next step**, for a `shipped` plan whose Delivery isn't `pr`: "The work is ready as
      `<title>`. What next?", with a commit title for the whole change as the commit skill
      describes. The options are **Land on main**, **Open a PR**, **Land on main and push** and
@@ -22,11 +23,11 @@ report went into a pull request.
      round, so the push and CI don't wait on an answer. Without a remote it stops with the branch
      kept and says why.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
-     `Findings`, `Follow-ups` and `Out of scope`. Selecting nothing files none, so there is no
-     "None" option. With up to four items, the options are each item, the recommended ones marked;
-     with more, "The recommended ones" and "All", and the user names ids in Other. A question
-     needs two options, so a kind with a single item asks **File it** or **Leave it** instead,
-     recommending what the item does.
+     `Follow-ups` and `Left to fix`, each item its own option, the recommended ones marked. A
+     kind with more than four items splits them evenly over as many questions as it takes.
+     Selecting nothing files none, so there is no "None" option. A question needs two options, so
+     a kind with a single item asks **File it** or **Leave it** instead, recommending what the
+     item does.
 
 File the chosen items, mark the other asked items `left`, take the next step as Land describes, and
 update the report where it went: edit the page or the PR, or reply in the chat. After a push, the

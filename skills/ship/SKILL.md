@@ -46,8 +46,8 @@ continue with the answer. Decisions that come up together go in one round.
 - Approve a plan this run wrote unless a Blocking decision stops planning.
 
 In both modes, look up facts instead of asking. A finding the user decides not to fix in this
-change, such as a Consider finding or one left at a cap, moves to Out-of-scope findings, marked
-declined, so File can offer it.
+change, such as a Consider finding or one left at a cap, moves to Left to fix, marked declined,
+so File can offer it.
 
 Stop conditions:
 
@@ -94,8 +94,8 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 
 1. **Review**: follow [interrogate](../interrogate/SKILL.md) on the commits after Last reviewed,
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
-   intent is the plan's goal and acceptance criteria, not its decisions. Pass the plan's Not worth
-   fixing, Out-of-scope and Dismissed findings so reviewers don't raise them again. When the
+   intent is the plan's goal and acceptance criteria, not its decisions. Pass the plan's Left to
+   fix, Not worth fixing and Dismissed findings so reviewers don't raise them again. When the
    commits only fix findings from review or verification, it is a fix round: also pass the
    findings they fix. The output directory is `.claude/work/<task>/reviews/<round>/`. Set Last
    reviewed to HEAD.
@@ -105,7 +105,8 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
    separate list. Its prompt carries the plan file path, the round's review files, the diff range
    and the task's scope. It hasn't seen this conversation and didn't write the code, so it judges
    the code on its merits. Read its report, not the review files.
-3. **Record**: add the Not worth fixing, Out-of-scope and Dismissed findings to their sections.
+3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
+   Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
 4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
@@ -114,14 +115,15 @@ at the review cap.
 
 ## File
 
-In a repo that tracks work in GitHub issues, ship can file the plan's Out of scope work,
-Out-of-scope findings and Follow-ups; elsewhere the report lists them, and nothing is asked or
-filed. A run that stops before Implement files nothing. Not worth fixing findings are never
-offered, but ship files one the user names, for example "file the one about the cleanup cron",
-and adds the issue's link to its line.
+In a repo that tracks work in GitHub issues, ship can file the plan's Follow-ups and Left to fix
+findings; elsewhere the report lists them, and nothing is asked or filed. A run that stops before
+Implement files nothing. Out of scope work and Not worth fixing findings are never offered, but
+ship files one the user names, for example "file the one about the cleanup cron", and adds the
+issue's link to its line.
 
 Each item gets an id and a recommendation when it is recorded, as the plan template describes.
-Before the report, write Follow-ups. Autopilot then files the recommended items, so the report
-links them, except an item a Waiting for you decision could change, which waits for that answer.
+Before the report, write Follow-ups, counting the plan's Out of scope work among the candidates.
+Autopilot then files the recommended items, so the report links them, except an item a Waiting
+for you decision could change, which waits for that answer.
 The closing round asks about the items still undecided. File an item with [issues](../issues/SKILL.md) and
 record its outcome: the issue's link, or `left` for an item the user chose not to file.

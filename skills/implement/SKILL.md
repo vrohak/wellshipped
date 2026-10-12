@@ -22,9 +22,8 @@ starting them, since a worktree starts from the last commit, and merge their res
 
 Update the tests and docs the change affects. Run the project's checks and fix what the change
 broke. In the plan file, record each with the reason: a failure the change didn't cause under
-Out-of-scope findings; a check that can't run under Verification, and also under Out-of-scope
-findings when the repo itself keeps it from running, such as a broken harness. Never weaken a
-test to make it pass.
+Left to fix; a check that can't run under Verification, and also under Left to fix when the repo
+itself keeps it from running, such as a broken harness. Never weaken a test to make it pass.
 
 ## Check coverage
 
@@ -45,6 +44,6 @@ read-only seats on the `implement checkers` role in one message, one per area:
 When the change stays in one part of the codebase, one seat covers all four areas. Each finding needs `file:line` and evidence, such
 as a search that finds no remaining references. Check each finding and apply the ones that hold
 up within the task. Removing a user-facing feature is a decision for the user. Record findings
-outside the task under Out-of-scope findings in the plan file.
+outside the task under Left to fix in the plan file.
 
 Run the project's checks again, as in Build.

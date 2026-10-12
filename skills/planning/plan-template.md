@@ -4,10 +4,10 @@ The plan file is `plan.md` in the task folder, `.claude/work/<task-slug>/`, whic
 [work-folders.md](../../work-folders.md) describes. `planning` writes it; ship reads it and keeps
 the lower sections current as it works. Leave a section empty rather than deleting it.
 
-Out of scope, Out-of-scope findings and Follow-ups hold the items ship can file as issues. In a
-repo that tracks work in GitHub issues, each item has an id (F1, F2... across the three sections)
-that it keeps, so a new item takes the next number; a recommendation, file or leave, with the
-reason; and once decided, its outcome: the issue's link, or `left`.
+Follow-ups and Left to fix hold the items ship can file as issues. In a repo that tracks work in
+GitHub issues, each item has an id (F1, F2... across both sections) that it keeps, so a new item
+takes the next number; a recommendation, file or leave, with the reason; and once decided, its
+outcome: the issue's link, or `left`.
 
 ```markdown
 # <Task title>
@@ -43,15 +43,15 @@ recommended one marked, and what each option means.
 
 Choices autopilot made: the option taken, why, and what to change to undo it.
 
-## Out-of-scope findings
-
-Real problems this change leaves unfixed: found outside the task, or declined by the user. What
-goes wrong, and whether it was declined.
-
 ## Follow-ups
 
 Next features or improvements after this change, as the user's or project's instructions define
 them.
+
+## Left to fix
+
+Real problems this change leaves unfixed: found outside the task, or declined by the user. What
+goes wrong, and whether it was declined.
 
 ## Not worth fixing
 
