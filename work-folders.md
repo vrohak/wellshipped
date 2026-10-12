@@ -5,6 +5,9 @@ Skills keep a task's working files in the repo, out of git, and delete them when
 - **Task folder**: `.claude/work/<task-slug>/` at the root of the checkout the task runs in. It
   holds the plan, review files and anything else the task writes for itself. Every folder in
   `.claude/work/` except `keep/` belongs to one task.
+- **Moving**: a task's folder stays with its work. A session that moves to another checkout, such
+  as a linked worktree, or takes over a task whose folder is in another checkout, moves the
+  folder there before going on.
 - **Keep folder**: files meant to outlive the task, such as evidence a report links to or files
   the user asked to keep, go in `.claude/work/keep/` of the main checkout, the first path
   `git worktree list` prints. A linked worktree's own folder goes when the worktree does.

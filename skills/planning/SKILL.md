@@ -35,7 +35,6 @@ approve the plan by choosing how to build it:
 - **Autopilot**: `/ship auto`, which asks nothing until the final report.
 - **Autopilot with a PR**: `/ship auto pr`, which asks nothing and delivers the report as a pull
   request.
-- **Later**: build in another session with `/ship` and the options in its Arguments.
 
 On approval, set Status to `approved`, set Delivery to `pr` for a PR, and follow
 [ship](../ship/SKILL.md) here in the chosen mode. When ship runs this skill, its mode and
