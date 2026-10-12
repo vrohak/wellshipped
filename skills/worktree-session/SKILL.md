@@ -16,7 +16,7 @@ Closing the window that shows it leaves it running.
    what done looks like, the issue it comes from, the relevant files, and the decisions and
    constraints this conversation settled. Leave out what the repository's instructions already
    say. To have the session run a skill, such as `/ship`, start the brief with its command.
-   Unless the project sets `worktree.baseRef` to `"head"`, the worktree branches from the
+   Unless Claude Code's `worktree.baseRef` setting is `"head"`, the worktree branches from the
    remote default branch, so tell the user when the task needs commits that aren't pushed.
 3. **Launch** it from anywhere in the repository with
    `bash <this skill's directory>/launch.sh <name> <brief-file>`.
