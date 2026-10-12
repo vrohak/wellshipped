@@ -9,7 +9,9 @@ caches, and a new one never carries a previous task's state, such as old env fil
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Sessions never write in the main checkout.
 
-A subagent works where it is started and leaves landing to the session that started it.
+A subagent works where it is started and leaves landing to the session that started it. One that
+works in a worktree of its own, which Claude Code puts inside the session's, leaves removing it to
+that session too.
 
 ## Target
 
@@ -47,10 +49,16 @@ keep go where the user says.
 A task keeps its worktree and its work branch until it is done, which for a task without commits
 is when the user says so. Work that comes up before then, such as a fix the user asks for after
 the landing, goes on the same branch and lands again. Then leave the worktree with the
-ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>`: it deletes the work
-branch, which has landed, and the worktree with everything in it. It refuses while the worktree
-has uncommitted changes or while the work hasn't landed. To remove a worktree whose work the user
-dropped, detach it at the target and delete the branch with `git branch -D` first.
+ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>`: it deletes the
+worktree with everything in it, the worktrees nested in it included, and their branches. It
+refuses while any of them has uncommitted changes or work that hasn't landed: on the task's
+target, or for a nested worktree, on the branch of the worktree it's in. Work has landed when
+merging it there, or into the remote branch the target tracks, would change nothing, so a
+squash-merged pull request counts.
+
+Remove a subagent's worktree the same way, from the task's worktree, once its work is merged. To
+remove a worktree whose work was dropped, such as a task the user dropped or a subagent's work the
+session didn't merge as it is, detach it and delete its branch with `git branch -D` first.
 
 A session's next task adds a worktree again. Claude Code offers to remove a worktree it made,
 working files included, when the session ends.

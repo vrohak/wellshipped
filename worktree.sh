@@ -6,8 +6,10 @@
 #     Creates the work branch from the target in a new worktree, records the target, copies the
 #     git-ignored files .worktreeinclude names and prints the worktree's path.
 #   worktree.sh remove <path>
-#     Run outside the worktree once its task is done: deletes the work branch, which must have
-#     landed, and the worktree with everything in it. Refuses while it has uncommitted changes.
+#     Run outside the worktree once its task is done: deletes it with everything in it, the
+#     worktrees nested in it, such as a subagent's, and their branches, whose work must have
+#     landed. Refuses while any of them is locked or has uncommitted changes. Also removes a
+#     subagent's worktree on its own, once its work is on the branch of the worktree it's in.
 set -euo pipefail
 
 fail() { echo "worktree.sh: $*" >&2; exit 1; }
@@ -66,38 +68,67 @@ add() {
   printf '%s\n' "$worktree"
 }
 
-remove() {
-  local top work target
-  top=$(git -C "$1" rev-parse --show-toplevel 2>/dev/null) || fail "not a worktree: $1"
-  [ -z "$(git -C "$1" rev-parse --show-prefix)" ] || fail "not the root of a worktree: $1"
-  # Only a task worktree itself, not the main checkout or a worktree nested in one.
-  case ${top#"$worktrees/"} in "$top" | '' | */*) fail "not a task worktree: $top" ;; esac
-  # Windows can't delete a folder a process runs in, so removing from inside would leave it behind.
-  [ "$(git rev-parse --show-toplevel)" != "$top" ] || fail "run it from outside $top, such as the main checkout"
-  # A lock means something else holds the worktree, such as Claude Code for a session running there.
-  if git -C "$main" worktree list --porcelain | awk -v path="$top" '
+# True when merging the work into the target would change nothing, so its work is there whether it
+# landed as it is, squashed or cherry-picked.
+landed() {
+  local tree
+  tree=$(git -C "$main" merge-tree --write-tree "$2" "$1" 2>/dev/null) || return 1
+  [ "$tree" = "$(git -C "$main" rev-parse "$2^{tree}")" ]
+}
+
+# Refuses a worktree that can't go: one that isn't where task and subagent worktrees are, that
+# something holds, that has uncommitted changes, or whose work isn't on its target yet. A task
+# worktree's target is the task's; a nested one's is the branch of the worktree it's in.
+check() {
+  local path=$1 parent=${1%/.claude/worktrees/*} work target
+  [ "$parent/.claude/worktrees/${path##*/}" = "$path" ] || fail "not a task or subagent worktree: $path"
+  # A lock means something else holds the worktree, such as Claude Code for a session or subagent
+  # running there.
+  if git -C "$main" worktree list --porcelain | awk -v path="$path" '
     /^worktree / { current = substr($0, 10) }
     current == path && /^locked/ { found = 1 }
     END { exit !found }'; then
-    fail "$top is locked"
+    fail "$path is locked"
   fi
-  # Deleting the folder would also delete a worktree nested in it, such as a subagent's.
-  if git -C "$main" worktree list --porcelain | grep -F "worktree $top/" >/dev/null; then
-    fail "a worktree is nested in $top; remove it first"
-  fi
-  [ -z "$(git -C "$top" status --porcelain)" ] || fail "uncommitted changes in $top"
-  if work=$(git -C "$top" symbolic-ref --short -q HEAD); then
+  [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
+  work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
+  if [ "$parent" = "$main" ]; then
     target=$(git -C "$main" config "branch.$work.target") || target=$(default_branch)
-    git -C "$main" merge-base --is-ancestor "$work" "$target" || fail "$work hasn't landed on $target"
+  else
+    target=$(git -C "$parent" symbolic-ref --short -q HEAD) || target=$(git -C "$parent" rev-parse HEAD)
   fi
+  # The upstream counts for a pull request merged there while the target has commits it doesn't.
+  landed "$work" "$target" || landed "$work" "$target@{upstream}" || fail "$work hasn't landed on $target"
+}
 
-  # Unregisters the worktree before deleting its files, so a file something has open can't leave it
-  # registered and half deleted. git worktree remove would also stop at pnpm's links on Windows.
-  rm "$top/.git"
+# Unregisters the worktree before deleting its files, so a file something has open can't leave it
+# registered and half deleted. git worktree remove would also stop at pnpm's links on Windows.
+delete() {
+  local path=$1 work
+  work=$(git -C "$path" symbolic-ref --short -q HEAD) || work=
+  rm "$path/.git"
   git -C "$main" worktree prune
   [ -z "$work" ] || git -C "$main" branch --quiet -D "$work"
-  rm -rf "$top" || fail "removed the worktree but not all its files; delete $top once nothing has it open"
-  echo "removed $top"
+  rm -rf "$path" || fail "removed the worktree but not all its files; delete $path once nothing has it open"
+  echo "removed $path"
+}
+
+remove() {
+  local top here trees path
+  top=$(git -C "$1" rev-parse --show-toplevel 2>/dev/null) || fail "not a worktree: $1"
+  [ -z "$(git -C "$1" rev-parse --show-prefix)" ] || fail "not the root of a worktree: $1"
+  case $top in "$worktrees"/?*) ;; *) fail "not a task or subagent worktree: $top" ;; esac
+  # Windows can't delete a folder a process runs in, so removing from inside would leave it behind.
+  here=$(git rev-parse --show-toplevel 2>/dev/null) || here=
+  case $here/ in "$top"/*) fail "run it from outside $top, such as the main checkout" ;; esac
+
+  # Deleting the folder also deletes the worktrees nested in it, such as a subagent's, so they go
+  # too, deepest first, and only once every one of them has passed its checks.
+  trees=$(git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' |
+    awk -v top="$top" '$0 == top || index($0, top "/") == 1' | LC_ALL=C sort -r)
+  [ "$(printf '%s\n' "$trees" | tail -n 1)" = "$top" ] || fail "not a worktree of this repository: $top"
+  while IFS= read -r path; do check "$path"; done <<< "$trees"
+  while IFS= read -r path; do delete "$path"; done <<< "$trees"
 }
 
 case "${1:-}" in
