@@ -34,7 +34,7 @@ update says what the push triggered and the final CI status.
 
 ## Land
 
-- **Land on main**: land the work branch as [commit](../commit/SKILL.md#land) describes,
+- **Land on main**: land the work branch as [commit](../commit/LAND.md#land) describes,
   squashed into one commit with the title.
 - **Open a PR**: set Delivery to `pr` and deliver the report as a pull request, as
   [report](../report/SKILL.md#pull-request) describes.
@@ -58,7 +58,7 @@ PR is opened from it.
 
 With an open pull request, the user lands the work by merging it, so an answer such as "land"
 doesn't apply. A run that finds it merged updates the default branch, then leaves and deletes the
-work branch, as steps 1 and 5 of [Land](../commit/SKILL.md#land) describe.
+work branch, as steps 1 and 5 of [Land](../commit/LAND.md#land) describe.
 
 Once the work is on the default branch, the report says so and the closing round has nothing left
 undecided, after any push and its CI, delete the task folder as

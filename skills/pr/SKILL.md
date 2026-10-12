@@ -12,10 +12,10 @@ describes.
 ## Push
 
 Confirm the branch and destination remote, and fetch it. When the remote branch has commits
-yours doesn't, catch up on them as the commit skill describes, then rebase onto them and run the
-project's checks. Review the outgoing commits, set an upstream when needed and push. If the push
-is rejected because the remote moved meanwhile, do this once more, then stop and report. Do not
-force-push or overwrite remote work without authorization.
+yours doesn't, catch up on them as [Catching up](../commit/LAND.md#catching-up) describes, then
+rebase onto them and run the project's checks. Review the outgoing commits, set an upstream when
+needed and push. If the push is rejected because the remote moved meanwhile, do this once more,
+then stop and report. Do not force-push or overwrite remote work without authorization.
 
 ## Pull request
 

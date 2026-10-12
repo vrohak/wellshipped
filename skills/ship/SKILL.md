@@ -64,7 +64,7 @@ Stop conditions:
 
 ## Branch and checkpoints
 
-On the default branch, update it first, as step 1 of [Land](../commit/SKILL.md#land) describes,
+On the default branch, update it first, as step 1 of [Land](../commit/LAND.md#land) describes,
 then create the work branch, `work/<task-slug>`. In a linked worktree on a branch with no commits
 of its own, such as the one `claude --worktree` starts on, update the default branch the same way,
 fast-forward the worktree's branch to it and make that branch the work branch. If the plan has no
