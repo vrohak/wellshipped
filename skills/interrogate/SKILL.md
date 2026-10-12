@@ -23,14 +23,14 @@ Package the diff (or file contents) plus any surrounding context files the revie
 
 ## Step 2, State the Intent
 
-Before spawning reviewers, state the intent explicitly. Derive this from:
+Before spawning reviewers, state the intent explicitly: the outcome the change is for and the criteria it must meet, not how it gets there. Leave out design decisions, such as those in a plan, so reviewers judge the approach on its merits instead of anchoring on the author's. Derive the intent from:
 
 - The user's message
 - Commit messages
 - PR description if one exists
 - The code itself
 
-Write one clear paragraph. If you're unsure about the intent, ask the user before proceeding.
+Write one clear paragraph, plus the acceptance criteria when there are some. If you're unsure about the intent, ask the user before proceeding.
 
 ## Step 3, Spawn Reviewers
 

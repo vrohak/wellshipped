@@ -94,10 +94,11 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 
 1. **Review**: follow [interrogate](../interrogate/SKILL.md) on the commits after Last reviewed,
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
-   intent is the plan's goal and decisions. Pass the plan's Not worth fixing, Out-of-scope and
-   Dismissed findings so reviewers don't raise them again. When the commits only fix findings
-   from review or verification, it is a fix round: also pass the findings they fix. The output
-   directory is `.claude/work/<task>/reviews/<round>/`. Set Last reviewed to HEAD.
+   intent is the plan's goal and acceptance criteria, not its decisions. Pass the plan's Not worth
+   fixing, Out-of-scope and Dismissed findings so reviewers don't raise them again. When the
+   commits only fix findings from review or verification, it is a fix round: also pass the
+   findings they fix. The output directory is `.claude/work/<task>/reviews/<round>/`. Set Last
+   reviewed to HEAD.
 2. **Triage**: start one read-only seat on the `ship triage` role. It follows
    [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a separate list.
    Its prompt carries the plan file path, the round's review files, the diff range and the task's

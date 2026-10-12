@@ -28,6 +28,9 @@ project's instructions and docs before rating anything.
 - Weigh the fix: the code it adds or removes and its effect on maintainability. A rare, minor
   problem does not justify a complex fix.
 - When several findings share a cause, say whether redesigning that part beats patching each.
+- A finding that proposes a different approach may contradict a decision the task or plan
+  records. When the decision's recorded reason answers it, dismiss it. When it doesn't, the call
+  is the user's: put it under Consider.
 
 Common false positives:
 
