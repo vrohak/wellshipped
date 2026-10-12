@@ -10,6 +10,9 @@ change a repo and keep a task's working files, and which branch their work lands
 
 - **Opus as the session model.** `/ship` and `/implement` write code in the session that runs
   them, and `models/roles.md` lets only Opus make changes that land.
+- **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
+  in worktrees of their own, which then start from the session's last commit. The default,
+  `fresh`, starts them from the remote's default branch, without the session's work.
 - **A claude.ai sign-in.** `report`, `improve-codebase-architecture` and `prototype` publish their
   pages with Claude Code's Artifact tool, and `to-questionnaire` writes a Claude Doc. Without it, a
   report can still go into a pull request or the chat, a logic prototype is a local file and a
