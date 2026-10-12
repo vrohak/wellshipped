@@ -44,7 +44,7 @@ update says what the push triggered and the final CI status.
   or run `/ship <plan>`.
 
 Catching up can ask twice: when landing, about new commits on the local default branch, and
-before the push, about new commits on its upstream. When the user chooses to adapt the work,
+before the push, about new commits on its upstream. When catching up adapts the work,
 rebase it, set Base to the commit it now sits on and clear Last reviewed, so the review covers the
 work against the new code. Make the changes where the work is, on its branch or already landed,
 run the review loop and verify what changed, as for a Waiting for you answer. When the rebase
