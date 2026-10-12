@@ -62,13 +62,13 @@ Stop conditions:
   the core of the task. Leave the plan at Status `planning` and go straight to the report; with
   nothing committed, a `pr` report goes on a page.
 
-## Branch and checkpoints
+## Worktree, branch and checkpoints
 
-On the default branch, update it first, as step 1 of [Land](../commit/LAND.md#land) describes,
-then create the work branch, `work/<task-slug>`. In a linked worktree on a branch with no commits
-of its own, such as the one `claude --worktree` starts on, update the default branch the same way,
-fast-forward the worktree's branch to it and make that branch the work branch. If the plan has no
-Base, record the current commit as Base.
+Ship never works on the default branch in the main checkout. Started there, it moves into a linked
+worktree with the EnterWorktree tool before writing anything: the one whose `.claude/work/` holds
+the task's folder, or else a new one named after the task. In a linked worktree on a branch with no commits of its own, update the default branch as
+step 1 of [Land](../commit/LAND.md#land) describes, fast-forward the worktree's branch to it and
+make that branch the work branch. If the plan has no Base, record the current commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or to land with a push as CLOSE.md describes.

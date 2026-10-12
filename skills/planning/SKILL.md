@@ -16,6 +16,8 @@ Call the Skill tool with `grilling` and follow it.
 
 ## Write the plan
 
+In the main checkout on the default branch, first move into a linked worktree as ship's
+[Worktree, branch and checkpoints](../ship/SKILL.md#worktree-branch-and-checkpoints) describes.
 Write the plan file as [plan-template.md](plan-template.md) describes, with Status `planning`.
 
 Acceptance criteria are what the implementation is checked against, so make each one checkable.
