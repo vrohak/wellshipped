@@ -2,7 +2,8 @@
 
 My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
 most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
-each review, exploration and build seat, and at what effort.
+each review, exploration and build seat, and at what effort. `work-folders.md` sets where skills
+keep working files and evidence, and when they delete them.
 
 ## Requirements
 
@@ -41,8 +42,8 @@ This repo is checked out at `~/.claude/skills/vrohak-skills/`, where Claude Code
 as `vrohak-skills@skills-dir`. Edits apply after `/reload-plugins`. Don't also install it from the
 marketplace: the installed copy takes precedence, and local edits stop applying.
 
-Skills link to each other and to `models/` by relative path, so the links work wherever the plugin
-is installed. The manifest has no `version`, so every commit counts as a new version.
+Skills link to each other, `models/` and `work-folders.md` by relative path, so the links work
+wherever the plugin is installed. The manifest has no `version`, so every commit counts as a new version.
 
 ## Credits
 
