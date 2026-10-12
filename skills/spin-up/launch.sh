@@ -26,8 +26,23 @@ markers=(CLAUDECODE CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE
   CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_PID)
 unset "${markers[@]}"
 
-# Git Bash would rewrite a brief that starts with a slash command into a Windows path.
-if ! MSYS_NO_PATHCONV=1 claude --bg -n "$name" "$(cat "$brief")"; then
+# Git Bash rewrites the arguments of a Windows program that look like paths, which mangles a brief
+# that starts with a slash command. MSYS_NO_PATHCONV would stop it, but the background daemon keeps
+# the environment of the launch that starts it and passes it to every session it runs, where it
+# breaks the paths their own Git Bash commands pass on. PowerShell passes the brief as it is.
+start_session() {
+  if command -v cygpath >/dev/null 2>&1; then
+    SPIN_UP_NAME=$name SPIN_UP_BRIEF=$(cygpath -w "$brief") pwsh -NoProfile -NonInteractive -Command '
+      $name, $brief = $env:SPIN_UP_NAME, (Get-Content -Raw -LiteralPath $env:SPIN_UP_BRIEF)
+      Remove-Item Env:SPIN_UP_NAME, Env:SPIN_UP_BRIEF
+      claude --bg -n $name $brief
+      exit $LASTEXITCODE'
+  else
+    claude --bg -n "$name" "$(cat "$brief")"
+  fi
+}
+
+if ! start_session; then
   bash "$slot_sh" release >/dev/null
   echo "the session didn't start; $slot is free again" >&2
   exit 1
