@@ -64,11 +64,12 @@ Stop conditions:
 
 ## Worktree, branch and checkpoints
 
-Ship works in the [task's worktree](../../worktrees.md). Started outside it, ship moves with the
-EnterWorktree tool's `path` into the worktree that holds the task's plan, or else adds one for a
-work branch named after the task. While the work branch has no commits of
-its own, update the target as step 1 of [Land](../commit/LAND.md#land) describes and fast-forward
-the work branch to it. If the plan has no Base, record the current commit as Base.
+Ship works in the task's worktree, entered or added as
+[worktrees.md](../../worktrees.md#adding-a-worktree) describes. A plan written earlier is in its
+task's worktree, so the worktree that holds the plan is the one to enter. While the work branch
+has no commits of its own, update the target as step 1 of [Land](../commit/LAND.md#land)
+describes and fast-forward the work branch to it. If the plan has no Base, record the current
+commit as Base.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
