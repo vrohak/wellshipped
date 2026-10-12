@@ -76,6 +76,9 @@ Push only to deliver a PR when Delivery is `pr`, or when the user chose a push a
 
 ## Phases
 
+In a repo that tracks work in GitHub issues, start the issues the task works on, as Start in
+[issues](../issues/SKILL.md) says, once the request or the plan names them.
+
 1. **Plan**, for a described task or a plan at Status `planning`: follow
    [planning](../planning/SKILL.md). Its questions and its approval are decisions, handled as
    in Questions.
