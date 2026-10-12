@@ -71,6 +71,10 @@ remove() {
     END { exit !found }'; then
     fail "$top is locked"
   fi
+  # Deleting the folder would also delete a worktree nested in it, such as a subagent's.
+  if git -C "$main" worktree list --porcelain | grep -F "worktree $top/" >/dev/null; then
+    fail "a worktree is nested in $top; remove it first"
+  fi
   [ -z "$(git -C "$top" status --porcelain)" ] || fail "uncommitted changes in $top"
   if work=$(git -C "$top" symbolic-ref --short -q HEAD); then
     target=$(git -C "$main" config "branch.$work.target") || target=$(git -C "$main" symbolic-ref --short HEAD)
