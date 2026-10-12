@@ -16,6 +16,12 @@ fail() { echo "slot.sh: $*" >&2; exit 1; }
 main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 [ -n "$main" ] || fail "not in a git repository"
 slots="$main/.claude/worktrees"
+lock_prefix="slot taken for "
+
+lock_reason() {
+  git -C "$main" worktree list --porcelain |
+    awk -v path="$1" '/^worktree / { current = substr($0, 10) } current == path && /^locked/ { print substr($0, 8) }'
+}
 
 # Prints the slots that are unlocked and have no branch checked out.
 candidates() {
@@ -43,7 +49,7 @@ copy_included() {
 }
 
 take() {
-  local work=$1 target=$2 reason="slot taken for $1" path slot="" n=1 exclude
+  local work=$1 target=$2 reason="$lock_prefix$1" path slot="" n=1 exclude
   git check-ref-format --branch "$work" >/dev/null 2>&1 || fail "not a branch name: $work"
   git -C "$main" rev-parse --verify --quiet "refs/heads/$target" >/dev/null || fail "no local branch $target"
   if git -C "$main" rev-parse --verify --quiet "refs/heads/$work" >/dev/null; then
@@ -97,7 +103,8 @@ release() {
     git switch --quiet --detach "$target"
     git branch --quiet -D "$work"
   fi
-  git -C "$main" worktree unlock "$here" 2>/dev/null || true
+  # Unlock only a slot's own lock, not the one Claude Code holds for a live session it started here.
+  case $(lock_reason "$here") in "$lock_prefix"*) git -C "$main" worktree unlock "$here" ;; esac
   echo "released $here"
 }
 
