@@ -9,9 +9,9 @@ caches, and a new one never carries a previous task's state, such as old env fil
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Sessions never write in the main checkout.
 
-A subagent works where it is started and leaves landing to the session or seat that started it.
-One that works in a worktree of its own, which Claude Code adds beside the task worktrees from its
-starter's last commit, leaves merging its work and removing the worktree to its starter too.
+A subagent works where it is started and leaves landing to the session that started it. One that
+works in a worktree of its own, which Claude Code adds beside the task worktrees, leaves removing
+it to that session too.
 
 ## Target
 

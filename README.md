@@ -14,11 +14,9 @@ change a repo and keep a task's working files, and which branch their work lands
   make changes that land.
 - **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
   tools it needs, and keep the prompt cache of `/ship`'s author and verifier for an hour.
-- **Subagent nesting on**, which it is by default: `/ship`'s author starts its own writers, so
-  `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` must be unset or at least 2.
-- **`worktree.baseRef` set to `head`** in your user settings. `/ship`'s author merges writers that
-  work in worktrees of their own, which then start from the author's last commit. The default,
-  `fresh`, starts them from the remote's default branch, without the author's work.
+- **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
+  in worktrees of their own, which then start from the session's last commit. The default,
+  `fresh`, starts them from the remote's default branch, without the session's work.
 - **A claude.ai sign-in.** `report`, `improve-codebase-architecture` and `prototype` publish their
   pages with Claude Code's Artifact tool, and `to-questionnaire` writes a Claude Doc. Without it, a
   report can still go into a pull request or the chat, a logic prototype is a local file and a
