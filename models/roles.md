@@ -12,8 +12,6 @@ Skills that start seats look up their models here. Change a role on its line and
 | how explainer | Opus |
 | ultracheck fact-checkers | Opus, GPT |
 | ultracheck scout | Opus |
-| ultracheck judge | Opus |
-| ship author | Opus |
 | implement writers | Opus |
 | implement checkers | Opus |
 | ship triage | Opus |
@@ -31,7 +29,7 @@ Seats that share a prompt get it as one file in the scratchpad: GPT seats run th
 
 GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory that is deleted afterwards. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
 
-A role that writes permanent changes, such as the ship author and implement writers, must be Opus.
+A role that writes permanent changes, such as implement writers, must be Opus.
 
 ## Running a seat
 
@@ -39,7 +37,7 @@ A seat sees nothing of the current conversation. Its prompt carries everything i
 
 A read-only seat changes nothing in the project except the output file its prompt names. An Opus one may still write scratch files, such as a probe, in the scratchpad.
 
-**Opus.** Use the Agent tool with `model: opus` and `effort: xhigh`, so a seat's effort doesn't follow the session's, and one of this plugin's seat types, which carry only the tools a seat needs: `subagent_type: vrohak-skills:long-seat` for the ship author and the verifier, which wait on long jobs or are sent more work later, and `vrohak-skills:seat` for every other seat. Tell a read-only seat in its prompt what it may write. Give a seat that writes code `isolation: "worktree"`, except the ship author, which works in the task's worktree, and remove its worktree once you have its work, as [worktrees.md](../worktrees.md#removing-a-worktree) describes.
+**Opus.** Use the Agent tool with `model: opus` and `effort: xhigh`, so a seat's effort doesn't follow the session's, and one of this plugin's seat types, which carry only the tools a seat needs: `subagent_type: vrohak-skills:long-seat` for the verifier, which waits on long jobs, and `vrohak-skills:seat` for every other seat. Tell a read-only seat in its prompt what it may write. Give a seat that writes code `isolation: "worktree"`, and remove its worktree once you have its work, as [worktrees.md](../worktrees.md#removing-a-worktree) describes.
 
 **GPT.** Start GPT seats only through `codex-run.sh`, which sits next to this file. Write the prompt to a file in the scratchpad, then run it by its full path with the Bash tool and `run_in_background: true`:
 

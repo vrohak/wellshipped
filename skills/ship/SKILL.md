@@ -10,7 +10,7 @@ disable-model-invocation: true
 Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
 The plan is `.claude/work/plan.md` in the task's worktree (format: [plan-template.md](../planning/plan-template.md)).
 Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
-across context compaction, and the author, the triage seat and the report read it.
+across context compaction, and the triage seat and the report read it.
 
 ## Arguments
 
@@ -44,8 +44,6 @@ so File can offer it.
 
 ### Autopilot decisions
 
-The author decides by these rules too.
-
 - A choice that can be undone and stays inside what the user asked for, a plan they approved or
   the task they described: take the recommended option and record it under Decided for you.
 - Any other choice, and every stop condition: don't decide. Record it under Waiting for you and go
@@ -67,7 +65,7 @@ The author decides by these rules too.
   the core of the task. Leave the plan at Status `planning` and go straight to the report; with
   nothing committed, a `pr` report goes on a page.
 
-## Worktree and branch
+## Worktree, branch and checkpoints
 
 Ship works in the task's worktree, entered or added as
 [worktrees.md](../../worktrees.md#adding-a-worktree) describes. A plan written earlier is in its
@@ -75,26 +73,9 @@ task's worktree, so the worktree that holds the plan is the one to enter. While 
 has no commits of its own, update the target as step 1 of [Land](../commit/LAND.md#land)
 describes and fast-forward the work branch to it. Once the plan file exists, record the current
 commit as its Base if it has none.
+After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
+([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
-
-## The author
-
-One seat on the `ship author` role ([roles.md](../../models/roles.md)) does the run's work that
-needs the code in mind: planning's research, the build, and every fix and change after it.
-[AUTHOR.md](AUTHOR.md) is its brief. This session talks to the user, starts the other seats, keeps
-the plan file and lands the work. Every call of the run re-reads this session's context, so the
-code the author reads stays out of it.
-
-- Start the author with the path of AUTHOR.md, the mode, the task's worktree, the plan file path,
-  a scratch directory and the first piece of work. Once the plan file exists, record the author's
-  agent id as the plan's Author. Send every later piece of work to it with SendMessage, with the
-  mode when it changes, so one author keeps the change coherent. When it can't be resumed, as in
-  a later session, start a new one the same way.
-- In an interactive run, the author hands decisions back: ask them as Questions says and send the
-  answers back.
-- Don't read the work's code or diffs in this session. Give seats commit ranges and paths to read,
-  and judge the work from the author's and the seats' replies. Read code only for a decision the
-  user must make that those replies leave unclear.
 
 ## Phases
 
@@ -134,7 +115,7 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
    Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
-4. **Fix**: send the Act on findings to the author.
+4. **Fix**: fix the Act on findings, run the project's checks and commit.
 
 The loop ends when a round has no Act on finding, when its fixes change only tests, comments or
 docs, or at the review cap.

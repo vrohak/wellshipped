@@ -13,10 +13,10 @@ its branch until the answers ship it.
 Catching up can ask twice: when landing, about new commits on the local target, and before the
 push, about new commits on its upstream. When catching up adapts the work,
 rebase it, set Base to the commit it now sits on and clear Last reviewed, so the review covers the
-work against the new code. The author makes the changes where the work is, on its branch or
-already landed; run the review loop and verify what changed, as for a Waiting for you answer.
-When the rebase resolved conflicts in commits that aren't the work's, the first review round also
-covers how those commits changed, from their range-diff. Then squash the work back into one commit with the
+work against the new code. Make the changes where the work is, on its branch or already landed,
+run the review loop and verify what changed, as for a Waiting for you answer. When the rebase
+resolved conflicts in commits that aren't the work's, the first review round also covers how
+those commits changed, from their range-diff. Then squash the work back into one commit with the
 title and go on with the landing or the push.
 
 With an open pull request, the user lands the work by merging it. A run that finds it merged
@@ -61,8 +61,8 @@ triggered and the final CI status.
 
 Apply each answer the user gives after the report or on a later run, and update the report:
 
-- A Waiting for you item: the author does the work it unblocks; run the review loop on the new
-  commits, verify what changed and move the item out of Waiting for you.
+- A Waiting for you item: do the work it unblocks, run the review loop on the new commits, verify
+  what changed and move the item out of Waiting for you.
 - A stop condition: resume where the run stopped, at Plan for a Blocking decision and from the
   start for Tangled changes.
 - "F3: file" files that item as in File, and "push" pushes as in the closing round.
