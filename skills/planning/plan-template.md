@@ -1,8 +1,10 @@
 # Plan file template
 
 The plan file is `.claude/work/plan.md` in the task's worktree, with the task's other
-[working files](../../worktrees.md#working-files). `planning` writes it; ship reads it and keeps
-the lower sections current as it works. Leave a section empty rather than deleting it.
+[working files](../../worktrees.md#working-files). The author writes it while planning and records
+what its brief, [AUTHOR.md](../ship/AUTHOR.md), lists as it works. Once the file exists, the
+session keeps the header lines and records the rest of what ship describes. Leave a section empty
+rather than deleting it.
 
 Follow-ups and Left to fix hold the items ship can file as issues. In a repo that tracks work in
 GitHub issues, each item has an id (F1, F2... across both sections) that it keeps, so a new item

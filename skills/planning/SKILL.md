@@ -7,29 +7,23 @@ disable-model-invocation: true
 # Planning
 
 Grill the user about the task until every decision is settled, then write the plan file. The
-author that will build the change does the research and the writing, as
-[The author](../ship/SKILL.md#the-author) in ship describes, so this session never reads the code.
+author that will build the change does the research and the writing, as its brief,
+[AUTHOR.md](../ship/AUTHOR.md), describes, so this session never reads the code.
 When ship runs this skill, ship's Questions section decides how each question and the approval are
 handled, so in autopilot the user isn't asked.
 
 ## Start the author
 
 Outside the task's worktree, first move into one as ship's
-[Worktree, branch and checkpoints](../ship/SKILL.md#worktree-branch-and-checkpoints) describes.
-Start the author there with the task and the paths of [grilling](../grilling/SKILL.md), this
-skill and [plan-template.md](plan-template.md). Outside an autopilot ship run, it plans
-interactively.
+[Worktree and branch](../ship/SKILL.md#worktree-and-branch) describes. Start the author there
+with the task, as [The author](../ship/SKILL.md#the-author) in ship describes. Its mode is
+autopilot only in an autopilot ship run.
 
-## Grill
+## Grill and write the plan
 
-The author follows grilling, looking up every fact itself, and hands each round's questions back.
-Ask them as grilling says, send the answers back, and go on until the author reports the frontier
-empty.
-
-## Write the plan
-
-The author writes the plan file as plan-template.md describes, with Status `planning`.
-Acceptance criteria are what the implementation is checked against, so make each one checkable.
+Outside autopilot, the author hands back each round's questions: ask them as
+[grilling](../grilling/SKILL.md) says and send the answers back. Go on until the author reports
+the plan file written.
 
 ## Check the plan
 

@@ -45,6 +45,6 @@ unclear claim and every scout finding. It writes each claim's verdict and the mi
 ## 4. Update the plan
 
 When planning runs this skill, send the plan's author the path of `verdicts.md`: the author
-owns the plan, so it makes this step's changes and reports back. Otherwise make them yourself.
+wrote the plan, so it makes this step's changes and reports back. Otherwise make them yourself.
 Correct false claims and add missing work to the plan. Report the number of claims checked,
 the wrong ones and what changed, the work added, and decisions that now need the user.
