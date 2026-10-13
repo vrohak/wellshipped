@@ -22,12 +22,16 @@ the session that started them merges.
    constraints this conversation settled. Leave out what the repository's instructions already
    say. To have the session run a skill, such as `/ship`, start the brief with its command.
 4. **Launch** it from anywhere in the repository with
-   `bash <this skill's directory>/launch.sh <name> <target> <brief-file>`. It adds the session's
-   worktree and tells the session to enter it.
+   `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
+   adds the session's worktree and tells the session to enter it. Pass `--remote-control` when
+   Remote Control is on in this session, or the user asks for it, so the user can reach the new
+   session the same way. It is on when Claude Code has given this session a claude.ai/code
+   session link, such as a `Claude-Session` line in its commit attribution.
 5. **Tell the user** the name, the id the script printed, the target and the worktree.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
-   after an hour unattended or a reboot. `claude agents` lists the sessions, and `claude rm <id>`
-   deletes one once it has removed its worktree.
+   after an hour unattended or a reboot. With Remote Control, it is also in the claude.ai/code
+   session list and the Claude app under its name. `claude agents` lists the sessions, and
+   `claude rm <id>` deletes one once it has removed its worktree.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
 gets one, and in a new Windows Terminal window on a Windows desktop. Anywhere else, such as over

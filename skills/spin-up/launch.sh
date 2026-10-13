@@ -4,11 +4,16 @@
 # checkout with the brief and where to work as its first prompt, and opens it where the user can
 # watch: a tmux window when this runs inside tmux, otherwise a Windows Terminal window on a Windows
 # desktop. Elsewhere it prints how to open it.
-# Usage: launch.sh <name> <target> <brief-file>
+# Usage: launch.sh [--remote-control] <name> <target> <brief-file>
 set -euo pipefail
 
+remote_control=
+if [ "${1:-}" = --remote-control ]; then
+  remote_control=1
+  shift
+fi
 if [ $# -ne 3 ]; then
-  echo "usage: launch.sh <name> <target> <brief-file>" >&2
+  echo "usage: launch.sh [--remote-control] <name> <target> <brief-file>" >&2
   exit 2
 fi
 name=$1 target=$2 brief=$3
@@ -41,19 +46,24 @@ markers=(CLAUDECODE CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE
   CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_PID)
 unset "${markers[@]}"
 
+flags=(--bg -n "$name")
+# --remote-control takes an optional name, so without one it would take the brief as its name.
+[ -z "$remote_control" ] || flags+=(--remote-control "$name")
+
 # Git Bash rewrites the arguments of a Windows program that look like paths, which mangles a brief
 # that starts with a slash command. MSYS_NO_PATHCONV would stop it, but the background daemon keeps
 # the environment of the launch that starts it and passes it to every session it runs, where it
 # breaks the paths their own Git Bash commands pass on. PowerShell passes the brief as it is.
 start_session() {
   if command -v cygpath >/dev/null 2>&1; then
-    SPIN_UP_NAME=$name SPIN_UP_BRIEF=$(cygpath -w "$prompt") pwsh -NoProfile -NonInteractive -Command '
-      $name, $brief = $env:SPIN_UP_NAME, (Get-Content -Raw -LiteralPath $env:SPIN_UP_BRIEF)
-      Remove-Item Env:SPIN_UP_NAME, Env:SPIN_UP_BRIEF
-      claude --bg -n $name $brief
+    SPIN_UP_FLAGS="${flags[*]}" SPIN_UP_BRIEF=$(cygpath -w "$prompt") pwsh -NoProfile -NonInteractive -Command '
+      $flags = $env:SPIN_UP_FLAGS -split " "
+      $brief = Get-Content -Raw -LiteralPath $env:SPIN_UP_BRIEF
+      Remove-Item Env:SPIN_UP_FLAGS, Env:SPIN_UP_BRIEF
+      claude @flags $brief
       exit $LASTEXITCODE'
   else
-    claude --bg -n "$name" "$(cat "$prompt")"
+    claude "${flags[@]}" "$(cat "$prompt")"
   fi
 }
 
