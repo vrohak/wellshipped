@@ -16,10 +16,10 @@ Identify what to review from context:
 
 - If the user points at specific files or a diff, use that
 - If the work is uncommitted, review `git diff HEAD` plus untracked files
-- If on a work branch, run `git diff <target>...HEAD` against its [target](../../worktrees.md#target) for the full changeset
-- If the user's message references recent work, gather the relevant files
+- If on a work branch, review `git diff <target>...HEAD` against its [target](../../worktrees.md#target) for the full changeset
+- If the user's message references recent work, find the relevant files
 
-Package the diff (or file contents) plus any surrounding context files the reviewers need to understand the code.
+Reviewers read the code themselves, so give them the scope, not its contents: a command that runs from anywhere and always shows the same change, such as `git -C <repo> diff <commit>..<commit>` with commit ids, or the files' paths. Snapshot anything else, such as uncommitted work or a pull request, into a file in the scratchpad with a shell redirect (`git diff HEAD > <file>`), so every reviewer reads the same change, and give reviewers its path and the paths of untracked files.
 
 ## Step 2, State the Intent
 
@@ -38,12 +38,12 @@ Launch all reviewers in a single message. Read [roles.md](../../models/roles.md)
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent
-2. The diff or file contents
-3. The review rubric from `references/rubric.md`
-4. The code-quality lens from `references/code-quality-review.md`, except in a fix round
-5. Already-reviewed context, findings judged in earlier rounds and, in a fix round, the findings the code fixes, when the caller provides them; otherwise drop those sections
+2. The repo path and the scope from Step 1
+3. The absolute path of `references/rubric.md`
+4. The absolute path of `references/code-quality-review.md`, except in a fix round
+5. When the caller provides them: the already-reviewed context, as a command like the scope; findings judged in earlier rounds; and in a fix round, the findings the code fixes. Otherwise drop those sections
 
-The same filled template goes to all reviewers.
+Every reviewer gets the filled template as one shared prompt file, as `roles.md` describes.
 
 A fix round reviews code that only fixes findings from an earlier round. Its reviewers check that each fix works and what it breaks, not the design of the whole change again, so they get no code-quality lens.
 

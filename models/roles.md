@@ -24,6 +24,8 @@ A panel role (arena runners, blast-radius panel, interrogate reviewers, ultrache
 
 Fan out with subagents: Opus seats through the Agent tool and GPT seats through `codex-run.sh`, as below. Start every seat of a fan-out in one message so they run in parallel. Keep a fan-out under 15 seats; with more items than that, give each seat a group of items.
 
+Seats that share a prompt get it as one file in the scratchpad: GPT seats run that file through `codex-run.sh`, and each Opus seat's prompt tells it to read the file and follow it, adding only what differs per seat, such as its label and output file.
+
 ## Only Opus implements
 
 GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory that is deleted afterwards. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
@@ -32,7 +34,7 @@ A role that writes permanent changes, such as the ship author and implement writ
 
 ## Running a seat
 
-A seat sees nothing of the current conversation. Its prompt carries everything it needs, including the path of each skill file it follows, since seats have no Skill tool.
+A seat sees nothing of the current conversation. Its prompt carries everything it needs, including the path of each skill file it follows, since seats have no Skill tool. Point it at code by path or command rather than pasting the code, which would stay in this session's context, re-read on every later call.
 
 A read-only seat changes nothing in the project except the output file its prompt names. An Opus one may still write scratch files, such as a probe, in the scratchpad.
 
