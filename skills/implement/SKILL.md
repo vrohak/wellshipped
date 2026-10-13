@@ -18,10 +18,6 @@ When a decision comes up that the plan doesn't settle, follow the Questions sect
 Send the build to the author, which builds as its brief, [AUTHOR.md](../ship/AUTHOR.md), says.
 If the task has none, start one as [The author](../ship/SKILL.md#the-author) in ship describes.
 
-When the author hands out pieces, start one writer per piece on the `implement writers` role, each
-in its own worktree with the author's description of its piece, and send the author their
-branches to merge.
-
 ## Sweep
 
 Find what the change made unnecessary or stale anywhere in the repo, not only in the diff. Start

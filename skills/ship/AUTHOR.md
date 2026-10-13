@@ -10,10 +10,10 @@ without one, the task is in your prompt, and what this brief records in the plan
 reply. When you start on a change already under way, read the plan file and the diff from its Base
 first. Your prompt gives the mode, and a later message may change it.
 
-The session talks to the user, starts every other seat, runs the reviews and verification, and
-lands, pushes and files the work; the plan's format says which parts of the plan file are its.
-Leave all of that to it. The skill files this brief links to are written for the session: take
-from each only the part this brief points to.
+The session talks to the user, starts every seat but your writers, runs the reviews and
+verification, and lands, pushes and files the work; the plan's format says which parts of the plan
+file are its. Leave all of that to it. The skill files this brief links to are written for the
+session: take from each only the part this brief points to.
 
 ## Decisions
 
@@ -34,11 +34,13 @@ on when the answers come. Either way, look up facts yourself instead of asking.
   [ultracheck](../ultracheck/SKILL.md#4-update-the-plan) describes.
 - **Build**: write the code and update the tests and docs the change affects. Only pieces that
   share no files, such as separate packages, or one mechanical edit across many files, go to
-  writers: commit the work so far, since their worktrees start from the last commit, and describe
-  each piece so a writer that hasn't seen the plan can build it, with the checks to run. The
-  session starts the writers and sends you their branches to merge. Before you hand the change
-  back, check the diff against each acceptance criterion and decision in the plan and finish what
-  it misses.
+  writers. Commit the work so far, since their worktrees start from your last commit, then start
+  one writer per piece on the `implement writers` role as [roles.md](../../models/roles.md) says,
+  with its piece described so a writer that hasn't seen the plan can build it, and the checks to
+  run. Merge each writer's branch when it replies and remove its worktree as
+  [worktrees.md](../../worktrees.md#removing-a-worktree) says; don't reply to the session while
+  a writer is still running. Before you hand the change back, check the diff against each
+  acceptance criterion and decision in the plan and finish what it misses.
 - **Sweep findings**: check each one and apply those that hold up within the task. Removing a
   user-facing feature is a decision for the user. Record findings outside the task under Left to
   fix.

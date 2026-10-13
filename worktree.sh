@@ -6,10 +6,10 @@
 #     Creates the work branch from the target in a new worktree, records the target, copies the
 #     git-ignored files .worktreeinclude names and prints the worktree's path.
 #   worktree.sh remove <path>
-#     Run outside the worktree once its task is done: deletes it with everything in it, the
-#     worktrees nested in it, such as a subagent's, and their branches, whose work must have
-#     landed. Refuses while any of them is locked or has uncommitted changes. Also removes a
-#     subagent's worktree on its own, once its work is on the branch of the worktree it's in.
+#     Run outside the worktree once its work has landed: deletes it with everything in it, and its
+#     branch. Also removes a subagent's worktree, which Claude Code adds beside the task worktrees,
+#     run from the worktree its work was merged into. Refuses while the worktree is locked, has
+#     uncommitted changes or holds another worktree, which has to go first.
 set -euo pipefail
 
 fail() { echo "worktree.sh: $*" >&2; exit 1; }
@@ -31,16 +31,6 @@ copy_included() {
       cp -p "$main/$file" "$worktree/$file"
     done
   done < "$main/.worktreeinclude"
-}
-
-# The default branch, as worktrees.md defines it.
-default_branch() {
-  local ref
-  if ref=$(git -C "$main" symbolic-ref --short -q refs/remotes/origin/HEAD); then
-    printf '%s\n' "${ref#origin/}"
-  else
-    git -C "$main" symbolic-ref --short HEAD
-  fi
 }
 
 add() {
@@ -76,12 +66,11 @@ landed() {
   [ "$tree" = "$(git -C "$main" rev-parse "$2^{tree}")" ]
 }
 
-# Refuses a worktree that can't go: one that isn't where task and subagent worktrees are, that
-# something holds, that has uncommitted changes, or whose work isn't on its target yet. A task
-# worktree's target is the task's; a nested one's is the branch of the worktree it's in.
+# Refuses a worktree that can't go: one that something holds, that has uncommitted changes, or
+# whose work isn't on its target yet. A task worktree's target is the one add recorded; a
+# subagent's has none, so its target is the branch of the worktree this runs in.
 check() {
-  local path=$1 parent=${1%/.claude/worktrees/*} work target
-  [ "$parent/.claude/worktrees/${path##*/}" = "$path" ] || fail "not a task or subagent worktree: $path"
+  local path=$1 here=$2 work target
   # A lock means something else holds the worktree, such as Claude Code for a session or subagent
   # running there.
   if git -C "$main" worktree list --porcelain | awk -v path="$path" '
@@ -92,11 +81,9 @@ check() {
   fi
   [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
   work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
-  if [ "$parent" = "$main" ]; then
-    target=$(git -C "$main" config "branch.$work.target") || target=$(default_branch)
-  else
-    target=$(git -C "$parent" symbolic-ref --short -q HEAD) || target=$(git -C "$parent" rev-parse HEAD)
-  fi
+  target=$(git -C "$main" config "branch.$work.target") ||
+    target=$(git -C "$here" symbolic-ref --short -q HEAD) ||
+    fail "run it from the worktree $work was merged into, on its branch"
   # The upstream counts for a pull request merged there while the target has commits it doesn't.
   landed "$work" "$target" || landed "$work" "$target@{upstream}" || fail "$work hasn't landed on $target"
 }
@@ -114,21 +101,24 @@ delete() {
 }
 
 remove() {
-  local top here trees path
+  local top here trees
   top=$(git -C "$1" rev-parse --show-toplevel 2>/dev/null) || fail "not a worktree: $1"
   [ -z "$(git -C "$1" rev-parse --show-prefix)" ] || fail "not the root of a worktree: $1"
+  # Older Claude Code versions put a subagent's worktree inside the session's.
   case $top in "$worktrees"/?*) ;; *) fail "not a task or subagent worktree: $top" ;; esac
+  [ "${top%/.claude/worktrees/*}/.claude/worktrees/${top##*/}" = "$top" ] ||
+    fail "not a task or subagent worktree: $top"
   # Windows can't delete a folder a process runs in, so removing from inside would leave it behind.
-  here=$(git rev-parse --show-toplevel 2>/dev/null) || here=
+  here=$(git rev-parse --show-toplevel)
   case $here/ in "$top"/*) fail "run it from outside $top, such as the main checkout" ;; esac
 
-  # Deleting the folder also deletes the worktrees nested in it, such as a subagent's, so they go
-  # too, deepest first, and only once every one of them has passed its checks.
-  trees=$(git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' |
-    awk -v top="$top" '$0 == top || index($0, top "/") == 1' | LC_ALL=C sort -r)
-  [ "$(printf '%s\n' "$trees" | tail -n 1)" = "$top" ] || fail "not a worktree of this repository: $top"
-  while IFS= read -r path; do check "$path"; done <<< "$trees"
-  while IFS= read -r path; do delete "$path"; done <<< "$trees"
+  trees=$(git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p')
+  printf '%s\n' "$trees" | grep -qxF "$top" || fail "not a worktree of this repository: $top"
+  # Deleting the folder would also delete a worktree inside it without checking that one's work.
+  trees=$(printf '%s\n' "$trees" | awk -v top="$top" 'index($0, top "/") == 1')
+  [ -z "$trees" ] || fail "remove the worktrees inside $top first: $trees"
+  check "$top" "$here"
+  delete "$top"
 }
 
 case "${1:-}" in

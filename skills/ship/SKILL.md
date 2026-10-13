@@ -80,10 +80,10 @@ Push only to deliver a PR when Delivery is `pr`, or when the user chose a push a
 ## The author
 
 One seat on the `ship author` role ([roles.md](../../models/roles.md)) does the run's work that
-needs the code in mind: planning's research, the build, and every fix and change after it.
-[AUTHOR.md](AUTHOR.md) is its brief. This session talks to the user, starts the other seats, keeps
-the plan file and lands the work. Every call of the run re-reads this session's context, so the
-code the author reads stays out of it.
+needs the code in mind: planning's research, the build, with the writers it starts for pieces of
+it, and every fix and change after it. [AUTHOR.md](AUTHOR.md) is its brief. This session talks to
+the user, starts the other seats, keeps the plan file and lands the work. Every call of the run
+re-reads this session's context, so the code the author reads stays out of it.
 
 - Start the author with the path of AUTHOR.md, the mode, the task's worktree, the plan file path,
   a scratch directory and the first piece of work. Once the plan file exists, record the author's
