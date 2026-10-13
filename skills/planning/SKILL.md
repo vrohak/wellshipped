@@ -34,8 +34,8 @@ Acceptance criteria are what the implementation is checked against, so make each
 ## Check the plan
 
 Run [ultracheck](../ultracheck/SKILL.md) only on a large or complex plan, where building on a
-wrong premise is costly to undo. Send its report to the author, and put every decision it changes
-back to the user in grilling's question format.
+wrong premise is costly to undo. Put every decision its report changes back to the user in
+grilling's question format.
 
 ## Approve
 

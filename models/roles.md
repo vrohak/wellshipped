@@ -12,6 +12,7 @@ Skills that start seats look up their models here. Change a role on its line and
 | how explainer | Opus |
 | ultracheck fact-checkers | Opus, GPT |
 | ultracheck scout | Opus |
+| ultracheck judge | Opus |
 | ship author | Opus |
 | implement writers | Opus |
 | implement checkers | Opus |
