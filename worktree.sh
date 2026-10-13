@@ -33,6 +33,16 @@ copy_included() {
   done < "$main/.worktreeinclude"
 }
 
+# The default branch, as worktrees.md defines it.
+default_branch() {
+  local ref
+  if ref=$(git -C "$main" symbolic-ref --short -q refs/remotes/origin/HEAD); then
+    printf '%s\n' "${ref#origin/}"
+  else
+    git -C "$main" symbolic-ref --short HEAD
+  fi
+}
+
 add() {
   local work=$1 target=$2 worktree="$worktrees/$1" exclude dir tries=0
   case $work in
@@ -67,8 +77,10 @@ landed() {
 }
 
 # Refuses a worktree that can't go: one that something holds, that has uncommitted changes, or
-# whose work isn't on its target yet. A task worktree's target is the one add recorded; a
-# subagent's has none, so its target is the branch of the worktree this runs in.
+# whose work isn't on its target yet: the target add recorded, or the default branch for a branch
+# without one. A subagent's worktree has none either and is removed from the task worktree its
+# work was merged into, so when this runs in a worktree other than the main checkout, the target is
+# that worktree's branch.
 check() {
   local path=$1 here=$2 work target
   # A lock means something else holds the worktree, such as Claude Code for a session or subagent
@@ -81,9 +93,14 @@ check() {
   fi
   [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
   work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
-  target=$(git -C "$main" config "branch.$work.target") ||
+  if target=$(git -C "$main" config "branch.$work.target"); then
+    :
+  elif [ "$here" = "$main" ]; then
+    target=$(default_branch)
+  else
     target=$(git -C "$here" symbolic-ref --short -q HEAD) ||
-    fail "run it from the worktree $work was merged into, on its branch"
+      fail "run it from the worktree $work was merged into, on its branch"
+  fi
   # The upstream counts for a pull request merged there while the target has commits it doesn't.
   landed "$work" "$target" || landed "$work" "$target@{upstream}" || fail "$work hasn't landed on $target"
 }
