@@ -15,6 +15,7 @@ outcome: the issue's link, or `left`.
 Status: planning | approved | shipped
 Delivery: page | pr
 Report: <link to the page or PR the report went to, or chat>
+Author: <agent id of the author seat, which later work is sent to>
 Base: <commit ship started from>
 Last reviewed: <last commit the review loop covered>
 

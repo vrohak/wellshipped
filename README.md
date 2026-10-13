@@ -2,14 +2,18 @@
 
 My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
 most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
-each review, exploration and build seat, and at what effort. `worktrees.md` sets where sessions
+each review, exploration and build seat, and at what effort, and `agents/` holds the seat types
+they run as. `worktrees.md` sets where sessions
 change a repo and keep a task's working files, and which branch their work lands on, and
 `worktree.sh` adds and removes each task's worktree.
 
 ## Requirements
 
-- **Opus as the session model.** `/ship` and `/implement` write code in the session that runs
-  them, and `models/roles.md` lets only Opus make changes that land.
+- **Opus as the session model.** Sessions that run these skills still make some changes that
+  land, such as resolving conflicts when `/ship` lands work, and `models/roles.md` lets only Opus
+  make changes that land.
+- **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
+  tools it needs, and keep the prompt cache of `/ship`'s author and verifier for an hour.
 - **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
   in worktrees of their own, which then start from the session's last commit. The default,
   `fresh`, starts them from the remote's default branch, without the session's work.
@@ -18,8 +22,8 @@ change a repo and keep a task's working files, and which branch their work lands
   report can still go into a pull request or the chat, a logic prototype is a local file and a
   questionnaire a Markdown file.
 - **The GitHub CLI**, signed in, for `issues`, `pr`, `wayfinder` and pull requests from `/ship`.
-- **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, triage, checkers and a
-  verifier. Expect it to take a large share of a smaller plan's limits.
+- **Usage to spare.** A `/ship` run starts many Opus subagents: an author, reviewers, triage, a
+  checker and a verifier. Expect it to take a large share of a smaller plan's limits.
 - **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails

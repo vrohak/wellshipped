@@ -15,21 +15,20 @@ When a decision comes up that the plan doesn't settle, follow the Questions sect
 
 ## Build
 
-Write the code in this session: one author keeps a change coherent. Fan out only for pieces that
-share no files, such as separate packages, or for one mechanical edit across many files. Writers
-run on the `implement writers` role, each in its own worktree. Commit the work so far before
-starting them, since a worktree starts from the last commit, and merge their results here.
+The author writes the code, as [The author](../ship/SKILL.md#the-author) in ship describes: one
+author keeps a change coherent. Start one if the task has none.
 
-Update the tests and docs the change affects. Run the project's checks and fix what the change
-broke. In the plan file, record each with the reason: a failure the change didn't cause under
-Left to fix; a check that can't run under Verification, and also under Left to fix when the repo
-itself keeps it from running, such as a broken harness. Never weaken a test to make it pass.
+Fan out only for pieces that share no files, such as separate packages, or for one mechanical
+edit across many files. The author names the pieces and commits the work so far, since a worktree
+starts from the last commit. This session then starts one writer per piece on the
+`implement writers` role, each in its own worktree, and the author merges their results.
 
-## Check coverage
-
-Start one read-only seat on the `implement checkers` role with the plan file, the repo and the
-change so far: `git diff <Base>` under ship, otherwise `git diff HEAD`, plus untracked files. It reports acceptance criteria and decisions the diff misses or gets wrong, and
-changes the plan didn't ask for. Fix what holds up.
+The author updates the tests and docs the change affects, runs the project's checks and fixes
+what the change broke. In the plan file, it records each with the reason: a failure the change
+didn't cause under Left to fix; a check that can't run under Verification, and also under Left to
+fix when the repo itself keeps it from running, such as a broken harness. Never weaken a test to
+make it pass. Before it hands the change back, it checks the diff against each acceptance
+criterion and decision in the plan and finishes what the diff misses.
 
 ## Sweep
 
@@ -41,9 +40,8 @@ read-only seats on the `implement checkers` role in one message, one per area:
 - **Docs, specs and comments** that describe the old behavior or restate the new code.
 - **Features** the plan's decisions made redundant.
 
-When the change stays in one part of the codebase, one seat covers all four areas. Each finding needs `file:line` and evidence, such
-as a search that finds no remaining references. Check each finding and apply the ones that hold
-up within the task. Removing a user-facing feature is a decision for the user. Record findings
-outside the task under Left to fix in the plan file.
-
-Run the project's checks again, as in Build.
+When the change stays in one part of the codebase, one seat covers all four areas. Each finding
+needs `file:line` and evidence, such as a search that finds no remaining references. Send the
+findings to the author, which checks each one, applies the ones that hold up within the task and
+runs the project's checks again, as in Build. Removing a user-facing feature is a decision for
+the user. The author records findings outside the task under Left to fix in the plan file.

@@ -10,7 +10,7 @@ disable-model-invocation: true
 Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
 The plan is `.claude/work/plan.md` in the task's worktree (format: [plan-template.md](../planning/plan-template.md)).
 Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
-across context compaction, and the triage seat and the report read it.
+across context compaction, and the author, the triage seat and the report read it.
 
 ## Arguments
 
@@ -55,8 +55,8 @@ Stop conditions:
   Interactive: ask whether to commit, stash or leave them. Autopilot: nothing can start, so go
   straight to the report. Unrelated changes in other files just stay out of the checkpoints.
 - **Review cap**: the last round of a loop still has an Act on finding whose fix changes more
-  than comments or docs. Don't fix it: serious findings that keep coming point to the design.
-  Interactive: ask whether to run more rounds, rethink the design with `/planning` or stop here.
+  than tests, comments or docs. Don't fix it: serious findings that keep coming point to the
+  design. Interactive: ask whether to run more rounds, rethink the design with `/planning` or stop here.
   Autopilot: go on to verification.
 - **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds up
   the core of the task. Leave the plan at Status `planning` and go straight to the report; with
@@ -70,9 +70,30 @@ task's worktree, so the worktree that holds the plan is the one to enter. While 
 has no commits of its own, update the target as step 1 of [Land](../commit/LAND.md#land)
 describes and fast-forward the work branch to it. If the plan has no Base, record the current
 commit as Base.
-After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
+The author commits each phase's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
+
+## The author
+
+One seat on the `ship author` role ([roles.md](../../models/roles.md)) does the run's work that
+needs the code in mind: planning's research, the build, and every fix and change after it. This
+session talks to the user, starts the other seats, keeps the plan file and lands the work. Every
+call of the run re-reads this session's context, so the code the author reads stays out of it.
+
+- Start the author in the task's worktree with the mode, the plan file path and the paths of the
+  skill files it follows, this one among them. Once the plan file exists, record the author's agent id as the plan's Author.
+  Send every later piece of work to it with SendMessage, so one author keeps the change coherent.
+  When it can't be resumed, as in a later session, start a new one: it reads the plan file and
+  the diff from Base.
+- In autopilot the author takes decisions as Questions says. In an interactive run it hands each
+  decision back in the grilling skill's question format instead; ask it as Questions says and send
+  the answer back.
+- The author commits its work and replies with what it did, the checks it ran and what it
+  recorded in the plan file.
+- Don't read the work's code or diffs here. Give seats commit ranges and paths to read, and judge
+  the work from the author's and the seats' replies. Read code only for a decision the user must
+  make that those replies leave unclear.
 
 ## Phases
 
@@ -112,10 +133,11 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
    Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
-4. **Fix**: fix the Act on findings, run the project's checks and commit.
+4. **Fix**: send the Act on findings to the author, which fixes them, runs the project's checks
+   and commits.
 
-The loop ends when a round has no Act on finding, when its fixes change only comments or docs, or
-at the review cap.
+The loop ends when a round has no Act on finding, when its fixes change only tests, comments or
+docs, or at the review cap.
 
 ## File
 
