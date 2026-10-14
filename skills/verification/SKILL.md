@@ -25,6 +25,9 @@ evidence goes and this brief:
   stored data and concurrent use.
 - Report PASS, ISSUES or BLOCKED for each check, with evidence, and list what remains unverified
   and why.
+- Name each step or helper you had to write that the project's verification skill or harness
+  lacks, and that later verifications would need again, as a harness gap: a follow-up, not an
+  issue with the change.
 
 Run on its own, report the results to the user and judge the issues with the `triage-findings`
 skill. Under ship, hand them back to ship.
