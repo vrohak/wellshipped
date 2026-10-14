@@ -10,6 +10,7 @@ Skills that start seats look up their models here. Change a role on its line and
 | interrogate reviewers | Opus, GPT |
 | how explorer | GPT |
 | how explainer | Opus |
+| grilling alternatives | GPT |
 | ultracheck fact-checkers | Opus, GPT |
 | ultracheck scout | Opus |
 | implement writers | Opus |
