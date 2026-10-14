@@ -9,12 +9,14 @@
 #     Prints the branch the work branch lands on: the target add recorded, or the default branch.
 #   worktree.sh list
 #     Prints each task and subagent worktree with its branch, its target, whether its work has
-#     landed there and whether it has uncommitted changes, separated by tabs.
+#     landed there, whether it has uncommitted changes and the Claude Code sessions in it,
+#     separated by tabs. A detached worktree has only `detached` and its sessions.
 #   worktree.sh remove <path>
 #     Run outside the worktree once its work has landed: deletes it with everything in it, and its
 #     branch. Also removes a subagent's worktree, which Claude Code adds beside the task worktrees,
-#     run from the worktree its work was merged into. Refuses while the worktree is locked, has
-#     uncommitted changes or holds another worktree, which has to go first.
+#     run from the worktree its work was merged into. Refuses while the worktree is locked, has a
+#     Claude Code session in it, has uncommitted changes or holds another worktree, which has to go
+#     first.
 set -euo pipefail
 
 fail() { echo "worktree.sh: $*" >&2; exit 1; }
@@ -90,21 +92,57 @@ on_target() {
   landed "$1" "$2" || landed "$1" "$2@{upstream}"
 }
 
+# Prints each running Claude Code session as the directory it works in, a tab and its name, with
+# the id claude stop takes for a background session. claude agents shows where a session is now,
+# such as a worktree it entered with EnterWorktree, which Claude Code doesn't lock. It prints
+# JSON.stringify's layout, one field to a line, and the session's fields sit two levels deep.
+sessions() {
+  command -v claude >/dev/null 2>&1 || return 0
+  claude agents --json | awk '
+    function value(line) { sub(/^[^:]*: *"/, "", line); sub(/",?[ \t\r]*$/, "", line); return line }
+    /"cwd":/ { seen = 1 }
+    depth == 2 && /^[ \t]*"cwd": *"/ { cwd = value($0); gsub(/\\\\/, "/", cwd) }
+    depth == 2 && /^[ \t]*"name": *"/ { name = value($0) }
+    depth == 2 && /^[ \t]*"id": *"/ { id = value($0) }
+    {
+      bare = $0
+      gsub(/"([^"\\]|\\.)*"/, "", bare)
+      depth += gsub(/[[{]/, "", bare) - gsub(/[]}]/, "", bare)
+    }
+    depth == 1 {
+      if (cwd != "") { print cwd "\t" name (id == "" ? "" : " (" id ")"); found = 1 }
+      cwd = name = id = ""
+    }
+    END { exit seen && !found }'
+}
+
+# Prints the sessions from sessions() that work in the worktree $1 or below it, separated by commas.
+sessions_in() {
+  printf '%s\n' "$2" | awk -F '\t' -v path="$1" '
+    BEGIN { path = tolower(path) }
+    tolower($1) == path || index(tolower($1), path "/") == 1 { out = out (out == "" ? "" : ", ") $2 }
+    END { print out }'
+}
+
 # Refuses a worktree that can't go: one that something holds, that has uncommitted changes, or
 # whose work isn't on its target yet: the target add recorded, or the default branch for a branch
 # without one. A subagent's worktree has none either and is removed from the task worktree its
 # work was merged into, so when this runs in a worktree other than the main checkout, the target is
 # that worktree's branch.
 check() {
-  local path=$1 here=$2 work target
-  # A lock means something else holds the worktree, such as Claude Code for a session or subagent
-  # running there.
+  local path=$1 here=$2 work target all who
+  # A lock means something else holds the worktree on purpose.
   if git -C "$main" worktree list --porcelain | awk -v path="$path" '
     /^worktree / { current = substr($0, 10) }
     current == path && /^locked/ { found = 1 }
     END { exit !found }'; then
     fail "$path is locked"
   fi
+  # A session's task may still need the worktree, such as its plan before the first commit, and
+  # Windows can't delete a folder a session is in.
+  all=$(sessions) || fail "couldn't read Claude Code's sessions from claude agents --json"
+  who=$(sessions_in "$path" "$all")
+  [ -z "$who" ] || fail "$path has Claude Code sessions in it: $who. A session leaves with the ExitWorktree tool's keep action, and claude stop <id> stops a background one"
   [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
   work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
   if git -C "$main" config "branch.$work.target" >/dev/null || [ "$here" = "$main" ]; then
@@ -129,14 +167,18 @@ delete() {
 }
 
 list() {
-  local path work target state changes
+  local all path who work target state changes
+  all=$(sessions) || fail "couldn't read Claude Code's sessions from claude agents --json"
   git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r path; do
     case $path in "$worktrees"/?*) ;; *) continue ;; esac
-    work=$(git -C "$path" symbolic-ref --short -q HEAD) || { printf '%s\tdetached\n' "$path"; continue; }
+    who=$(sessions_in "$path" "$all")
+    who=${who:+sessions: $who}
+    who=${who:-no session}
+    work=$(git -C "$path" symbolic-ref --short -q HEAD) || { printf '%s\tdetached\t%s\n' "$path" "$who"; continue; }
     target=$(target "$work")
     if on_target "$work" "$target"; then state=landed; else state="not landed"; fi
     if [ -z "$(git -C "$path" status --porcelain)" ]; then changes=clean; else changes="uncommitted changes"; fi
-    printf '%s\t%s\t%s\t%s\t%s\n' "$path" "$work" "$target" "$state" "$changes"
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$path" "$work" "$target" "$state" "$changes" "$who"
   done
 }
 

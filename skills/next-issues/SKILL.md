@@ -26,9 +26,11 @@ no Ready column to pick from, so say so and stop.
   anywhere in the repo with the path of [worktree.sh](../../worktree.sh). A worktree's plan file,
   `.claude/work/plan.md`, names its issues, the code it stays out of and its Phase; its
   uncommitted changes and `git diff --stat <target>...<branch>`, with the target `list` prints,
-  show the code it touches. A landed worktree without uncommitted changes is a leftover when its
-  plan's Phase is `shipped`. One with no plan either is a leftover or a session that has just
-  started: name it as such, and don't let it hold back a batch.
+  show the code it touches.
+- **Leftovers,** which don't hold back a batch: each landed worktree with no session in it and
+  no uncommitted changes whose plan's Phase is `shipped` or that has no plan, and each
+  background session `claude agents --json` lists as `done` that isn't in a worktree, such as a
+  run's last session after it removed its worktree.
 
 ## Leave out
 
@@ -69,7 +71,8 @@ main issue.
 
 ## Offer
 
-1. The running work the batches stay out of, and any leftover worktrees.
+1. The running work the batches stay out of, and the leftovers, each worktree with what its
+   working files hold.
 2. Flags, if any.
 3. The recommended set. For each batch:
    - its name in a few lowercase words joined by hyphens, which becomes its session's and
@@ -84,7 +87,10 @@ main issue.
 5. Left out: each issue the Leave out rules removed or that waits on a conflict, one line each,
    then the other Ready issues not offered on one line.
 
-Then ask which set to start. The user may pick one as it is or change it.
+Then ask which set to start, and with leftovers, which to remove. The user may pick a set as it
+is or change it. Remove the leftover worktrees the user picked as
+[worktrees.md](../../worktrees.md#removing-a-worktree) describes, which deletes their working
+files, and stop the picked sessions with `claude stop <id>`, which keeps their conversations.
 
 ## Start
 

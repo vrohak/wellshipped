@@ -23,10 +23,9 @@ With an open pull request, the user lands the work by merging it. A run that fin
 updates the target as step 1 of [Land](../commit/LAND.md#land) describes.
 
 Once the work has landed, the report says so and the closing round has nothing left undecided,
-after any push and its CI, remove the task's worktree as
-[worktrees.md](../../worktrees.md#removing-a-worktree) describes. Then stop the run's earlier
-background sessions with `claude stop <id>`, which keeps their conversations; `claude agents`
-lists them under the task's name.
+after any push and its CI, stop the run's earlier background sessions with `claude stop <id>`,
+which keeps their conversations; `claude agents` lists them under the task's name. Then remove the
+task's worktree as [worktrees.md](../../worktrees.md#removing-a-worktree) describes.
 
 A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
 only when the user chose to.

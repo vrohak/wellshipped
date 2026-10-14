@@ -50,10 +50,10 @@ A task keeps its worktree and its work branch until it is done, which for a task
 is when the user says so. Work that comes up before then, such as a fix the user asks for after
 the landing, goes on the same branch and lands again. Then leave the worktree with the
 ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>` with the Bash tool: it
-deletes the worktree with everything in it, and its branch. It refuses while the worktree has
-uncommitted changes or work that hasn't landed on the task's target. Work has landed when merging
-it there, or into the remote branch the target tracks, would change nothing, so a squash-merged
-pull request counts.
+deletes the worktree with everything in it, and its branch. It refuses while a Claude Code session
+is in the worktree, or while it has uncommitted changes or work that hasn't landed on the task's
+target. Work has landed when merging it there, or into the remote branch the target tracks, would
+change nothing, so a squash-merged pull request counts.
 
 Remove a subagent's worktree the same way once its work is merged, running the script from the
 worktree it was merged into: a subagent's worktree has no target, so its work must have landed on
