@@ -38,14 +38,13 @@ the user picks:
   the problem only: the title names the problem, and the body says what is wrong or missing, how
   it affects people, and the evidence. Never suggest a fix or how to build it. Give the evidence
   as text, such as the steps, the failing assertion or the error, never as a local path: other
-  machines can't open it, and working files get deleted. Suggest each filed issue's priority,
-  effort and the column to move it to, skipping a field neither the owner nor the board has, as
-  BOARD.md describes, each with a one-sentence rationale from the README's definitions. Report
-  each issue's link to the user.
+  machines can't open it, and working files get deleted. Suggest each filed issue's priority and
+  effort, skipping a field neither the owner nor the board has, as BOARD.md describes, each with
+  a one-sentence rationale from the README's definitions. Report each issue's link to the user.
 - **Triage:** when the user decides an issue's priority, milestone, column or that it won't be
   done, apply that and whatever the README's triage says follows from it, such as moving the issue
   to Ready once it has a priority. Close what won't be done with
   `gh issue close <n> --reason "not planned"`, adding the user's reason as `--comment` when they
-  give one. When the user asks to triage, make File's suggestions for each issue in the
-  untriaged column, skipping a field that has a value or a pending suggestion, and move on any
-  issue there that now has what the README's triage asks for, such as a priority.
+  give one. When the user asks to triage, suggest a priority and effort, as File does, for each
+  issue in the untriaged column, skipping a field that has a value or a pending suggestion, and
+  move on any issue there that now has what the README's triage asks for, such as a priority.
