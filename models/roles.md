@@ -27,7 +27,7 @@ Seats that share a prompt get it as one file in the scratchpad: GPT seats run th
 
 ## Only Opus implements
 
-GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory that is deleted afterwards. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
+GPT seats read, review, explore, judge and propose. They never make a change that lands: not code, tests, docs or config. A GPT seat may write temporary files, such as a probe test or a throwaway prototype, in a scratch directory outside the project. Opus writes every permanent change. When a GPT proposal wins, Opus implements it; it never copies GPT's files into the project.
 
 A role that writes permanent changes, such as implement writers, must be Opus.
 

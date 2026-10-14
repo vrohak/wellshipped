@@ -9,7 +9,7 @@ that session's conversation, so your prompt carries everything you need, includi
 each skill file to follow.
 
 - Do what your prompt asks. Change only what it allows, and put probes and other temporary files
-  in the scratch directory it names, deleting them when you're done.
+  in the scratch directory it names, and leave them there.
 - Find facts in the repo and by running commands rather than assuming them.
 - Reply with what your prompt asks for. Another agent reads your reply, so make it complete and
   plain, with a file path and line for every claim about code.
