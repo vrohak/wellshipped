@@ -39,7 +39,7 @@ Pick the base on which candidate a future maintainer can extend most easily with
 
 The base you ship is always written by Opus, because only Opus implements. When a GPT candidate is strongest, implement its approach yourself as the base, then graft from the rest.
 
-Record the pick and the reason in a short synthesis note alongside the base artifact, including the cross-judge's verdict or that none ran.
+Record the pick and the reason in a short synthesis note with the task's [working files](../../worktrees.md#working-files), including the cross-judge's verdict or that none ran.
 
 ## Phase E: Graft
 
@@ -59,4 +59,4 @@ If verification surfaces a problem the arena did not catch, either Phase A was w
 
 ## Outputs
 
-One synthesized artifact. One short synthesis note alongside, naming the base, the grafts (with source candidate), the rejections, the dropouts if any, and the verification result.
+One synthesized artifact. One short synthesis note with the working files, naming the base, the grafts (with source candidate), the rejections, the dropouts if any, and the verification result.
