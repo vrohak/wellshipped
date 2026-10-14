@@ -1,6 +1,6 @@
 ---
 name: spin-up
-description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task. Pieces of the current task go to subagents instead.
+description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task, and for work in another repository than the session's. Pieces of the current task go to subagents instead.
 ---
 
 # Spin up
@@ -16,19 +16,21 @@ whose work the session that started them merges.
    `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick
    one that no branch has.
 2. **Pick the target**: the branch the user names, otherwise your own
-   [target](../../worktrees.md#target). Sessions started for one effort, such as tasks on a
-   feature branch, share its target and land there.
+   [target](../../worktrees.md#target), or for a task in [another repository](../../worktrees.md),
+   that repository's default branch as Target defines it. Sessions started for one effort, such
+   as tasks on a feature branch, share its target and land there.
 3. **Write the brief** to a new file in your scratchpad directory. The new session starts with
-   only the brief and the repository's instructions, so make it self-contained: the task and
+   only the brief and its repository's instructions, so make it self-contained: the task and
    what done looks like, the issue it comes from, the relevant files, and the decisions and
-   constraints this conversation settled. Leave out what the repository's instructions already
-   say. To have the session run a skill, such as `/ship`, start the brief with its command.
-4. **Launch** it with the Bash tool from anywhere in the repository:
+   constraints this conversation settled. Leave out what those instructions already say. To have
+   the session run a skill, such as `/ship`, start the brief with its command.
+4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
-   adds the session's worktree and tells the session to enter it. Pass `--remote-control` when
-   Remote Control is on in this session, or the user asks for it, so the user can reach the new
-   session the same way. It is on when Claude Code has given this session a claude.ai/code
-   session link, such as a `Claude-Session` line in its commit attribution.
+   adds the session's worktree in the repository it runs in and tells the session to enter it.
+   Pass `--remote-control` when Remote Control is on in this session, or the user asks for it, so
+   the user can reach the new session the same way. It is on when Claude Code has given this
+   session a claude.ai/code session link, such as a `Claude-Session` line in its commit
+   attribution.
 5. **Tell the user** the name, the id the script printed, the target and the worktree.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
    after an hour unattended or a reboot. With Remote Control, it is also in the claude.ai/code

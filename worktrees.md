@@ -6,6 +6,12 @@ adds its worktree before its first change and removes it when it is done. Worktr
 reused: installing dependencies in a new one takes well under a minute from the package managers'
 caches, and a new one never carries a previous task's state, such as old env files.
 
+A session changes only the repository it started in, since the EnterWorktree tool accepts only
+that repository's worktrees. Work in another repository, such as this plugin from a project's
+session, starts in a session launched in that repository with [spin-up](skills/spin-up/SKILL.md),
+which adds the worktree there. The launching session goes on with its own task, which doesn't
+wait for that work.
+
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Sessions never write in the main checkout.
 
