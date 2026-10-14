@@ -1,14 +1,16 @@
 ---
 name: spin-up
-description: Start a separate Claude Code session in the background for a task of its own, and open it in a terminal window the user can watch. Use when the user asks to spin up, start or open a new session, agent or worktree for a task. Pieces of the current task go to subagents instead.
+description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task. Pieces of the current task go to subagents instead.
 ---
 
 # Spin up
 
-The new session works on its own: in a [worktree](../../worktrees.md) of its own, on a new work
-branch that lands on its target, and the user can attach to it and talk to it. Closing the window
-that shows it leaves it running. Pieces of the current task go to subagents instead, whose work
-the session that started them merges.
+The new session works on its own, and the user can attach to it and talk to it. Closing the
+window that shows it leaves it running. For a task of its own, it works in a
+[worktree](../../worktrees.md) of its own, on a new work branch that lands on its target. To carry
+on the current task in a fresh context, it works in the task's worktree instead, as
+[Continuing a task](#continuing-a-task) describes. Pieces of the current task go to subagents,
+whose work the session that started them merges.
 
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
    `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick
@@ -31,8 +33,25 @@ the session that started them merges.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
    after an hour unattended or a reboot. With Remote Control, it is also in the claude.ai/code
    session list and the Claude app under its name. `claude agents` lists the sessions, and
-   `claude rm <id>` deletes one once it has removed its worktree.
+   `claude rm <id>` deletes one once its task's worktree is removed.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
 gets one, and in a new Windows Terminal window on a Windows desktop. Anywhere else, such as over
 SSH without tmux, it prints the attach command for the user to run.
+
+## Continuing a task
+
+A session hands the rest of its task to a new one when the next part doesn't need its context.
+The new session works in the same worktree, on the same branch, so commit what the next part
+builds on and write down what it needs in the task's working files first.
+
+Name it after the task and the part it continues with, such as `fix-invite-expiry-review-2`, and
+write its brief as in step 3. Launch it from the task's worktree with
+`bash <this skill's directory>/launch.sh [--remote-control] --here <name> <brief-file>`, which
+gives it this worktree, its branch and its target. Then:
+
+1. Tell the user the new session's name and id, as in step 5: the task goes on there.
+2. Leave the worktree with the ExitWorktree tool's `keep` action. Windows can't delete a folder a
+   session is in, so a session left in it would keep the task from removing its worktree.
+3. Stop. If the user writes here later, point them to the task's newest session, which
+   `claude agents` lists.

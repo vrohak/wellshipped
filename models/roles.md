@@ -13,7 +13,7 @@ Skills that start seats look up their models here. Change a role on its line and
 | ultracheck fact-checkers | Opus, GPT |
 | ultracheck scout | Opus |
 | implement writers | Opus |
-| implement checkers | Opus |
+| sweep checkers | Opus |
 | ship triage | Opus |
 | verifier | Opus |
 

@@ -1,16 +1,19 @@
 # vrohak-skills
 
 My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
-most other skills are steps it runs. The rest stand alone. `models/roles.md` sets which model runs
-each review, exploration and build seat, and at what effort, and `agents/` holds the seat types
-they run as. `worktrees.md` sets where sessions
+most other skills are steps it runs. The rest stand alone. Each of `/ship`'s review rounds and
+verifications starts a new session, so no session's context carries the whole run.
+`models/roles.md` sets which model runs each review, exploration and build seat, and at what
+effort, and `agents/` holds the seat types they run as. `worktrees.md` sets where sessions
 change a repo and keep a task's working files, and which branch their work lands on, and
 `worktree.sh` adds and removes each task's worktree.
 
 ## Requirements
 
 - **Opus as the session model.** `/ship` and `/implement` write code in the session that runs
-  them, and `models/roles.md` lets only Opus make changes that land.
+  them, and `models/roles.md` lets only Opus make changes that land. Make it your default model:
+  `/ship`'s later sessions start with your default model, effort and permission mode, so an
+  autopilot run also needs a default permission mode that doesn't stop to ask.
 - **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
   tools it needs, and keep the prompt cache of `/ship`'s verifier for an hour.
 - **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
@@ -27,9 +30,9 @@ change a repo and keep a task's working files, and which branch their work lands
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
   is rerun on Opus.
-- **For `spin-up`:** PowerShell 7 on Windows, which starts the session. To open a window for it,
-  Windows Terminal on Windows, or tmux on Linux with Claude Code running inside it. Without them,
-  it prints the command that opens the session.
+- **For `spin-up`, which `/ship` uses between phases:** PowerShell 7 on Windows, which starts the
+  session. To open a window for it, Windows Terminal on Windows, or tmux on Linux with Claude Code
+  running inside it. Without them, it prints the command that opens the session.
 
 ## Install
 

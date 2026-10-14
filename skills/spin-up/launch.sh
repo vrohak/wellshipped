@@ -1,29 +1,52 @@
 #!/usr/bin/env bash
-# Starts a Claude Code background session for a task of its own in the current repository: adds the
-# task's worktree on a new work branch that lands on the target, starts the session in the main
-# checkout with the brief and where to work as its first prompt, and opens it where the user can
-# watch: a tmux window when this runs inside tmux, otherwise a Windows Terminal window on a Windows
-# desktop. Elsewhere it prints how to open it.
+# Starts a Claude Code background session in the current repository, in the main checkout with the
+# brief and where to work as its first prompt, and opens it where the user can watch: a tmux window
+# when this runs inside tmux, otherwise a Windows Terminal window on a Windows desktop. Elsewhere it
+# prints how to open it.
+# For a task of its own, it adds the task's worktree on a new work branch that lands on the target.
+# With --here, run from a task's worktree, the session continues that task there, on its branch.
 # Usage: launch.sh [--remote-control] <name> <target> <brief-file>
+#        launch.sh [--remote-control] --here <name> <brief-file>
 set -euo pipefail
 
-remote_control=
-if [ "${1:-}" = --remote-control ]; then
-  remote_control=1
-  shift
-fi
-if [ $# -ne 3 ]; then
+usage() {
   echo "usage: launch.sh [--remote-control] <name> <target> <brief-file>" >&2
+  echo "       launch.sh [--remote-control] --here <name> <brief-file>" >&2
   exit 2
+}
+remote_control= here=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --remote-control) remote_control=1; shift ;;
+    --here) here=1; shift ;;
+    *) break ;;
+  esac
+done
+if [ -n "$here" ]; then
+  [ $# -eq 2 ] || usage
+  name=$1 brief=$2
+else
+  [ $# -eq 3 ] || usage
+  name=$1 target=$2 brief=$3
 fi
-name=$1 target=$2 brief=$3
 case $name in
   '' | -* | *[!a-z0-9-]*) echo "name must be lowercase letters, digits and hyphens, got: $name" >&2; exit 2 ;;
 esac
 [ -s "$brief" ] || { echo "brief file is missing or empty: $brief" >&2; exit 2; }
 
 worktree_sh="$(cd "$(dirname "$0")/../.." && pwd)/worktree.sh"
-worktree=$(bash "$worktree_sh" add "$name" "$target")
+if [ -n "$here" ]; then
+  worktree=$(git rev-parse --show-toplevel)
+  branch=$(git symbolic-ref --short -q HEAD) || branch=
+  if [ "$worktree" = "$(git worktree list --porcelain | sed -n '1s/^worktree //p')" ] || [ -z "$branch" ]; then
+    echo "--here runs in a task's worktree, on its work branch" >&2
+    exit 2
+  fi
+  target=$(bash "$worktree_sh" target "$branch")
+else
+  worktree=$(bash "$worktree_sh" add "$name" "$target")
+  branch=$name
+fi
 # Windows can't delete a folder a process runs in. The session runs where it is launched, and so
 # does the background daemon the first launch starts, for as long as it runs. Launching from the
 # main checkout lets the session leave its worktree and remove it when done.
@@ -36,7 +59,7 @@ trap 'rm -f "$prompt"' EXIT
   cat "$brief"
   cat <<EOF
 
-Work in the worktree $worktree, on the work branch $name that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
+Work in the worktree $worktree, on the work branch $branch that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
 EOF
 } > "$prompt"
 
@@ -56,7 +79,9 @@ flags=(--bg -n "$name")
 # breaks the paths their own Git Bash commands pass on. PowerShell passes the brief as it is.
 start_session() {
   if command -v cygpath >/dev/null 2>&1; then
+    # Stop makes a claude that can't run fail the launch, where $LASTEXITCODE would still be 0.
     SPIN_UP_FLAGS="${flags[*]}" SPIN_UP_BRIEF=$(cygpath -w "$prompt") pwsh -NoProfile -NonInteractive -Command '
+      $ErrorActionPreference = "Stop"
       $flags = $env:SPIN_UP_FLAGS -split " "
       $brief = Get-Content -Raw -LiteralPath $env:SPIN_UP_BRIEF
       Remove-Item Env:SPIN_UP_FLAGS, Env:SPIN_UP_BRIEF
@@ -69,8 +94,12 @@ start_session() {
 
 if ! out=$(start_session 2>&1); then
   printf '%s\n' "$out" >&2
-  bash "$worktree_sh" remove "$worktree" >/dev/null
-  echo "the session didn't start, so $worktree is removed" >&2
+  if [ -n "$here" ]; then
+    echo "the session didn't start" >&2
+  else
+    bash "$worktree_sh" remove "$worktree" >/dev/null
+    echo "the session didn't start, so $worktree is removed" >&2
+  fi
   exit 1
 fi
 printf '%s\n' "$out"

@@ -1,8 +1,9 @@
 # Plan file template
 
 The plan file is `.claude/work/plan.md` in the task's worktree, with the task's other
-[working files](../../worktrees.md#working-files). `planning` writes it; ship reads it and keeps
-the lower sections current as it works. Leave a section empty rather than deleting it.
+[working files](../../worktrees.md#working-files). Ship writes it in its [Plan](PLAN.md) phase
+and keeps it current as the run goes on, from one session to the next. Leave a section empty
+rather than deleting it.
 
 Follow-ups and Left to fix hold the items ship can file as issues. In a repo that tracks work in
 GitHub issues, each item has an id (F1, F2... across both sections) that it keeps, so a new item
@@ -12,11 +13,14 @@ outcome: the issue's link, or `left`.
 ```markdown
 # <Task title>
 
-Status: planning | approved | shipped
+Phase: <where the run goes on: plan | build | review <round> (cap <round>)[, fixing <triage file>] | verify <count> | report | shipped>
+Mode: interactive | auto
 Delivery: page | pr
+Push: ask | yes
 Report: <link to the page or PR the report went to, or chat>
-Base: <commit ship started from>
+Base: <commit the work branch was last fast-forwarded to>
 Last reviewed: <last commit the review loop covered>
+Verified: <times verification ran> at <last commit it covered>
 
 ## Goal
 

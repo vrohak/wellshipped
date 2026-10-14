@@ -1,13 +1,13 @@
 ---
 name: implement
-description: Build a planned change, check it against the plan, then sweep the codebase for what the change made unnecessary. /ship runs it.
+description: Build a planned change and check it against the plan. /ship runs it, and sweeps for what the change made unnecessary in its first review round.
 disable-model-invocation: true
 ---
 
 # Implement
 
 Build from the plan file `.claude/work/plan.md` (format:
-[plan-template.md](../planning/plan-template.md)), or from the request in the conversation when
+[plan-template.md](../ship/plan-template.md)), or from the request in the conversation when
 there is none. Seats follow [roles.md](../../models/roles.md).
 
 When a decision comes up that the plan doesn't settle, follow the Questions section of
@@ -27,20 +27,3 @@ itself keeps it from running, such as a broken harness. Never weaken a test to m
 
 Then check the diff against each acceptance criterion and decision in the plan, and finish what
 it misses.
-
-## Sweep
-
-Find what the change made unnecessary or stale anywhere in the repo, not only in the diff. Start
-read-only seats on the `implement checkers` role in one message, one per area:
-
-- **Code**: dead functions, exports, types, branches, flags, dependencies, compatibility paths.
-- **Tests**: tests of removed behavior, duplicate coverage, fixtures nothing uses.
-- **Docs, specs and comments** that describe the old behavior or restate the new code.
-- **Features** the plan's decisions made redundant.
-
-When the change stays in one part of the codebase, one seat covers all four areas. Each finding
-needs `file:line` and evidence, such as a search that finds no remaining references. Check each
-finding and apply the ones that hold up within the task. Removing a user-facing feature is a
-decision for the user. Record findings outside the task under Left to fix in the plan file.
-
-Run the project's checks again, as in Build.

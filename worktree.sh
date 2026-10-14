@@ -5,6 +5,8 @@
 #   worktree.sh add <work-branch> <target-branch>
 #     Creates the work branch from the target in a new worktree, records the target, copies the
 #     git-ignored files .worktreeinclude names and prints the worktree's path.
+#   worktree.sh target <work-branch>
+#     Prints the branch the work branch lands on: the target add recorded, or the default branch.
 #   worktree.sh remove <path>
 #     Run outside the worktree once its work has landed: deletes it with everything in it, and its
 #     branch. Also removes a subagent's worktree, which Claude Code adds beside the task worktrees,
@@ -68,6 +70,10 @@ add() {
   printf '%s\n' "$worktree"
 }
 
+target() {
+  git -C "$main" config "branch.$1.target" || default_branch
+}
+
 # True when merging the work into the target would change nothing, so its work is there whether it
 # landed as it is, squashed or cherry-picked.
 landed() {
@@ -93,10 +99,8 @@ check() {
   fi
   [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
   work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
-  if target=$(git -C "$main" config "branch.$work.target"); then
-    :
-  elif [ "$here" = "$main" ]; then
-    target=$(default_branch)
+  if git -C "$main" config "branch.$work.target" >/dev/null || [ "$here" = "$main" ]; then
+    target=$(target "$work")
   else
     target=$(git -C "$here" symbolic-ref --short -q HEAD) ||
       fail "run it from the worktree $work was merged into, on its branch"
@@ -140,6 +144,7 @@ remove() {
 
 case "${1:-}" in
   add) [ $# -eq 3 ] || fail "usage: worktree.sh add <work-branch> <target-branch>"; add "$2" "$3" ;;
+  target) [ $# -eq 2 ] || fail "usage: worktree.sh target <work-branch>"; target "$2" ;;
   remove) [ $# -eq 2 ] || fail "usage: worktree.sh remove <path>"; remove "$2" ;;
-  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh remove <path>" ;;
+  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh target <work-branch> | worktree.sh remove <path>" ;;
 esac

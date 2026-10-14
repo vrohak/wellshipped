@@ -1,34 +1,46 @@
 ---
 name: ship
-description: Build an approved plan, or plan a described task first, end to end. Implement, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` also pushes the landed commit.
-argument-hint: "[auto] [pr|push] [plan or task]"
+description: Take a task end to end. Plan it with the user and build it, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Each review round and each verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` also pushes the landed commit.
+argument-hint: "[auto] [pr|push] [task]"
 disable-model-invocation: true
 ---
 
 # Ship
 
-Take an approved plan, or a task to plan first, to a verified change, a report and a landed commit.
-The plan is `.claude/work/plan.md` in the task's worktree (format: [plan-template.md](../planning/plan-template.md)).
-Seats follow [roles.md](../../models/roles.md). Keep the plan file current as you go: it carries the work
-across context compaction, and the triage seat and the report read it.
+Take a task to a plan, a verified change, a report and a landed commit. The run keeps its state
+in the plan file, `.claude/work/plan.md` in the task's worktree (format:
+[plan-template.md](plan-template.md)). It carries the run from one session to the next and across
+context compaction, and the triage seat and the report read it, so keep it current as you go.
+Seats follow [roles.md](../../models/roles.md).
 
 ## Arguments
 
-`/ship [auto] [pr|push] [plan or task]`. The options are leading words, in any order; the plan
-or task starts at the first other word, so a task that mentions "pr" sets no option.
+`/ship [auto] [pr|push] [task]`. The options are leading words, in any order; the task starts at
+the first other word, so a task that mentions "pr" sets no option. Options go into the plan file
+and hold for the rest of the run, in every session it runs in. A run that continues without them
+keeps the plan's.
 
-- `auto` runs in autopilot (see Questions) for this run only; without it the run is interactive.
-- `pr` sets the plan's Delivery to `pr`, including a plan this run writes: the report goes into a
-  pull request instead of a page.
-- `push` answers the closing round's Push question with **Push**, for this run only
+- `auto` sets Mode to `auto`, which runs in autopilot (see Questions). A new run without it is
+  interactive.
+- `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page.
+- `push` sets Push to `yes`, which answers the closing round's Push question with **Push**
   ([CLOSE.md](CLOSE.md)). It is the user's go-ahead for that push and for whatever the push
   triggers, such as a deploy. With `pr` it changes nothing: the user lands a PR by merging it.
 
-A described task, or a named plan at Status `planning`, starts at Plan. Otherwise use the named
-plan, or the only plan at Status `approved`; without one, stop and point the user at `/planning`.
-A plan that has a Base was started before: resume where the plan file and the branch show the work
-stopped. When the user has answered, in the plan file or with the request, start with Answers in
-[CLOSE.md](CLOSE.md); with a `shipped` plan and no answers, start with Land there.
+## Continuing a run
+
+In a task's worktree that has a plan file, ship continues that run. A request that names a
+task's worktree or its work branch means that worktree: enter it with the EnterWorktree tool's
+`path` before anything else. The line spin-up adds to a continuing session's brief is such a
+request, not a task. The run continues:
+
+- with Answers in [CLOSE.md](CLOSE.md), at Phase `report` or `shipped`, when the user has
+  answered, in the plan file or with the request;
+- with Land there, at Phase `shipped` without answers;
+- otherwise at the plan's Phase. A phase that started before goes on from its first step not
+  done, as its files and the branch show, such as the review files of a round.
+
+Anywhere else, the request describes a task, which starts at Plan; without one, ask what to ship.
 
 ## Questions
 
@@ -59,20 +71,20 @@ so File can offer it.
   [checkpoints](../commit/SKILL.md#checkpoints).
 - **Review cap**: the last round of a loop still has an Act on finding whose fix changes more
   than tests, comments or docs. Don't fix it: serious findings that keep coming point to the
-  design. Interactive: ask whether to run more rounds, rethink the design with `/planning` or stop here.
-  Autopilot: go on to verification.
+  design. Interactive: ask whether to run more rounds, go back to Plan to rethink the design or
+  stop here. Autopilot: go on to verification.
 - **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds up
-  the core of the task. Leave the plan at Status `planning` and go straight to the report; with
+  the core of the task. Leave the plan at Phase `plan` and go straight to the report; with
   nothing committed, a `pr` report goes on a page.
 
 ## Worktree, branch and checkpoints
 
 Ship works in the task's worktree, entered or added as
-[worktrees.md](../../worktrees.md#adding-a-worktree) describes. A plan written earlier is in its
-task's worktree, so the worktree that holds the plan is the one to enter. While the work branch
-has no commits of its own, update the target as step 1 of [Land](../commit/LAND.md#land)
-describes and fast-forward the work branch to it. Once the plan file exists, record the current
-commit as its Base if it has none.
+[worktrees.md](../../worktrees.md#adding-a-worktree) describes. While the work branch has no
+commits of its own, a session that starts updates the target as step 1 of
+[Land](../commit/LAND.md#land) describes and fast-forwards the work branch to it. The plan's Base
+is the commit the work branch was last fast-forwarded to: record it when writing the plan, and
+again after a later fast-forward.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
@@ -82,18 +94,41 @@ Push only to deliver a PR when Delivery is `pr`, or when the user chose a push a
 In a repo that tracks work in GitHub issues, start the issues the task works on, as Start in
 [issues](../issues/SKILL.md) says, once the request or the plan names them.
 
-1. **Plan**, for a described task or a plan at Status `planning`: follow
-   [planning](../planning/SKILL.md). Its questions and its approval are decisions, handled as
+The session the run starts in plans and builds. Each review round and each verification runs in
+a new session, so no session carries the planning, the build or an earlier round into the next
+phase: see Handing off. Report and Close run in the session that reaches them.
+
+1. **Plan**: follow [PLAN.md](PLAN.md). Its questions and its approval are decisions, handled as
    in Questions.
 2. **Implement**: follow [implement](../implement/SKILL.md).
-3. **Review loop**, below.
-4. **Verify**: follow [verification](../verification/SKILL.md), then triage its issues and handle
-   them as in the review loop, with the verifier's report in place of the review files. If that
-   changed code, run the review loop again and verify what the fixes touched. Verification runs
-   at most twice; Act on issues left go under Waiting for you.
-5. **Report**: do what File says comes before the report, then follow
-   [report](../report/SKILL.md). Set Status to `shipped` only when Waiting for you is empty.
+3. **Review loop**, below. When it ends, the run goes on to Verify, or to Report once
+   verification has run twice.
+4. **Verify**: follow [verification](../verification/SKILL.md) on the whole change, or on what
+   changed since Verified's commit when it has one. The verifier writes its report to
+   `.claude/work/verify/<count>/report.md`. Set Verified to `<count> at <the commit verified>`.
+   Then triage the report's issues and handle them as in the review loop, with the report in
+   place of the review files and the triage beside it. If that changed code, the review loop runs
+   again on the fixes. Verification runs at most twice; Act on issues left go under Waiting for
+   you.
+5. **Report**: set Phase to `report` unless a stop condition left it at `plan`, do what File says
+   comes before the report, then follow [report](../report/SKILL.md). The triage files of the
+   rounds and verifications say what review and verification fixed. Set Phase to `shipped` only
+   when Waiting for you is empty.
 6. **Close**: follow [CLOSE.md](CLOSE.md).
+
+## Handing off
+
+Before each review round and each verification, hand the run to a new session:
+
+1. Commit the work so far as its checkpoint, and set the plan's Phase to the one the new session
+   starts: `verify <count>`, one more than Verified's count, or `review <round> (cap <round>)`
+   with the round that ends the current loop as its cap. When the commits after Last reviewed only fix the Act on findings of
+   one triage file, add `, fixing <that file>`.
+2. Continue the task in a new session as [spin-up](../spin-up/SKILL.md#continuing-a-task)
+   describes, named after the task and the phase, such as `fix-invite-expiry-review-2`. The brief
+   is `/vrohak-skills:ship` alone: the new session reads the rest from the plan file and the
+   branch.
+3. If the launch fails, say why and run the phase in this session.
 
 ## Review loop
 
@@ -103,15 +138,16 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
    with the diff from Base as context, or on the diff from Base while Last reviewed is empty. The
    intent is the plan's goal and acceptance criteria, not its decisions. Pass the plan's Left to
    fix, Not worth fixing and Dismissed findings so reviewers don't raise them again. When the
-   commits only fix findings from review or verification, it is a fix round: also pass the
-   findings they fix. The output directory is `.claude/work/reviews/<round>/`. Set Last
-   reviewed to HEAD.
+   plan's Phase names a triage file the commits fix, it is a fix round: also pass that file's Act
+   on findings. The run's first round also starts the [sweep](#sweep) with its reviewers. The
+   output directory is `.claude/work/reviews/<round>/`. Set Last reviewed to HEAD.
 2. **Triage**: when every review file exists and reports no findings, skip Triage and Record: the
    round has no Act on finding. Otherwise start one read-only seat on the `ship triage` role. It
-   follows [triage-findings](../triage-findings/SKILL.md) and returns dismissed findings as a
-   separate list. Its prompt carries the plan file path, the round's review files, the diff range
-   and the task's scope. It hasn't seen this conversation and didn't write the code, so it judges
-   the code on its merits. Read its report, not the review files.
+   follows [triage-findings](../triage-findings/SKILL.md), writes its report to `triage.md` in
+   the round's directory and returns dismissed findings as a separate list. Its prompt carries the
+   plan file path, the round's review files, the diff range and the task's scope. It hasn't seen
+   this conversation and didn't write the code, so it judges the code on its merits. Read its
+   report, not the review files.
 3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
    Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
@@ -119,6 +155,26 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 
 The loop ends when a round has no Act on finding, when its fixes change only tests, comments or
 docs, or at the review cap.
+
+## Sweep
+
+The run's first review round also looks for what the change made unnecessary or stale anywhere
+in the repo, not only in the diff. Start read-only seats on the `sweep checkers` role in the
+message that starts the reviewers, for these areas:
+
+- **Code**: dead functions, exports, types, branches, flags, dependencies, compatibility paths.
+- **Tests**: tests of removed behavior, duplicate coverage, fixtures nothing uses.
+- **Docs, specs and comments** that describe the old behavior or restate the new code.
+- **Features** the plan's decisions made redundant.
+
+One seat covers all four areas when `git diff --stat` from Base stays in one part of the
+codebase, such as one app or package; otherwise start one seat per area. Each seat's prompt
+carries the plan file path, the diff from Base as a command, its areas and its output file,
+`sweep-<area>.md` in the round's directory, or `sweep.md` for all four. Each finding needs
+`file:line` and evidence, such as a search that finds no remaining references. The triage seat
+judges them with the reviewers' findings. Its prompt says that sweep findings are within the
+task's scope even in files the diff doesn't touch, and that removing a user-facing feature is the
+user's call.
 
 ## File
 
@@ -133,4 +189,4 @@ Before the report, write Follow-ups, counting the plan's Out of scope work among
 Autopilot then files the recommended items, so the report links them, except an item a Waiting
 for you decision could change, which waits for that answer.
 The closing round asks about the items still undecided. File an item with [issues](../issues/SKILL.md) and
-record its outcome: the issue's link, or `left` for an item the user chose not to file.
+record its outcome: the issue's link, or `left`.
