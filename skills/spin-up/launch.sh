@@ -37,6 +37,10 @@ esac
 [ -s "$brief" ] || { echo "brief file is missing or empty: $brief" >&2; exit 2; }
 
 worktree_sh="$(cd "$(dirname "$0")/../.." && pwd)/worktree.sh"
+prompt=$(mktemp)
+add_log=$(mktemp)
+trap 'rm -f "$prompt" "$add_log"' EXIT
+copied=
 if [ -n "$here" ]; then
   worktree=$(git rev-parse --show-toplevel)
   branch=$(git symbolic-ref --short -q HEAD) || branch=
@@ -46,7 +50,15 @@ if [ -n "$here" ]; then
   fi
   target=$(bash "$worktree_sh" target "$branch")
 else
-  worktree=$(bash "$worktree_sh" add "$name" "$target")
+  # add names the git-ignored files it copied, such as env files, on stderr. The session gets them
+  # in its prompt, since it would otherwise check for them, which a rule denying reads of env files
+  # refuses. The rest of stderr, such as add's errors, still shows here.
+  if ! worktree=$(bash "$worktree_sh" add "$name" "$target" 2>"$add_log"); then
+    cat "$add_log" >&2
+    exit 1
+  fi
+  grep -v '^copied ' "$add_log" >&2 || true
+  copied=$(sed -n 's/^copied //p' "$add_log" | awk '{ printf "%s`%s`", (NR > 1 ? ", " : ""), $0 }')
   branch=$name
 fi
 # Windows can't delete a folder a process runs in. The session runs where it is launched, and so
@@ -55,14 +67,13 @@ fi
 cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 
 # Where to work goes after the brief, so a brief that starts with a slash command still runs it.
-prompt=$(mktemp)
-trap 'rm -f "$prompt"' EXIT
 {
   cat "$brief"
   cat <<EOF
 
 Work in the worktree $worktree, on the work branch $branch that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
 EOF
+  [ -z "$copied" ] || echo "Git-ignored files copied into it from the main checkout are in place and don't need checking: $copied."
 } > "$prompt"
 
 # Claude Code marks the processes a session starts as its children, and a child doesn't save its

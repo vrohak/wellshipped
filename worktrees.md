@@ -38,7 +38,8 @@ it, carries on there, and one given a task's worktree enters it with the EnterWo
 2. Run `bash worktree.sh add <work branch> <target>` with the Bash tool from anywhere in the repo,
    with the path of the `worktree.sh` beside this file. It creates the work branch from the
    target in a new worktree, copies the git-ignored files `.worktreeinclude` names, such as env
-   files, and prints the worktree's path.
+   files, and prints the worktree's path. It names each file it copied, so sessions working there
+   don't need to look for those files.
 3. Move into it with the EnterWorktree tool's `path`.
 
 Then install dependencies with the project's install commands before running anything.

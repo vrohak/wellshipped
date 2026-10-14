@@ -4,7 +4,8 @@
 #
 #   worktree.sh add <work-branch> <target-branch>
 #     Creates the work branch from the target in a new worktree, records the target, copies the
-#     git-ignored files .worktreeinclude names and prints the worktree's path.
+#     git-ignored files .worktreeinclude names, naming each on stderr as `copied <file>`, and prints
+#     the worktree's path.
 #   worktree.sh target <work-branch>
 #     Prints the branch the work branch lands on: the target add recorded, or the default branch.
 #   worktree.sh list
@@ -25,7 +26,8 @@ main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 [ -n "$main" ] || fail "not in a git repository"
 worktrees="$main/.claude/worktrees"
 
-# Copies the git-ignored files .worktreeinclude names, as Claude Code does for its worktrees.
+# Copies the git-ignored files .worktreeinclude names, as Claude Code does for its worktrees. It
+# names them on stderr, since callers take stdout as the worktree's path.
 copy_included() {
   local worktree=$1 line file
   [ -f "$main/.worktreeinclude" ] || return 0
@@ -36,6 +38,7 @@ copy_included() {
       [ -f "$main/$file" ] || continue
       mkdir -p "$(dirname "$worktree/$file")"
       cp -p "$main/$file" "$worktree/$file"
+      printf 'copied %s\n' "$file" >&2
     done
   done < "$main/.worktreeinclude"
 }
