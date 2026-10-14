@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build a planned change and check it against the plan. /ship runs it, and sweeps for what the change made unnecessary in its first review round.
+description: Build a planned change and check it against the plan. /ship runs it.
 disable-model-invocation: true
 ---
 
