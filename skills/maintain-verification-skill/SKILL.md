@@ -1,6 +1,6 @@
 ---
 name: maintain-verification-skill
-description: Check a project's verification skill and feature map against the source and the running app, and commit proven corrections.
+description: Check a project's verification skill and feature map against the source and the running app, fix the harness gaps verifications reported, and commit proven corrections.
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ Pick one, and say which:
 
 ## Edit scope
 
-Only edit the verification skill's own directory (its SKILL.md, features/, and any harness scripts it owns). Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs).
+Edit the verification skill's own directory (its SKILL.md, features/, and any harness scripts it owns) and the shared steps its body tells drives to reuse, such as a support module the project's test suites also import. Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs). Leave the harness's configuration and the suites' tests alone too, since a change there alters every run: report it as a follow-up.
 
 ## Pass
 
@@ -28,11 +28,11 @@ Only edit the verification skill's own directory (its SKILL.md, features/, and a
 
 2. **Source wave.** One read-only subagent per feature file, launched concurrently. Each explains "how does this user-facing feature work?" from source, flags likely doc drift with citations, and returns one concise live-verification recipe. Children never drive the app and never edit files. Return shape: feature summary / source entry points / likely drift or none / one recipe.
 
-3. **Reconcile.** Every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map, and require a concrete source path before calling one missing.
+3. **Reconcile.** Every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map, and require a concrete source path before calling one missing. Collect the harness gaps verifications reported: in a repo that tracks work in GitHub issues, the open issues that name the skill.
 
 4. **Live pass.** Required even when source looks clean. The coordinator owns all driving; follow the verification skill's own launch model: one long-lived instance driven serially for servers and UIs, or a fresh isolated session per drive for short-lived CLIs. The skill's Launch section decides, not this one. Exercise every feature at least once, and hold three invariants the whole pass, whatever the failure: (1) never drive an instance you haven't health-checked since it last did something surprising: doctor before the first drive, on each fresh session where sessions are the unit and again after any failed drive, and where doctor can't see the failure (a wedged UI state on a healthy process), reset to a known state or relaunch rather than hoping; (2) evidence captured so far survives every cleanup, checked at its named location, not assumed; (3) nothing a drive started outlives that drive's usefulness, so failed-iteration residue is cleaned whether the session is stuck, exited, or shared (for a shared instance, clean the residue, not the instance). A doctor failure caused by skill drift is drift: fix it under edit scope and retry once, restarting whatever the fix invalidated and nothing more, before calling the pass `blocked`. A feature that can't be reached is `verified-unreachable` only with the concrete prerequisite (auth, entitlement, OS, external state) and the route attempted; if the map omits that prerequisite, that's drift. Any harness fix from triage gets re-driven live before it ships. Final teardown happens after the last drive of the run, re-proofs included, so nothing outlives the run (evidence stays, per the skill).
 
-5. **Triage.** Fix a wrong or missing user-POV description as doc drift. Fix working behavior the harness can't drive as a harness gap, following the same helpers rule as generation (scripts executable, invocation documented in the skill body). Record app behavior that's actually broken for the user as a product gap, and keep it out of these corrections.
+5. **Triage.** Fix a wrong or missing user-POV description as doc drift. Fix working behavior the harness can't drive as a harness gap, following the same helpers rule as generation (scripts executable, invocation documented in the skill body). Fix each reported gap within edit scope the same way. Where the skill has shared steps, a step later drives would need goes there, and the suites that import them pass again before it ships. The commit references each issue it fixes as Finish in the [issues](../issues/SKILL.md) skill describes; a reported gap outside edit scope stays open and goes in the report. Record app behavior that's actually broken for the user as a product gap, and keep it out of these corrections.
 
 6. **Report.** For changed: re-read every changed file, commit the corrections as the [commit](../commit/SKILL.md) skill describes, and report them. Push or open a PR only if the user asks. For clean or blocked: report the outcome and the coverage honestly.
 
