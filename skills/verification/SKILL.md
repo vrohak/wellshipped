@@ -24,7 +24,7 @@ evidence goes and this brief:
 - Try the cases the change makes likely to break: edge inputs, failure and retry paths, old
   stored data and concurrent use.
 - Report PASS, ISSUES or BLOCKED for each check, with evidence, and list what remains unverified
-  and why.
+  and why. The report is your reply, not a file: Claude Code refuses a subagent's report file.
 - Name each step or helper you had to write that the project's verification skill or harness
   lacks, and that later verifications would need again, as a harness gap: a follow-up, not an
   issue with the change.

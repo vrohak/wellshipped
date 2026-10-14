@@ -104,7 +104,7 @@ phase: see Handing off. Report and Close run in the session that reaches them.
 3. **Review loop**, below. When it ends, the run goes on to Verify, or to Report once
    verification has run twice.
 4. **Verify**: follow [verification](../verification/SKILL.md) on the whole change, or on what
-   changed since Verified's commit when it has one. The verifier writes its report to
+   changed since Verified's commit when it has one. Save the report the verifier returns to
    `.claude/work/verify/<count>/report.md`. Set Verified to `<count> at <the commit verified>`.
    Then triage the report's issues and handle them as in the review loop, with the report in
    place of the review files and the triage beside it. If that changed code, the review loop runs
