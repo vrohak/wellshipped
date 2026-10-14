@@ -144,9 +144,10 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
 2. **Triage**: when every review file exists and reports no findings, skip Triage and Record: the
    round has no Act on finding. Otherwise judge the round's review files with
    [triage-findings](../triage-findings/SKILL.md) and write its report to `triage.md` in the
-   round's directory. The round's session starts fresh, so it judges code it didn't write on its
-   merits. Check the findings in this session rather than with subagents: the fixes need the same
-   code read.
+   round's directory, with the Dismissed findings triage-findings leaves out listed last, one line
+   each with the reason, for Record. The round's session starts fresh, so it judges code it didn't
+   write on its merits. Check the findings in this session rather than with subagents: the fixes
+   need the same code read.
 3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
    Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
