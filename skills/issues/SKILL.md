@@ -1,6 +1,6 @@
 ---
 name: issues
-description: Pick, start, finish and file work on a repo's GitHub issues and the project board linked to it. Use in repos that track work in GitHub issues, when the user asks what to work on, when a task names an issue, before committing a fix, or when a task ends with a bug or follow-up work outside its scope.
+description: Start, finish, file and triage work on a repo's GitHub issues and the project board linked to it. Use in repos that track work in GitHub issues, when a task names an issue, before committing a fix, when a task ends with a bug or follow-up work outside its scope, or when the user triages. Picking what to work on next belongs to next-issues.
 ---
 
 # Issues and the board
@@ -16,8 +16,7 @@ it, never set priority, a milestone or another board field, move an item anywher
 progress, or close an issue except by fixing it. Start and finish without asking; file only what
 the user picks:
 
-- **Pick:** when the user asks what to work on, list the board's Ready issues as BOARD.md shows
-  and offer them in the order the README gives, leaving out any it says aren't next.
+- **Pick:** [next-issues](../next-issues/SKILL.md) picks what to work on next.
 - **Start:** when a task works on an issue, move it to In progress, following what the README
   says about parent issues.
 - **Finish:** before committing a fix, search open issues for the problem it solves

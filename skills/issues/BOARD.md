@@ -4,8 +4,8 @@ These are the commands for the board steps in [SKILL.md](SKILL.md), which says w
 run. They need the token's `project` scope; if they fail on scope, ask the user to run
 `gh auth refresh -s project`.
 
-List a column's open issues with their milestone and priority, which `gh project item-list` leaves
-out when priority is an issue field:
+List a column's open issues in board order, with their milestone, priority and number of
+sub-issues. `gh project item-list` leaves out priority when it is an issue field:
 
 ```sh
 owner=$(gh repo view --json owner --jq .owner.login)
@@ -17,13 +17,13 @@ gh api graphql -f owner="$owner" -F number="$number" -f filter="status:\"$column
     items(first: 100, query: $filter) { nodes {
       board: fieldValueByName(name: "Priority") {
         ... on ProjectV2ItemFieldSingleSelectValue { name } }
-      content { ... on Issue { number title milestone { title }
+      content { ... on Issue { number title milestone { title } subIssuesSummary { total }
         issueFieldValues(first: 20) { nodes { ... on IssueFieldSingleSelectValue {
           name field { ... on IssueFieldSingleSelect { name } } } } } } } } } } } } }' \
   --jq '.data.repositoryOwner.projectV2.items.nodes[]
     | (.board.name // ([.content.issueFieldValues.nodes[]
         | select(.field.name == "Priority") | .name] | first)) as $p
-    | "#\(.content.number)\t\(.content.milestone.title // "-")\t\($p // "-")\t\(.content.title)"'
+    | "#\(.content.number)\t\(.content.milestone.title // "-")\t\($p // "-")\tsub-issues: \(.content.subIssuesSummary.total)\t\(.content.title)"'
 ```
 
 Move an item to a column:

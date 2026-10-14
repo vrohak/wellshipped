@@ -7,6 +7,9 @@
 #     git-ignored files .worktreeinclude names and prints the worktree's path.
 #   worktree.sh target <work-branch>
 #     Prints the branch the work branch lands on: the target add recorded, or the default branch.
+#   worktree.sh list
+#     Prints each task and subagent worktree with its branch, its target, whether its work has
+#     landed there and whether it has uncommitted changes, separated by tabs.
 #   worktree.sh remove <path>
 #     Run outside the worktree once its work has landed: deletes it with everything in it, and its
 #     branch. Also removes a subagent's worktree, which Claude Code adds beside the task worktrees,
@@ -82,6 +85,11 @@ landed() {
   [ "$tree" = "$(git -C "$main" rev-parse "$2^{tree}")" ]
 }
 
+# The upstream counts for a pull request merged there while the target has commits it doesn't.
+on_target() {
+  landed "$1" "$2" || landed "$1" "$2@{upstream}"
+}
+
 # Refuses a worktree that can't go: one that something holds, that has uncommitted changes, or
 # whose work isn't on its target yet: the target add recorded, or the default branch for a branch
 # without one. A subagent's worktree has none either and is removed from the task worktree its
@@ -105,8 +113,7 @@ check() {
     target=$(git -C "$here" symbolic-ref --short -q HEAD) ||
       fail "run it from the worktree $work was merged into, on its branch"
   fi
-  # The upstream counts for a pull request merged there while the target has commits it doesn't.
-  landed "$work" "$target" || landed "$work" "$target@{upstream}" || fail "$work hasn't landed on $target"
+  on_target "$work" "$target" || fail "$work hasn't landed on $target"
 }
 
 # Unregisters the worktree before deleting its files, so a file something has open can't leave it
@@ -119,6 +126,18 @@ delete() {
   [ -z "$work" ] || git -C "$main" branch --quiet -D "$work"
   rm -rf "$path" || fail "removed the worktree but not all its files; delete $path once nothing has it open"
   echo "removed $path"
+}
+
+list() {
+  local path work target state changes
+  git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r path; do
+    case $path in "$worktrees"/?*) ;; *) continue ;; esac
+    work=$(git -C "$path" symbolic-ref --short -q HEAD) || { printf '%s\tdetached\n' "$path"; continue; }
+    target=$(target "$work")
+    if on_target "$work" "$target"; then state=landed; else state="not landed"; fi
+    if [ -z "$(git -C "$path" status --porcelain)" ]; then changes=clean; else changes="uncommitted changes"; fi
+    printf '%s\t%s\t%s\t%s\t%s\n' "$path" "$work" "$target" "$state" "$changes"
+  done
 }
 
 remove() {
@@ -145,6 +164,7 @@ remove() {
 case "${1:-}" in
   add) [ $# -eq 3 ] || fail "usage: worktree.sh add <work-branch> <target-branch>"; add "$2" "$3" ;;
   target) [ $# -eq 2 ] || fail "usage: worktree.sh target <work-branch>"; target "$2" ;;
+  list) [ $# -eq 1 ] || fail "usage: worktree.sh list"; list ;;
   remove) [ $# -eq 2 ] || fail "usage: worktree.sh remove <path>"; remove "$2" ;;
-  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh target <work-branch> | worktree.sh remove <path>" ;;
+  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh target <work-branch> | worktree.sh list | worktree.sh remove <path>" ;;
 esac

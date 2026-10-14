@@ -23,16 +23,18 @@ change a repo and keep a task's working files, and which branch their work lands
   pages with Claude Code's Artifact tool, and `to-questionnaire` writes a Claude Doc. Without it, a
   report can still go into a pull request or the chat, a logic prototype is a local file and a
   questionnaire a Markdown file.
-- **The GitHub CLI**, signed in, for `issues`, `pr`, `wayfinder` and pull requests from `/ship`.
+- **The GitHub CLI**, signed in, for `issues`, `next-issues`, `pr`, `wayfinder` and pull requests
+  from `/ship`.
 - **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, triage, checkers
   and a verifier. Expect it to take a large share of a smaller plan's limits.
 - **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
   is rerun on Opus.
-- **For `spin-up`, which `/ship` uses between phases:** PowerShell 7 on Windows, which starts the
-  session. To open a window for it, Windows Terminal on Windows, or tmux on Linux with Claude Code
-  running inside it. Without them, it prints the command that opens the session.
+- **For `spin-up`, which `/ship` uses between phases and `next-issues` uses to start batches:**
+  PowerShell 7 on Windows, which starts the session. To open a window for it, Windows Terminal on
+  Windows, or tmux on Linux with Claude Code running inside it. Without them, it prints the
+  command that opens the session.
 
 ## Install
 
