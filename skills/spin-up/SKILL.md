@@ -23,7 +23,7 @@ whose work the session that started them merges.
    what done looks like, the issue it comes from, the relevant files, and the decisions and
    constraints this conversation settled. Leave out what the repository's instructions already
    say. To have the session run a skill, such as `/ship`, start the brief with its command.
-4. **Launch** it from anywhere in the repository with
+4. **Launch** it with the Bash tool from anywhere in the repository:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
    adds the session's worktree and tells the session to enter it. Pass `--remote-control` when
    Remote Control is on in this session, or the user asks for it, so the user can reach the new
@@ -47,7 +47,7 @@ The new session works in the same worktree, on the same branch, so commit what t
 builds on and write down what it needs in the task's working files first.
 
 Name it after the task and the part it continues with, such as `fix-invite-expiry-review-2`, and
-write its brief as in step 3. Launch it from the task's worktree with
+write its brief as in step 3. Launch it with the Bash tool from the task's worktree:
 `bash <this skill's directory>/launch.sh [--remote-control] --here <name> <brief-file>`, which
 gives it this worktree, its branch and its target. Then:
 

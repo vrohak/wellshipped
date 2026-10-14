@@ -29,10 +29,10 @@ it, carries on there, and one given a task's worktree enters it with the EnterWo
 `path`. Any other session adds one before its first change to the repo or its first working file:
 
 1. Name the work branch after the task, in a few lowercase words joined by hyphens.
-2. Run `bash worktree.sh add <work branch> <target>` from anywhere in the repo, with the path of
-   the `worktree.sh` beside this file. It creates the work branch from the target in a new
-   worktree, copies the git-ignored files `.worktreeinclude` names, such as env files, and prints
-   the worktree's path.
+2. Run `bash worktree.sh add <work branch> <target>` with the Bash tool from anywhere in the repo,
+   with the path of the `worktree.sh` beside this file. It creates the work branch from the
+   target in a new worktree, copies the git-ignored files `.worktreeinclude` names, such as env
+   files, and prints the worktree's path.
 3. Move into it with the EnterWorktree tool's `path`.
 
 Then install dependencies with the project's install commands before running anything.
@@ -49,11 +49,11 @@ keep go where the user says.
 A task keeps its worktree and its work branch until it is done, which for a task without commits
 is when the user says so. Work that comes up before then, such as a fix the user asks for after
 the landing, goes on the same branch and lands again. Then leave the worktree with the
-ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>`: it deletes the
-worktree with everything in it, and its branch. It refuses while the worktree has uncommitted
-changes or work that hasn't landed on the task's target. Work has landed when merging it there, or
-into the remote branch the target tracks, would change nothing, so a squash-merged pull request
-counts.
+ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>` with the Bash tool: it
+deletes the worktree with everything in it, and its branch. It refuses while the worktree has
+uncommitted changes or work that hasn't landed on the task's target. Work has landed when merging
+it there, or into the remote branch the target tracks, would change nothing, so a squash-merged
+pull request counts.
 
 Remove a subagent's worktree the same way once its work is merged, running the script from the
 worktree it was merged into: a subagent's worktree has no target, so its work must have landed on

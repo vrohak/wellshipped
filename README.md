@@ -16,6 +16,8 @@ change a repo and keep a task's working files, and which branch their work lands
   autopilot run also needs a default permission mode that doesn't stop to ask.
 - **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
   tools it needs, and keep the prompt cache of `/ship`'s verifier for an hour.
+- **Git Bash on Windows,** which Claude Code's Bash tool runs. The skills run their scripts with
+  that tool: `bash` in PowerShell finds WSL's first.
 - **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
   in worktrees of their own, which then start from the session's last commit. The default,
   `fresh`, starts them from the remote's default branch, without the session's work.

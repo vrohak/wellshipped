@@ -22,13 +22,13 @@ no Ready column to pick from, so say so and stop.
   open milestone with the lowest version (`gh api 'repos/{owner}/{repo}/milestones' --jq
   '.[].title'`).
 - **Running work:** the issues In progress (the same listing with that column), open pull
-  requests, and the worktrees `bash worktree.sh list` prints, run from anywhere in the repo with
-  the path of [worktree.sh](../../worktree.sh). A worktree's plan file, `.claude/work/plan.md`,
-  names its issues, the code it stays out of and its Phase; its uncommitted changes and
-  `git diff --stat <target>...<branch>`, with the target `list` prints, show the code it
-  touches. A landed worktree without uncommitted changes is a leftover when its plan's Phase is
-  `shipped`. One with no plan either is a leftover or a session that has just started: name it
-  as such, and don't let it hold back a batch.
+  requests, and the worktrees `bash worktree.sh list` prints, run with the Bash tool from
+  anywhere in the repo with the path of [worktree.sh](../../worktree.sh). A worktree's plan file,
+  `.claude/work/plan.md`, names its issues, the code it stays out of and its Phase; its
+  uncommitted changes and `git diff --stat <target>...<branch>`, with the target `list` prints,
+  show the code it touches. A landed worktree without uncommitted changes is a leftover when its
+  plan's Phase is `shipped`. One with no plan either is a leftover or a session that has just
+  started: name it as such, and don't let it hold back a batch.
 
 ## Leave out
 
