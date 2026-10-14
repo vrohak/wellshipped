@@ -32,18 +32,20 @@ the user picks:
   filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
   adding `--type Bug|Task|Feature` when the repo's owner defines issue types, `--parent <n>`
   when it belongs to a larger issue, `--label` for each existing label whose description fits, and
-  `--milestone <title>` when the README's triage gives new issues one. Never create a label unless
+  `--milestone <title>` for the milestone the README's triage puts the issue in, judged issue by
+  issue; leave it off when the issue can wait or you're unsure. Never create a label unless
   the user asks for it; if a new one seems useful, say so in your report. Keep it short and about
   the problem only: the title names the problem, and the body says what is wrong or missing, how
   it affects people, and the evidence. Never suggest a fix or how to build it. Give the evidence
   as text, such as the steps, the failing assertion or the error, never as a local path: other
-  machines can't open it, and working files get deleted. Suggest each filed issue's priority, as
-  BOARD.md describes, with a one-sentence rationale from the README's priority definitions.
-  Report each issue's link to the user.
+  machines can't open it, and working files get deleted. Suggest each filed issue's priority,
+  effort and the column to move it to, skipping a field neither the owner nor the board has, as
+  BOARD.md describes, each with a one-sentence rationale from the README's definitions. Report
+  each issue's link to the user.
 - **Triage:** when the user decides an issue's priority, milestone, column or that it won't be
   done, apply that and whatever the README's triage says follows from it, such as moving the issue
   to Ready once it has a priority. Close what won't be done with
   `gh issue close <n> --reason "not planned"`, adding the user's reason as `--comment` when they
-  give one. When the user asks to triage, suggest a priority for each issue in the untriaged
-  column that has none and no pending suggestion, and move on, as the README's triage says, any
-  issue in that column that now has a priority.
+  give one. When the user asks to triage, make File's suggestions for each issue in the
+  untriaged column, skipping a field that has a value or a pending suggestion, and move on any
+  issue there that now has what the README's triage asks for, such as a priority.

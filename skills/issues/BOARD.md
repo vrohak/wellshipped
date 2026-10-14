@@ -42,8 +42,8 @@ gh project item-edit --project-id "$project" --id "$item" --field-id "$field" --
 ```
 
 A board's single-select field is set the same way with its name in place of Status. A field the
-board lists with no options, such as Priority in an organization, is the organization's issue
-field and is set on the issue:
+board lists with no options, such as Priority or Effort in an organization, is the
+organization's issue field and is set on the issue, one field per run:
 
 ```sh
 name=Priority
@@ -62,5 +62,5 @@ gh api graphql -f issue="$issue" -f field="${ids% *}" -f option="${ids#* }" -f q
 
 To suggest a value instead of setting it, add `suggest: true, confidence: LOW|MEDIUM|HIGH,
 rationale: "<why>"` to the field input; the user accepts or declines it on the issue. Suggesting
-isn't setting: it needs no decision from the user. Where priority is a board field rather than an
-issue field, there are no suggestions; give it in your report instead.
+isn't setting: it needs no decision from the user. A board's own fields, Status among them, take
+no suggestions; give the value you'd suggest for one in your report instead.
