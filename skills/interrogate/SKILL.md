@@ -51,7 +51,7 @@ When the caller names an output directory, each reviewer's findings go to `<dir>
 
 ## Step 4, Synthesize
 
-When `ship` runs this skill, stop before this step: its triage seat merges and judges the reviewers' files.
+When `ship` runs this skill, stop before this step: its Triage step merges and judges the reviewers' files.
 
 As results come back, build a unified picture:
 

@@ -25,8 +25,8 @@ change a repo and keep a task's working files, and which branch their work lands
   questionnaire a Markdown file.
 - **The GitHub CLI**, signed in, for `issues`, `next-issues`, `pr`, `wayfinder` and pull requests
   from `/ship`.
-- **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, triage, checkers
-  and a verifier. Expect it to take a large share of a smaller plan's limits.
+- **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, checkers and a
+  verifier. Expect it to take a large share of a smaller plan's limits.
 - **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails

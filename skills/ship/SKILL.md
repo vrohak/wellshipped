@@ -10,7 +10,7 @@ disable-model-invocation: true
 Take a task to a plan, a verified change, a report and a landed commit. The run keeps its state
 in the plan file, `.claude/work/plan.md` in the task's worktree (format:
 [plan-template.md](plan-template.md)). It carries the run from one session to the next and across
-context compaction, and the triage seat and the report read it, so keep it current as you go.
+context compaction, and the report reads it, so keep it current as you go.
 Seats follow [roles.md](../../models/roles.md).
 
 ## Arguments
@@ -142,12 +142,11 @@ Each start of the loop has up to four rounds, numbered across the run. A round:
    on findings. The run's first round also starts the [sweep](#sweep) with its reviewers. The
    output directory is `.claude/work/reviews/<round>/`. Set Last reviewed to HEAD.
 2. **Triage**: when every review file exists and reports no findings, skip Triage and Record: the
-   round has no Act on finding. Otherwise start one read-only seat on the `ship triage` role. It
-   follows [triage-findings](../triage-findings/SKILL.md), writes its report to `triage.md` in
-   the round's directory and returns dismissed findings as a separate list. Its prompt carries the
-   plan file path, the round's review files, the diff range and the task's scope. It hasn't seen
-   this conversation and didn't write the code, so it judges the code on its merits. Read its
-   report, not the review files.
+   round has no Act on finding. Otherwise judge the round's review files with
+   [triage-findings](../triage-findings/SKILL.md) and write its report to `triage.md` in the
+   round's directory. The round's session starts fresh, so it judges code it didn't write on its
+   merits. Check the findings in this session rather than with subagents: the fixes need the same
+   code read.
 3. **Record**: add the Out of scope findings to Left to fix, and the Not worth fixing and
    Dismissed findings to their sections.
    Consider findings are decisions, handled as in Questions.
@@ -158,23 +157,20 @@ docs, or at the review cap.
 
 ## Sweep
 
-The run's first review round also looks for what the change made unnecessary or stale anywhere
-in the repo, not only in the diff. Start read-only seats on the `sweep checkers` role in the
-message that starts the reviewers, for these areas:
+Start one read-only seat on the `sweep checkers` role in the message that starts the reviewers,
+for:
 
 - **Code**: dead functions, exports, types, branches, flags, dependencies, compatibility paths.
 - **Tests**: tests of removed behavior, duplicate coverage, fixtures nothing uses.
 - **Docs, specs and comments** that describe the old behavior or restate the new code.
 - **Features** the plan's decisions made redundant.
 
-One seat covers all four areas when `git diff --stat` from Base stays in one part of the
-codebase, such as one app or package; otherwise start one seat per area. Each seat's prompt
-carries the plan file path, the diff from Base as a command, its areas and its output file,
-`sweep-<area>.md` in the round's directory, or `sweep.md` for all four. Each finding needs
-`file:line` and evidence, such as a search that finds no remaining references. The triage seat
-judges them with the reviewers' findings. Its prompt says that sweep findings are within the
-task's scope even in files the diff doesn't touch, and that removing a user-facing feature is the
-user's call.
+One seat covers all four however far the change reaches: a seat per area reads the whole change
+once for each area, and the reviewers find much of the same. Its prompt carries the plan file
+path, the diff from Base as a command and its output file, `sweep.md` in the round's directory.
+Each finding needs `file:line` and evidence, such as a search that finds no remaining references.
+Triage judges them with the reviewers' findings: sweep findings are within the task's scope even
+in files the diff doesn't touch, and removing a user-facing feature is the user's call.
 
 ## File
 

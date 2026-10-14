@@ -85,5 +85,4 @@ it, with the reason. One worth fixing in this change anyway is a scope trade-off
 Consider.
 
 Omit Dismissed findings, including counts and summaries. If no findings remain, say "No findings
-to report." When a caller asks for the dismissed findings, as ship does to keep reviewers from
-repeating them, return them separately, one line each with the reason.
+to report."

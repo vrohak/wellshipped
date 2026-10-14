@@ -15,7 +15,6 @@ Skills that start seats look up their models here. Change a role on its line and
 | ultracheck scout | Opus |
 | implement writers | Opus |
 | sweep checkers | Opus |
-| ship triage | Opus |
 | verifier | Opus |
 
 A panel role (arena runners, blast-radius panel, interrogate reviewers, ultracheck fact-checkers) runs one seat per entry, so the list length sets the count. The arena cross-judge must come from a different model family than the session running the arena, so when it can't run on GPT, the arena goes without one.

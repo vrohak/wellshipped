@@ -1,6 +1,6 @@
 ---
 name: seat
-description: One seat of a vrohak-skills fan-out, on a role in models/roles.md, such as a reviewer, the triage seat or a checker. It reads, runs commands and writes only what its prompt allows.
+description: One seat of a vrohak-skills fan-out, on a role in models/roles.md, such as a reviewer or a checker. It reads, runs commands and writes only what its prompt allows.
 tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, WebFetch, WebSearch, ToolSearch
 ---
 
