@@ -36,8 +36,9 @@ whose work the session that started them merges.
    `claude rm <id>` deletes one once its task's worktree is removed.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
-gets one, and in a new Windows Terminal window on a Windows desktop. Anywhere else, such as over
-SSH without tmux, it prints the attach command for the user to run.
+gets one. On a Windows desktop, it opens the session in a new tab of the task's Windows Terminal
+window, named after its work branch. Anywhere else, such as over SSH without tmux, it prints the
+attach command for the user to run.
 
 ## Continuing a task
 
@@ -53,5 +54,7 @@ gives it this worktree, its branch and its target. Then:
 1. Tell the user the new session's name and id, as in step 5: the task goes on there.
 2. Leave the worktree with the ExitWorktree tool's `keep` action. Windows can't delete a folder a
    session is in, so a session left in it would keep the task from removing its worktree.
-3. Stop. If the user writes here later, point them to the task's newest session, which
-   `claude agents` lists.
+3. If the script printed a `claude stop` command for this session, run it. The new session's
+   window is open, and stopping this one closes its window. Its conversation is kept, and
+   `claude attach <id>` reopens it. Otherwise stop, and if the user writes here later, point them
+   to the task's newest session, which `claude agents` lists.

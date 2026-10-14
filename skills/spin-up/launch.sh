@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Starts a Claude Code background session in the current repository, in the main checkout with the
 # brief and where to work as its first prompt, and opens it where the user can watch: a tmux window
-# when this runs inside tmux, otherwise a Windows Terminal window on a Windows desktop. Elsewhere it
-# prints how to open it.
+# when this runs inside tmux, otherwise a tab in the task's Windows Terminal window on a Windows
+# desktop. Elsewhere it prints how to open it.
 # For a task of its own, it adds the task's worktree on a new work branch that lands on the target.
 # With --here, run from a task's worktree, the session continues that task there, on its branch.
+# Once its window opened, the script prints how to stop the background session that ran it, which
+# closes that one's window.
 # Usage: launch.sh [--remote-control] <name> <target> <brief-file>
 #        launch.sh [--remote-control] --here <name> <brief-file>
 set -euo pipefail
@@ -67,6 +69,8 @@ EOF
 # transcript. A launch from inside a session would pass these markers on.
 markers=(CLAUDECODE CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_ENTRYPOINT CLAUDE_CODE_SESSION_ID
   CLAUDE_CODE_SESSION_ATTENDED CLAUDE_CODE_MESSAGING_SOCKET CLAUDE_CODE_MESSAGING_TOKEN CLAUDE_PID)
+# The id `claude --bg` prints is the first eight characters of the session's id.
+caller=${CLAUDE_CODE_SESSION_ID:0:8}
 unset "${markers[@]}"
 
 flags=(--bg -n "$name")
@@ -108,6 +112,7 @@ echo "worktree: $worktree"
 # Attach by id: `claude attach <name>` also matches other sessions whose task text mentions the
 # name, such as briefs of sessions started together, and then refuses as ambiguous.
 id=$(printf '%s\n' "$out" | awk '$1 == "backgrounded" { print $3; exit }')
+opened=
 if [ -z "$id" ]; then
   echo "Couldn't read the session's id above. Open it from: claude agents"
 elif [ -n "${TMUX:-}" ]; then
@@ -115,8 +120,21 @@ elif [ -n "${TMUX:-}" ]; then
   clean=()
   for marker in "${markers[@]}"; do clean+=(-u "$marker"); done
   tmux new-window -n "$name" -c "$PWD" env "${clean[@]}" claude attach "$id"
+  opened=1
 elif command -v wt.exe >/dev/null 2>&1 && [ -z "${SSH_CONNECTION:-}" ]; then
-  wt.exe -d "$(cygpath -w "$PWD")" claude attach "$id"
+  # A task's sessions open as tabs in a window named after its work branch, which the first one
+  # creates.
+  wt.exe -w "$branch" nt -d "$(cygpath -w "$PWD")" claude attach "$id"
+  opened=1
 else
   echo "Open it with: claude attach $id"
+fi
+
+# Stopping a background session ends its `claude attach` cleanly, which closes its window. A session
+# the user started in a terminal of their own isn't one. Without the new window, the user still
+# needs this session to read how to open the new one. grep reads all of the list, since -q would
+# end the pipe early and fail it under pipefail.
+if [ -n "$here" ] && [ -n "$opened" ] && [ -n "$caller" ] &&
+  claude agents --json 2>/dev/null | grep "\"id\": *\"$caller\"" >/dev/null; then
+  echo "Stop this session with: claude stop $caller"
 fi
