@@ -45,8 +45,9 @@ even when the report went into a pull request.
      with the options **Push** and **Not yet**. The Push option says what the push triggers, read
      from the repo's CI workflows, such as a deploy on staging. A plan with Push `yes` doesn't
      ask: it pushes before the rest of the round, so the push and CI don't wait on an answer, and
-     without a remote it says why it didn't. Choosing **Push** sets Push to `yes`, so a session
-     that takes the run over, such as after catching up, doesn't ask again.
+     without a remote it says why it didn't. Only a session that started from another session's
+     brief still asks, as [pr](../pr/SKILL.md) says, with **Push** recommended. Choosing **Push**
+     sets Push to `yes` for a session that takes the run over, such as after catching up.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
      `Follow-ups` and `Left to fix`, each item its own option, the recommended ones marked. A
      kind with more than four items splits them evenly over as many questions as it takes.

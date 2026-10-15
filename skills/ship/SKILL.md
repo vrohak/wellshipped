@@ -23,9 +23,10 @@ keeps the plan's.
 - `auto` sets Mode to `auto`, which runs in autopilot (see Questions). A new run without it is
   interactive.
 - `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page.
-- `push` sets Push to `yes`, which answers the closing round's Push question with **Push**
-  ([CLOSE.md](CLOSE.md)). It is the user's go-ahead for that push and for whatever the push
-  triggers, such as a deploy. With `pr` it changes nothing: the user lands a PR by merging it.
+- `push` sets Push to `yes`, the user's choice to push the landed commit, with whatever the push
+  triggers, such as a deploy. It answers the closing round's Push question with **Push**, except
+  where that question still asks ([CLOSE.md](CLOSE.md)). With `pr` it changes nothing: the user
+  lands a PR by merging it.
 
 ## Continuing a run
 
@@ -88,6 +89,8 @@ again after a later fast-forward.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
 Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
+A session that started from another session's brief, as a run's later sessions do, asks the user
+first, as [pr](../pr/SKILL.md) says, autopilot included.
 
 ## Phases
 

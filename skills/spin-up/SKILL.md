@@ -12,6 +12,11 @@ on the current task in a fresh context, it works in the task's worktree instead,
 [Continuing a task](#continuing-a-task) describes. Pieces of the current task go to subagents,
 whose work the session that started them merges.
 
+The new session works its brief as its task. The launch ends its first prompt with a line saying
+another Claude session wrote the brief, so auto mode rules can tell the brief from the user's own
+words. A brief isn't the user's consent to push, open a PR or deploy: the user confirms those in
+the new session, which asks for them as [pr](../pr/SKILL.md) says.
+
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
    `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick
    one that no branch has.
@@ -23,9 +28,9 @@ whose work the session that started them merges.
    only the brief and its repository's instructions, so make it self-contained: the task and
    what done looks like, the issue it comes from, the relevant files, and the decisions and
    constraints this conversation settled. For work in [another repository](../../worktrees.md),
-   quote the user's request for it, so the new session sees their go-ahead. Leave out what those
-   instructions already say. To have the session run a skill, such as `/ship`, start the brief
-   with its command.
+   quote the user's request for it, so the new session sees the user asked for that work. Leave
+   out what those instructions already say. To have the session run a skill, such as `/ship`,
+   start the brief with its command.
 4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
    adds the session's worktree in the repository it runs in and tells the session to enter it.

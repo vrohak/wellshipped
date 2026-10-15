@@ -67,6 +67,8 @@ fi
 cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 
 # Where to work goes after the brief, so a brief that starts with a slash command still runs it.
+# The last line marks the prompt as another session's, which auto mode rules can match to tell it
+# from the user's own words.
 {
   cat "$brief"
   cat <<EOF
@@ -74,6 +76,7 @@ cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 Work in the worktree $worktree, on the work branch $branch that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
 EOF
   [ -z "$copied" ] || echo "Git-ignored files copied into it from the main checkout are in place and don't need checking: $copied."
+  echo "[Brief written by another Claude session, not typed by the user]"
 } > "$prompt"
 
 # Claude Code marks the processes a session starts as its children, and a child doesn't save its
