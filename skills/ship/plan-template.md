@@ -16,7 +16,6 @@ outcome: the issue's link, or `left`.
 Phase: <where the run goes on: plan | build | review <round> (cap <round>)[, fixing <triage file>] | verify <count> | report | shipped>
 Mode: interactive | auto
 Delivery: page | pr
-Push: ask | yes
 Report: <link to the page or PR the report went to, or chat>
 Base: <commit the work branch was last fast-forwarded to>
 Last reviewed: <last commit the review loop covered>

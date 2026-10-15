@@ -43,12 +43,9 @@ even when the report went into a pull request.
    decision still waiting could change:
    - **Push**, for landed work in a repo with a remote: "`<title>` is on `<target>`. Push it?",
      with the options **Push** and **Not yet**. The Push option says what the push triggers, read
-     from the repo's CI workflows, such as a deploy on staging. A plan with Push `yes` doesn't
-     ask: it pushes before the rest of the round, so the push and CI don't wait on an answer, and
-     without a remote it says why it didn't. A session that started from another session's brief
-     leaves Push out of the round and asks for it in its reply after the round, as
-     [pr](../pr/SKILL.md) says, recommending the push when Push is `yes`. Going ahead with the push
-     sets Push to `yes` for a session that takes the run over, such as after catching up.
+     from the repo's CI workflows, such as a deploy on staging. A session that started from
+     another session's brief leaves Push out of the round and asks for it in its reply after the
+     round, as [pr](../pr/SKILL.md) says.
    - **Items to file**: one multiSelect question for each kind with undecided items, headed
      `Follow-ups` and `Left to fix`, each item its own option, the recommended ones marked. A
      kind with more than four items splits them evenly over as many questions as it takes.

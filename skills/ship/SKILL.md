@@ -1,7 +1,7 @@
 ---
 name: ship
-description: Take a task end to end. Plan it with the user and build it, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Each review round and each verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request. `push` also pushes the landed commit.
-argument-hint: "[auto] [pr|push] [task]"
+description: Take a task end to end. Plan it with the user and build it, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Each review round and each verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user types the go-ahead.
+argument-hint: "[auto] [pr] [task]"
 disable-model-invocation: true
 ---
 
@@ -15,18 +15,19 @@ Seats follow [roles.md](../../models/roles.md).
 
 ## Arguments
 
-`/ship [auto] [pr|push] [task]`. The options are leading words, in any order; the task starts at
-the first other word, so a task that mentions "pr" sets no option. Options go into the plan file
-and hold for the rest of the run, in every session it runs in. A run that continues without them
+`/ship [auto] [pr] [task]`. The options are leading words, in any order; the task starts at the
+first other word, so a task that mentions "pr" sets no option. Options go into the plan file and
+hold for the rest of the run, in every session it runs in. A run that continues without them
 keeps the plan's.
 
 - `auto` sets Mode to `auto`, which runs in autopilot (see Questions). A new run without it is
   interactive.
-- `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page.
-- `push` sets Push to `yes`, the user's choice to push the landed commit, with whatever the push
-  triggers, such as a deploy. It answers the closing round's Push question with **Push**, except
-  where that question still asks ([CLOSE.md](CLOSE.md)). With `pr` it changes nothing: the user
-  lands a PR by merging it.
+- `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page. The report
+  runs in a session started from a brief, which opens the PR only once the user types the
+  go-ahead, as [pr](../pr/SKILL.md) says.
+
+No option stands in for the user's go-ahead to push: a later session reads the plan file, which an
+agent can write.
 
 ## Continuing a run
 
