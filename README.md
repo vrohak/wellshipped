@@ -59,7 +59,9 @@ and `claude plugin update vrohak-skills@vrohak-skills`, then restart Claude Code
 
 This repo is checked out at `~/.claude/skills/vrohak-skills/`, where Claude Code loads it in place
 as `vrohak-skills@skills-dir`. Edits apply after `/reload-plugins`. Don't also install it from the
-marketplace: the installed copy takes precedence, and local edits stop applying.
+marketplace: the installed copy takes precedence, and local edits stop applying. Landing on `main`
+there makes a change live for every new session, so `.claude/settings.json` has Claude Code ask
+before each landing or push in this repo.
 
 Skills link to each other, `models/` and `worktrees.md` by relative path, so the links work
 wherever the plugin is installed. The manifest has no `version`, so every commit counts as a new

@@ -7,8 +7,9 @@ belongs to the pr skill. Work lands from its linked worktree, usually the
 [task's worktree](../../worktrees.md), where git won't switch to the target, so landing moves the
 target by pushing to it: `git push . <commit>:<target>`.
 
-1. Update the target: when it tracks a remote, fetch and push its upstream to it. When that can't
-   fast-forward, leave the target as it is.
+1. Update the target: when it tracks a remote, fetch, and push its upstream to it only when the
+   upstream has commits the target lacks and can fast-forward it. Otherwise leave the target as it
+   is, since a push that changes nothing can still stop on a permission prompt.
 2. When the target has commits the work doesn't, catch up on them, as below.
 3. Squash the [checkpoints](SKILL.md#checkpoints), rebase only the work's own commits onto the
    target (`git rebase --onto <target> <where the work started>`) and run the project's checks.
