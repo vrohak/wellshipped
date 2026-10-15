@@ -77,7 +77,7 @@ cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 Work in the worktree $worktree, on the work branch $branch that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
 EOF
   [ -z "$copied" ] || echo "Git-ignored files copied into it from the main checkout are in place and don't need checking: $copied."
-  echo "When you stop to wait on the user, such as for words they must type to go ahead with a push or PR, for answers to decisions, or before a step you know stops on a permission prompt, such as landing in a repo whose settings ask first, send one notification with the PushNotification tool, which ToolSearch loads. Lead it with what the user should do, such as the words to type."
+  echo "When you stop to wait on the user, such as for answers to decisions, or before a step that stops on a permission prompt, such as a landing, push or PR, send one notification with the PushNotification tool, which ToolSearch loads. Lead it with what the user should do, such as the prompt to answer and what approving it lands or publishes."
   echo "[Brief written by another Claude session, not typed by the user]"
 } > "$prompt"
 

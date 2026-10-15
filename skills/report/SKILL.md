@@ -39,8 +39,8 @@ what's risky and what they must decide.
 7. **Not worth fixing**: one visible line with the count, such as "10 real findings left unfixed
    on purpose", and every entry collapsed below it, one line each: what goes wrong, then why it
    isn't worth fixing. The reader scans them to check the calls, and can name one to file.
-8. **Next step**, for work ship lands: the commit title it lands as and, while ship's closing round
-   waits on the user, the push that round offers.
+8. **Next step**, for work ship lands: the commit title it lands as and, in a repo with a remote,
+   the push after it, each waiting for the user to approve its permission prompt.
 
 Show each item ship can file, in the follow-ups or Left to fix, with what the plan template gives
 it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
@@ -55,8 +55,9 @@ quickstart with intent `other`, and follow the design guidance it returns.
 The PR body is the report in GitHub Markdown. Open or update the PR with
 [pr](../pr/SKILL.md), using this body, ready for review even with items waiting, which
 stay at the top. If the PR or its screenshots can't be made, for example without a sign-in, a
-remote or a recent enough `gh`, or the user declines the PR when pr asks, build the page instead
-and say why.
+remote or a recent enough `gh`, build the page instead and say why. When the user declines the
+PR's permission prompt, the report waits for their next message, which may ask for the page
+instead.
 
 ## Chat
 

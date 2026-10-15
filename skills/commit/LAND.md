@@ -7,6 +7,11 @@ belongs to the pr skill. Work lands from its linked worktree, usually the
 [task's worktree](../../worktrees.md), where git won't switch to the target, so landing moves the
 target by pushing to it: `git push . <commit>:<target>`.
 
+Each push here stops on the permission prompt the user's settings put on `git push`, and the
+user's answer there is the go-ahead, as [pr](../pr/SKILL.md#go-ahead) describes for any push: say
+in the line before it what it puts on which branch. A declined landing leaves the work on its
+branch.
+
 1. Update the target: when it tracks a remote, fetch, and push its upstream to it only when the
    upstream has commits the target lacks and can fast-forward it. Otherwise leave the target as it
    is, since a push that changes nothing can still stop on a permission prompt.

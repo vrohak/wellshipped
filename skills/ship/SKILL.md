@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Take a task end to end. Plan it with the user and build it, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Each review round and each verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user types the go-ahead.
+description: Take a task end to end. Plan it with the user and build it, review in rounds until no findings to act on are left, verify, report, file follow-up issues and land the commit. Each review round and each verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user approves its permission prompt.
 argument-hint: "[auto] [pr] [task]"
 disable-model-invocation: true
 ---
@@ -22,12 +22,11 @@ keeps the plan's.
 
 - `auto` sets Mode to `auto`, which runs in autopilot (see Questions). A new run without it is
   interactive.
-- `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page. The report
-  runs in a session started from a brief, which opens the PR only once the user types the
-  go-ahead, as [pr](../pr/SKILL.md) says.
+- `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page, opened once
+  the user approves its permission prompt.
 
-No option stands in for the user's go-ahead to push: a later session reads the plan file, which an
-agent can write.
+No option stands in for the user's go-ahead to land, push or open a PR: that is their answer on
+its permission prompt, as [pr](../pr/SKILL.md) says.
 
 ## Continuing a run
 
@@ -38,7 +37,7 @@ request, not a task. The run continues:
 
 - with Answers in [CLOSE.md](CLOSE.md), at Phase `report` or `shipped`, when the user has
   answered, in the plan file or with the request;
-- with Land there, at Phase `shipped` without answers;
+- with Land and push there, at Phase `shipped` without answers;
 - otherwise at the plan's Phase. A phase that started before goes on from its first step not
   done, as its files and the branch show, such as the review files of a round.
 
@@ -89,9 +88,8 @@ is the commit the work branch was last fast-forwarded to: record it when writing
 again after a later fast-forward.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so later review rounds see only what changed.
-Push only to deliver a PR when Delivery is `pr`, or when the user chose a push as CLOSE.md describes.
-A session that started from another session's brief, as a run's later sessions do, asks the user
-first, as [pr](../pr/SKILL.md) says, autopilot included.
+Push only to deliver a PR when Delivery is `pr`, or to push landed work as [CLOSE.md](CLOSE.md)
+describes.
 
 ## Phases
 

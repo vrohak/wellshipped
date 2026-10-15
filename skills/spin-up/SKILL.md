@@ -15,9 +15,10 @@ whose work the session that started them merges.
 
 The new session works its brief as its task. The launch ends its first prompt with a line saying
 another Claude session wrote the brief, so auto mode rules can tell the brief from the user's own
-words. A brief isn't the user's consent to push, open a PR or deploy: the user confirms those in
-the new session, which asks for them as [pr](../pr/SKILL.md) says. The prompt also has the session
-notify the user whenever it stops to wait on them, so the brief needn't.
+words. A brief isn't the user's consent to push, open a PR or deploy: the user confirms landings,
+pushes and PRs on the new session's permission prompts, as [pr](../pr/SKILL.md#go-ahead) says. The
+prompt also has the session notify the user whenever it stops to wait on them, a permission
+prompt included, so the brief needn't.
 
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
    `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick

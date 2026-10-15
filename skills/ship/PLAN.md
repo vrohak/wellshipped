@@ -31,8 +31,8 @@ approve the plan by choosing how the rest of the run goes, recommending the mode
 
 - **Interactive**, which asks as decisions come up.
 - **Autopilot**, which asks nothing until the report.
-- **Autopilot with a PR**, which also delivers the report as a pull request once the user types
-  the go-ahead the report's session asks for.
+- **Autopilot with a PR**, which also delivers the report as a pull request once the user
+  approves its permission prompt.
 - **Stop here**, which keeps the plan for a `/ship` started later in this worktree.
 
 On approval, set Phase to `build`, and Mode to the choice and Delivery to `pr` for a PR. Then go

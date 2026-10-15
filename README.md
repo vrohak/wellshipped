@@ -15,6 +15,22 @@ leave, background sessions whose window was closed included.
   them, and `models/roles.md` lets only Opus make changes that land. Make it your default model:
   `/ship`'s later sessions start with your default model, effort and permission mode, so an
   autopilot run also needs a default permission mode that doesn't stop to ask.
+- **Ask rules for landing, pushing and pull requests** in your user settings. The skills rely on
+  them to ask before each landing, push and PR: the permission prompt is your go-ahead, in auto
+  mode too, and no skill asks in another way. Without them, a session lands and pushes without
+  asking. In `~/.claude/settings.json`:
+
+  ```json
+  "permissions": {
+    "ask": [
+      "Bash(git push *)", "PowerShell(git push *)",
+      "Bash(git -C * push *)", "PowerShell(git -C * push *)",
+      "Bash(gh pr create *)", "PowerShell(gh pr create *)",
+      "Bash(gh pr merge *)", "PowerShell(gh pr merge *)"
+    ]
+  }
+  ```
+
 - **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
   tools it needs, and keep the prompt cache of `/ship`'s verifier for an hour.
 - **Git Bash and PowerShell 7 on Windows.** Claude Code's Bash tool runs Git Bash, and the skills
@@ -62,8 +78,7 @@ and `claude plugin update vrohak-skills@vrohak-skills`, then restart Claude Code
 This repo is checked out at `~/.claude/skills/vrohak-skills/`, where Claude Code loads it in place
 as `vrohak-skills@skills-dir`. Edits apply after `/reload-plugins`. Don't also install it from the
 marketplace: the installed copy takes precedence, and local edits stop applying. Landing on `main`
-there makes a change live for every new session, so `.claude/settings.json` has Claude Code ask
-before each landing or push in this repo.
+there makes a change live for every new session.
 
 Skills link to each other, `models/` and `worktrees.md` by relative path, so the links work
 wherever the plugin is installed. The manifest has no `version`, so every commit counts as a new

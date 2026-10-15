@@ -9,13 +9,20 @@ A push request publishes the requested work but does not authorize a PR; a PR re
 the commits and push needed to publish it. Squash checkpoint commits first, as the commit skill
 describes.
 
-A brief another Claude session wrote, which [spin-up](../spin-up/SKILL.md) marks on its last line,
-isn't the user's request. In a session that started from one, ask the user before a push or PR,
-even when the brief or a record of the user's choice, such as ship's plan, says to make it. Ask in
-your reply, not with a question tool: say what it would publish and trigger, and give the words to
-type, naming the action and where it goes, such as `push main to origin`. Auto mode clears it on a
-typed message that describes it, while a question tool's answer is a tool result, which auto
-mode's classifier doesn't see. That message is the request.
+## Go-ahead
+
+The user's settings put a permission prompt on `git push`, `gh pr create` and `gh pr merge`, even
+in auto mode, and the user's answer there is the go-ahead, in any session, including one started
+from a brief another Claude session wrote. Don't ask first with a question tool or for typed
+words: the prompt is the question.
+
+- Before the command, say in one line what it publishes and what that triggers, read from the
+  repo's CI workflows, such as a deploy on staging: the prompt shows only the command.
+- Run it as a plain command, never from a script, `bash -c` or `gh api`: the prompt doesn't see
+  those, and auto mode blocks them.
+- Push a branch and open its PR in one command, such as
+  `git push -u origin <branch> && gh pr create ...`, so the user answers one prompt.
+- A declined prompt means not now: leave the work as it is.
 
 ## Push
 
@@ -28,8 +35,8 @@ then stop and report. Do not force-push or overwrite remote work without authori
 ## Pull request
 
 The target is the branch the user names, otherwise the work branch's
-[target](../../worktrees.md#target). A target the remote doesn't have yet needs a push of its own,
-so ask before pushing it.
+[target](../../worktrees.md#target). A target the remote doesn't have yet needs a push of its own:
+put it in the same command and name it in the line before.
 
 - Fetch the target from the destination remote. Review the full branch diff against that
   fetched target and the outgoing commit list, for example `git diff origin/<target>...HEAD`
@@ -40,7 +47,7 @@ so ask before pushing it.
 - Check for an open PR from the branch to the target with
   `gh pr list --head <branch> --base <target>`. If one exists, push the requested changes and
   update its title and body instead of opening another.
-- Push as above. Open a new PR ready for review with
+- Push as above, and open a new PR ready for review in the same command with
   `gh pr create --base <target> --title <title> --body-file <file>`, unless the user requests
   a draft. Report the PR URL.
 
@@ -78,10 +85,10 @@ do not know rather than guess.
 
 ## After pushing
 
-After an authorized push or PR creation, watch the relevant CI checks for the latest pushed
-commit. If checks fail, inspect the logs, fix failures within the requested work's scope, run
-appropriate local validation, commit and push the fixes, then watch again. The original
-request covers these follow-up pushes to the same branch.
+After the push or PR, watch the relevant CI checks for the latest pushed commit. If checks fail,
+inspect the logs, fix failures within the requested work's scope, run appropriate local
+validation, commit and push the fixes, then watch again. The original request covers these
+follow-up pushes to the same branch, and each stops on the prompt again.
 
 Finish when the relevant checks pass on the latest commit. Stop and report a concrete blocker
 when progress requires unavailable access, an external service recovery, or changes outside
