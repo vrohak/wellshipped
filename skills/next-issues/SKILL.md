@@ -71,7 +71,7 @@ main issue.
 ## Offer
 
 1. The running work the batches stay out of, each worktree with what its working files hold, and
-   what prune removed and listed.
+   what prune stopped and removed.
 2. Flags, if any.
 3. The recommended set. For each batch:
    - its name in a few lowercase words joined by hyphens, which becomes its session's and
@@ -86,9 +86,7 @@ main issue.
 5. Left out: each issue the Leave out rules removed or that waits on a conflict, one line each,
    then the other Ready issues not offered on one line.
 
-Then ask which set to start, and when prune listed idle sessions, which to stop. The user may
-pick a set as it is or change it. Stop the picked sessions with `claude stop <id>`, which keeps
-their conversations.
+Then ask which set to start. The user may pick a set as it is or change it.
 
 ## Start
 

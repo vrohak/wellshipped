@@ -22,10 +22,8 @@ title and go on with the landing or the push.
 With an open pull request, the user lands the work by merging it. A run that finds it merged
 updates the target as step 1 of [Land](../commit/LAND.md#land) describes.
 
-Once the task is [done](../../worktrees.md#when-a-task-is-done) and the report says so, stop the
-run's earlier background sessions with `claude stop <id>`, which keeps their conversations;
-`claude agents` lists them under the task's name. Then remove the task's worktree as
-[worktrees.md](../../worktrees.md#removing-a-worktree) describes.
+Once the task is [done](../../worktrees.md#when-a-task-is-done) and the report says so, remove
+the task's worktree as [worktrees.md](../../worktrees.md#removing-a-worktree) describes.
 
 A failing check the plan records as not caused by the change doesn't stop landing. Ship pushes
 only when the user chose to.

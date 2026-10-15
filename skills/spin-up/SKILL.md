@@ -6,7 +6,8 @@ description: Start a separate Claude Code session in the background, and open it
 # Spin up
 
 The new session works on its own, and the user can attach to it and talk to it. Closing the
-window that shows it leaves it running. For a task of its own, it works in a
+window that shows it leaves it running, until [prune](../../worktrees.md#leftovers) stops it once
+it's done. For a task of its own, it works in a
 [worktree](../../worktrees.md) of its own, on a new work branch that lands on its target. To carry
 on the current task in a fresh context, it works in the task's worktree instead, as
 [Continuing a task](#continuing-a-task) describes. Pieces of the current task go to subagents,
@@ -35,18 +36,18 @@ notify the user whenever it stops to wait on them, so the brief needn't.
 4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
    adds the session's worktree in the repository it runs in, which also clears what finished
-   tasks left there as [worktrees.md](../../worktrees.md#leftovers) describes, and tells the
-   session to enter it.
+   tasks left, as [worktrees.md](../../worktrees.md#leftovers) describes, and tells the session to
+   enter it.
    Pass `--remote-control` when Remote Control is on in this session, or the user asks for it, so
    the user can reach the new session the same way. It is on when Claude Code has given this
    session a claude.ai/code session link, such as a `Claude-Session` line in its commit
    attribution.
 5. **Tell the user** the name, the id the script printed, the target and the worktree, and what
-   the prune removed and listed.
-   `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
-   after an hour unattended or a reboot. With Remote Control, it is also in the claude.ai/code
-   session list and the Claude app under its name. `claude agents` lists the sessions, and
-   `claude rm <id>` deletes one once its task's worktree is removed.
+   the prune stopped and removed.
+   `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped.
+   With Remote Control, it is also in the claude.ai/code session list and the Claude app under
+   its name. `claude agents` lists the sessions, and `claude rm <id>` deletes one once its task's
+   worktree is removed.
 
 The script opens the session in a new tmux window when it runs inside tmux, which is how Linux
 gets one. On a Windows desktop, it opens the session in a new tab of the task's Windows Terminal

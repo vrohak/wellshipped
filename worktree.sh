@@ -19,11 +19,13 @@
 #     Claude Code session in it, has uncommitted changes, has a branch other work lands on or holds
 #     another worktree, which has to go first.
 #   worktree.sh prune
-#     Removes each task and subagent worktree that remove, run from the main checkout, would take,
-#     except one with a Claude Code session in it, a detached one and one whose branch's reflog
-#     shows no commit of its own. Prints `removed <path>` or `left <path>: <why>` for each, then
-#     `idle <session>: <command>` for each running background session in state done in the
-#     repository outside its worktrees, with the command that stops it.
+#     Stops each idle background session on the machine in state done that no running claude attach
+#     shows, other than the one running prune, printing `stopped <session> in <directory>: claude
+#     attach <id> reopens it`, or `left <session> in <directory> running: <why>` when the stop
+#     fails, or one `stopped no session` line when it can't read which sessions a window shows.
+#     Then removes each task and subagent worktree that remove, run from the main checkout, would
+#     take, except one with a Claude Code session in it, a detached one and one whose branch's
+#     reflog shows no commit of its own, printing `removed <path>` or `left <path>: <why>` for each.
 set -euo pipefail
 
 fail() { echo "worktree.sh: $*" >&2; exit 1; }
@@ -121,10 +123,11 @@ committed() {
     grep -E '^(commit|cherry-pick|revert|am)( \((initial|amend)\))?: ' >/dev/null
 }
 
-# Prints each running Claude Code session as the directory it works in, a tab and its name, with
-# the id claude stop takes and the state of a background session, then its kind, state and id,
-# separated by tabs. claude agents shows where a session is now, such as a worktree it entered with
-# EnterWorktree, which Claude Code doesn't lock. It prints JSON.stringify's layout, one field to a
+# Prints each Claude Code session claude agents lists as the directory it works in, a tab and its
+# name, with the id claude stop takes and the state of a background session, then its kind, state,
+# id, status, name and full session id, separated by tabs. claude agents shows where a session is
+# now, such as a worktree it entered with EnterWorktree, which Claude Code doesn't lock, and gives
+# a status only while the session's process runs. It prints JSON.stringify's layout, one field to a
 # line, and the session's fields sit two levels deep.
 sessions() {
   command -v claude >/dev/null 2>&1 || return 0
@@ -136,6 +139,8 @@ sessions() {
     depth == 2 && /^[ \t]*"id": *"/ { id = value($0) }
     depth == 2 && /^[ \t]*"kind": *"/ { kind = value($0) }
     depth == 2 && /^[ \t]*"state": *"/ { state = value($0) }
+    depth == 2 && /^[ \t]*"status": *"/ { status = value($0) }
+    depth == 2 && /^[ \t]*"sessionId": *"/ { sid = value($0) }
     {
       bare = $0
       gsub(/"([^"\\]|\\.)*"/, "", bare)
@@ -144,12 +149,49 @@ sessions() {
     depth == 1 {
       if (cwd != "") {
         about = id (id != "" && state != "" ? ", " : "") state
-        print cwd "\t" name (about == "" ? "" : " (" about ")") "\t" kind "\t" state "\t" id
+        print cwd "\t" name (about == "" ? "" : " (" about ")") "\t" kind "\t" state "\t" id "\t" status "\t" name "\t" sid
         found = 1
       }
-      cwd = name = id = kind = state = ""
+      cwd = name = id = kind = state = status = sid = ""
     }
     END { exit seen && !found }'
+}
+
+# Prints what each running claude attach, which a window showing a background session runs, asks
+# for, in lowercase, one to a line: the word after attach, an id or part of a name, without
+# backslashes. The first claude among a command line's words decides, after env as in a tmux window
+# launch.sh opens, since a session's own process has its first prompt among its arguments, where
+# claude attach can come up. A quoted part, such as a Windows path with spaces, stays one word.
+# Git Bash's ps doesn't show Windows command lines, so pwsh prints claude.exe's, each on one line,
+# and fails when it can't read one, such as an elevated window's. procps warns about the screen
+# size without a terminal, as in Claude Code's Bash tool.
+attached() {
+  if command -v cygpath >/dev/null 2>&1; then
+    pwsh -NoProfile -NonInteractive -Command '
+      $ErrorActionPreference = "Stop"
+      foreach ($process in Get-CimInstance Win32_Process -OperationTimeoutSec 30 | Where-Object Name -eq claude.exe) {
+        if ($null -eq $process.CommandLine) { exit 3 }
+        $process.CommandLine -replace "[\r\n]+", " "
+      }'
+  else
+    ps -ww -eo args 2>/dev/null
+  fi | awk '
+    index($0, "attach") {
+      sub(/\r$/, "")
+      n = 0; word = ""; quoted = 0
+      for (c = 1; c <= length($0); c++) {
+        char = substr($0, c, 1)
+        if (char == "\"") quoted = !quoted
+        else if (!quoted && (char == " " || char == "\t")) { if (word != "") words[++n] = word; word = "" }
+        else word = word char
+      }
+      if (word != "") words[++n] = word
+      for (i = 1; i < n; i++) {
+        base = tolower(words[i]); sub(/.*[\/\\]/, "", base)
+        if (base == "claude" || base == "claude.exe") break
+      }
+      if (i + 2 <= n && words[i + 1] == "attach") { word = words[i + 2]; gsub(/\\/, "", word); print tolower(word) }
+    }'
 }
 
 # Prints the sessions from sessions() that work in the worktree $1 or below it, separated by commas.
@@ -248,15 +290,46 @@ remove() {
   delete "$top"
 }
 
-# Clears what finished tasks left, as worktrees.md describes. A session stays in its task's
+# Clears what finished tasks left, as worktrees.md describes. It stops sessions first, since
+# claude agents leaves out a stopped session, which then no longer holds its worktree, so the same
+# prune removes a landed worktree that a finished session sat in. A session stays in its task's
 # worktree until the task is done, so a worktree with one in it is left, whatever the session's
-# state. claude agents lists only sessions that run, so one stopped while it waited, such as by a
-# reboot, no longer holds its worktree. Idle sessions are listed rather than stopped: stopping one
-# closes the window it shows in, where the user may still be reading it.
+# state.
 prune() {
-  local all trees path who work out
+  local all idle shown trees path who work out
   command -v claude >/dev/null 2>&1 || fail "prune needs claude on PATH to see the sessions in each worktree"
   all=$(sessions) || fail "couldn't read Claude Code's sessions from claude agents --json, so prune left everything"
+  # A status says the session's process runs, and idle leaves out one busy or waiting on the user.
+  # The session running prune is left too, such as one whose turn ended while launch.sh runs in the
+  # background. An attach counts for each session whose id starts with what it asks for or whose
+  # name has it, as claude attach takes part of a name, so a match errs toward leaving a session
+  # running. claude agents escapes quotes and backslashes in names.
+  idle=$(printf '%s\n' "$all" | awk -F '\t' '$3 == "background" && $4 == "done" && $6 == "idle" &&
+    $8 != ENVIRON["CLAUDE_CODE_SESSION_ID"]')
+  if [ -n "$idle" ] && ! shown=$(attached); then
+    echo "stopped no session, since prune couldn't read which ones a window shows"
+  elif [ -n "$idle" ]; then
+    out=$(printf '%s\n' "$idle" | SHOWN=$shown awk -F '\t' '
+      BEGIN { count = split(ENVIRON["SHOWN"], arg, "\n") }
+      {
+        name = tolower($7)
+        gsub(/["\\]/, "", name)
+        for (i = 1; i <= count; i++)
+          if (arg[i] != "" && (index(tolower($5), arg[i]) == 1 || index(tolower($8), arg[i]) == 1 ||
+            index(name, arg[i]))) next
+        print $5 "\t" $1 "\t" ($7 == "" ? $5 : $7)
+      }' | while IFS=$'\t' read -r id cwd name; do
+        if why=$(claude stop "$id" 2>&1); then
+          echo "stopped $name in $cwd: claude attach $id reopens it"
+        else
+          echo "left $name in $cwd running: ${why%%$'\n'*}"
+        fi
+      done)
+    if [ -n "$out" ]; then
+      printf '%s\n' "$out"
+      all=$(sessions) || fail "couldn't read Claude Code's sessions from claude agents --json, so prune left the worktrees"
+    fi
+  fi
   # remove, run from the main checkout, takes a subagent's worktree once its work is on the default
   # branch. git worktree prune forgets worktrees whose folders were deleted by hand.
   cd "$main"
@@ -277,13 +350,6 @@ prune() {
       echo "left $path: ${out#worktree.sh: }"
     fi
   done
-  printf '%s\n' "$all" | awk -F '\t' -v main="$main" -v trees="$trees" '
-    function under(path, dir) { return path == dir || index(path, dir "/") == 1 }
-    BEGIN { main = tolower(main); count = split(tolower(trees), tree, "\n") }
-    $3 == "background" && $4 == "done" && under(tolower($1), main) {
-      for (i = 1; i <= count; i++) if (tree[i] != main && under(tolower($1), tree[i])) next
-      print "idle " $2 ": claude stop " $5 " stops it and keeps its conversation"
-    }'
 }
 
 case "${1:-}" in

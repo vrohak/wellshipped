@@ -7,7 +7,7 @@ verifications starts a new session, so no session's context carries the whole ru
 effort, and `agents/` holds the seat types they run as. `worktrees.md` sets where sessions
 change a repo and keep a task's working files, which branch their work lands on and when a task
 is done, and `worktree.sh` adds and removes each task's worktree and clears what finished tasks
-leave.
+leave, background sessions whose window was closed included.
 
 ## Requirements
 
@@ -17,8 +17,10 @@ leave.
   autopilot run also needs a default permission mode that doesn't stop to ask.
 - **Claude Code 2.1.248 or newer**, for the seat types in `agents/`. They give each seat only the
   tools it needs, and keep the prompt cache of `/ship`'s verifier for an hour.
-- **Git Bash on Windows,** which Claude Code's Bash tool runs. The skills run their scripts with
-  that tool: `bash` in PowerShell finds WSL's first.
+- **Git Bash and PowerShell 7 on Windows.** Claude Code's Bash tool runs Git Bash, and the skills
+  run their scripts with that tool: `bash` in PowerShell finds WSL's first. The scripts use
+  PowerShell 7 where Git Bash falls short: to start `spin-up`'s sessions and to see which sessions
+  a window shows.
 - **`worktree.baseRef` set to `head`** in your user settings. `implement` merges writers that work
   in worktrees of their own, which then start from the session's last commit. The default,
   `fresh`, starts them from the remote's default branch, without the session's work.
@@ -35,9 +37,8 @@ leave.
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
   is rerun on Opus.
 - **For `spin-up`, which `/ship` uses between phases and `next-issues` uses to start batches:**
-  PowerShell 7 on Windows, which starts the session. To open a window for it, Windows Terminal on
-  Windows, or tmux on Linux with Claude Code running inside it. Without them, it prints the
-  command that opens the session.
+  Windows Terminal on Windows, or tmux on Linux with Claude Code running inside it, to open a
+  window for the session. Without them, it prints the command that opens the session.
 
 ## Install
 

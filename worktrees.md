@@ -87,14 +87,27 @@ Claude Code offers to remove a worktree it made, working files included, when th
 
 ## Leftovers
 
-`worktree.sh add` runs `worktree.sh prune`, so what finished tasks left in a repo goes
-whenever new work starts there, whether or not the repo has a project board. Prune removes each
-task or subagent worktree that `remove` would take from the main checkout, but never one with a
-running session in it, since its task isn't done; one whose branch never had a commit, which
-looks landed too, such as one whose session hasn't entered it yet or a plan stopped before
-building; or a detached one. A session that stopped, such as at a reboot, no longer holds its
-worktree, so a landed task that waited on the user loses its working files and branch at the
-next new work in its repo; its commit stays on the target. Prune stops no session, since
-stopping one closes the window the user may be reading it in. Instead it lists each idle
-background session in the repo outside its worktrees, with the `claude stop <id>` command that
-stops it and keeps its conversation. Tell the user what it removed and the sessions it listed.
+`worktree.sh add` runs `worktree.sh prune`, so what finished tasks left goes whenever new work
+starts, whether or not the repo has a project board.
+
+Prune first stops each background session on the machine, in any repository, whose state in
+`claude agents` is done and that no window shows. A window that shows a session runs
+`claude attach` for it, as the windows [spin-up](skills/spin-up/SKILL.md) opens do, so a done
+session without one is usually finished and unwatched, such as one whose window the user closed.
+Left running, it would keep using memory for hours or days, since Claude Code's own idle stop is
+slow and skips a session that watches its report page for comments. Prune never stops a session
+that is working, waits on the user or is interactive, and stops none while it can't read a
+`claude` process's command line, such as an elevated window's. Stopping keeps the conversation,
+and `claude attach <id>` reopens it; until then, comments on its report page and Remote Control
+don't reach it. A window counts only for the session its `claude attach` names: one the user
+opened from the agent view, of `claude agents` or with ← in a window, has no `claude attach` of
+its own, so prune can stop it while the user reads it.
+
+Then prune removes each task or subagent worktree that `remove` would take from the main
+checkout, but never one with a running session in it, since its task isn't done; one whose branch
+never had a commit, which looks landed too, such as one whose session hasn't entered it yet or a
+plan stopped before building; or a detached one. A session that was stopped, by prune or
+`claude stop`, no longer holds its worktree. So the same prune removes a landed worktree that a
+session it stopped sat in, and a landed task whose session the user stopped while it waited
+loses its working files and branch; its commit stays on the target. Tell the user what prune
+stopped and removed.
