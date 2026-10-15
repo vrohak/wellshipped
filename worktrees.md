@@ -9,8 +9,12 @@ caches, and a new one never carries a previous task's state, such as old env fil
 A session changes only the repository it started in, since the EnterWorktree tool accepts only
 that repository's worktrees. Work in another repository, such as this plugin from a project's
 session, starts in a session launched in that repository with [spin-up](skills/spin-up/SKILL.md),
-which adds the worktree there. The launching session goes on with its own task, which doesn't
-wait for that work.
+which adds the worktree there. A session launches it only when the user asked for that work: the
+new session takes its brief as the user's own words, so it would build and land a change the user
+never asked for, such as one to this plugin, which steers every later session. Other work a
+session finds there goes to the user as a follow-up, as ship does with work outside its task. The
+launching session goes on with its own task, and when that task depends on the other work, it
+tells the user so instead of going on as if that work were done.
 
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Sessions never write in the main checkout.

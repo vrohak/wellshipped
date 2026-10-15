@@ -1,6 +1,6 @@
 ---
 name: spin-up
-description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task, and for work in another repository than the session's. Pieces of the current task go to subagents instead.
+description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task, including work in another repository than the session's. Pieces of the current task go to subagents instead.
 ---
 
 # Spin up
@@ -22,8 +22,10 @@ whose work the session that started them merges.
 3. **Write the brief** to a new file in your scratchpad directory. The new session starts with
    only the brief and its repository's instructions, so make it self-contained: the task and
    what done looks like, the issue it comes from, the relevant files, and the decisions and
-   constraints this conversation settled. Leave out what those instructions already say. To have
-   the session run a skill, such as `/ship`, start the brief with its command.
+   constraints this conversation settled. For work in [another repository](../../worktrees.md),
+   quote the user's request for it, so the new session sees their go-ahead. Leave out what those
+   instructions already say. To have the session run a skill, such as `/ship`, start the brief
+   with its command.
 4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
    adds the session's worktree in the repository it runs in and tells the session to enter it.
