@@ -16,9 +16,10 @@ whose work the session that started them merges.
 The new session works its brief as its task. The launch ends its first prompt with a line saying
 another Claude session wrote the brief, so auto mode rules can tell the brief from the user's own
 words. A brief isn't the user's consent to push, open a PR or deploy: the user confirms landings,
-pushes and PRs on the new session's permission prompts, as [pr](../pr/SKILL.md#go-ahead) says. The
-prompt also has the session notify the user whenever it stops to wait on them, a permission
-prompt included, so the brief needn't.
+pushes and PRs on the new session's permission prompts, as [pr](../pr/SKILL.md#go-ahead) says.
+With `--remote-control`, Claude Code pushes the session's permission prompts and questions to the
+user's phone, as the [README](../../README.md#requirements) requires, so the brief needn't ask
+for notifications.
 
 1. **Name it** after the task in a few lowercase words joined by hyphens, such as
    `fix-invite-expiry`. The name is the session's, its work branch's and its worktree's, so pick

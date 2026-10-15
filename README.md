@@ -54,7 +54,10 @@ leave, background sessions whose window was closed included.
   is rerun on Opus.
 - **For `spin-up`, which `/ship` uses between phases and `next-issues` uses to start batches:**
   Windows Terminal on Windows, or tmux on Linux with Claude Code running inside it, to open a
-  window for the session. Without them, it prints the command that opens the session.
+  window for the session. Without them, it prints the command that opens the session. Turn on
+  **Push when actions required** in `/config` (`inputNeededNotifEnabled` in your user settings),
+  so a session reaches your phone when it stops on a permission prompt or question. It pushes
+  only over Remote Control, which `spin-up` turns on for a session started from one that has it.
 
 ## Install
 

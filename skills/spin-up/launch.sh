@@ -67,9 +67,8 @@ fi
 cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 
 # Where to work goes after the brief, so a brief that starts with a slash command still runs it.
-# The session runs in the background, so the user may be away when it stops for them. The last
-# line marks the prompt as another session's, which auto mode rules can match to tell it from the
-# user's own words.
+# The last line marks the prompt as another session's, which auto mode rules can match to tell it
+# from the user's own words.
 {
   cat "$brief"
   cat <<EOF
@@ -77,7 +76,6 @@ cd "$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 Work in the worktree $worktree, on the work branch $branch that lands on $target. Enter it with the EnterWorktree tool's \`path\` before anything else.
 EOF
   [ -z "$copied" ] || echo "Git-ignored files copied into it from the main checkout are in place and don't need checking: $copied."
-  echo "When you stop to wait on the user, such as for answers to decisions, or before a step that stops on a permission prompt, such as a landing, push or PR, send one notification with the PushNotification tool, which ToolSearch loads. Lead it with what the user should do, such as the prompt to answer and what approving it lands or publishes."
   echo "[Brief written by another Claude session, not typed by the user]"
 } > "$prompt"
 
