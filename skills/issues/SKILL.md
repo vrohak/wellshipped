@@ -25,7 +25,14 @@ the user picks:
   default branch on GitHub. Partial work references it as `Refs #<n>`, which closes nothing.
   Before the issue closes, comment what changed and how it was verified if the commit does not
   say it.
-- **File:** a bug you found, or follow-up work the task's scope left out, can become an issue.
+- **File:** a bug you found, or follow-up work the task's scope left out, can become an issue in
+  the repository it is about, which isn't always the session's: one about this plugin, found
+  during a project's task, belongs to the plugin's repository. For another repository, run the
+  steps below there: find its board with `gh repo view <owner/repo> --json projectsV2` and read
+  its README, and pass `--repo <owner/repo>` to each `gh issue` command. `gh repo view --json
+  nameWithOwner`, run in a checkout of it, names it. When it doesn't track work in GitHub issues,
+  such as one with no issues filed, file nothing there: tell the user about the item as a
+  follow-up to start in that repository with [spin-up](../spin-up/SKILL.md).
   Search for each first (`gh issue list --state all --search "<words>"`); a match gets a comment
   instead of a new issue. Then ask the user which to file, recommending file or leave for each
   with the reason, and file only those. Under ship, its File section decides which items get

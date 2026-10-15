@@ -2,7 +2,8 @@
 
 These are the commands for the board steps in [SKILL.md](SKILL.md), which says when each may
 run. They need the token's `project` scope; if they fail on scope, ask the user to run
-`gh auth refresh -s project`.
+`gh auth refresh -s project`. For an issue in another repository, name it: `gh repo view
+<owner/repo>` and `gh issue view <n> --repo <owner/repo>`.
 
 List a column's open issues in board order, with their milestone, priority and number of
 sub-issues. `gh project item-list` leaves out priority when it is an issue field:

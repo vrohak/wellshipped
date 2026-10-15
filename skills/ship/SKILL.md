@@ -179,9 +179,11 @@ in files the diff doesn't touch, and removing a user-facing feature is the user'
 
 ## File
 
-In a repo that tracks work in GitHub issues, ship can file the plan's Follow-ups and Left to fix
-findings; elsewhere the report lists them, and nothing is asked or filed. A run that stops before
-Implement files nothing. Out of scope work and Not worth fixing findings are never offered, but
+Ship can file the plan's Follow-ups and Left to fix findings, each in the repository it is about,
+as File in [issues](../issues/SKILL.md) describes, where that repository tracks work in GitHub
+issues. The report lists the rest, and nothing is asked or filed for them; one about another
+repository is a follow-up for the user to start there. A run that stops before Implement files
+nothing. Out of scope work and Not worth fixing findings are never offered, but
 ship files one the user names, for example "file the one about the cleanup cron", and adds the
 issue's link to its line.
 

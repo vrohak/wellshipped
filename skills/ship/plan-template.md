@@ -5,10 +5,11 @@ The plan file is `.claude/work/plan.md` in the task's worktree, with the task's 
 and keeps it current as the run goes on, from one session to the next. Leave a section empty
 rather than deleting it.
 
-Follow-ups and Left to fix hold the items ship can file as issues. In a repo that tracks work in
-GitHub issues, each item has an id (F1, F2... across both sections) that it keeps, so a new item
-takes the next number; a recommendation, file or leave, with the reason; and once decided, its
-outcome: the issue's link, or `left`.
+Follow-ups and Left to fix hold the items ship can file as issues, each in the repository it is
+about, which an item about another repository than the task's names. Each item whose repository
+tracks work in GitHub issues has an id (F1, F2... across both sections) that it keeps, so a new
+item takes the next number; a recommendation, file or leave, with the reason; and once decided,
+its outcome: the issue's link, or `left`.
 
 ```markdown
 # <Task title>
