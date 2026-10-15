@@ -34,12 +34,15 @@ notify the user whenever it stops to wait on them, so the brief needn't.
    start the brief with its command.
 4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
-   adds the session's worktree in the repository it runs in and tells the session to enter it.
+   adds the session's worktree in the repository it runs in, which also clears what finished
+   tasks left there as [worktrees.md](../../worktrees.md#leftovers) describes, and tells the
+   session to enter it.
    Pass `--remote-control` when Remote Control is on in this session, or the user asks for it, so
    the user can reach the new session the same way. It is on when Claude Code has given this
    session a claude.ai/code session link, such as a `Claude-Session` line in its commit
    attribution.
-5. **Tell the user** the name, the id the script printed, the target and the worktree.
+5. **Tell the user** the name, the id the script printed, the target and the worktree, and what
+   the prune removed and listed.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped
    after an hour unattended or a reboot. With Remote Control, it is also in the claude.ai/code
    session list and the Claude app under its name. `claude agents` lists the sessions, and

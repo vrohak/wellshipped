@@ -15,6 +15,10 @@ no Ready column to pick from, so say so and stop.
 
 ## Gather
 
+First clear what finished tasks left with `bash worktree.sh prune`, run with the Bash tool from
+anywhere in the repo with the path of [worktree.sh](../../worktree.sh), as
+[worktrees.md](../../worktrees.md#leftovers) describes. Then gather:
+
 - **Ready issues,** listed with their milestone, priority and sub-issues as
   [BOARD.md](../issues/BOARD.md) shows. Read each one with
   `gh issue view <n> --json title,body,comments`: its evidence names the code it concerns.
@@ -22,15 +26,10 @@ no Ready column to pick from, so say so and stop.
   open milestone with the lowest version (`gh api 'repos/{owner}/{repo}/milestones' --jq
   '.[].title'`).
 - **Running work:** the issues In progress (the same listing with that column), open pull
-  requests, and the worktrees `bash worktree.sh list` prints, run with the Bash tool from
-  anywhere in the repo with the path of [worktree.sh](../../worktree.sh). A worktree's plan file,
+  requests, and the worktrees `bash worktree.sh list` prints. A worktree's plan file,
   `.claude/work/plan.md`, names its issues, the code it stays out of and its Phase; its
   uncommitted changes and `git diff --stat <target>...<branch>`, with the target `list` prints,
   show the code it touches.
-- **Leftovers,** which don't hold back a batch: each landed worktree with no session in it and
-  no uncommitted changes whose plan's Phase is `shipped` or that has no plan, and each
-  background session `claude agents --json` lists as `done` that isn't in a worktree, such as a
-  run's last session after it removed its worktree.
 
 ## Leave out
 
@@ -71,8 +70,8 @@ main issue.
 
 ## Offer
 
-1. The running work the batches stay out of, and the leftovers, each worktree with what its
-   working files hold.
+1. The running work the batches stay out of, each worktree with what its working files hold, and
+   what prune removed and listed.
 2. Flags, if any.
 3. The recommended set. For each batch:
    - its name in a few lowercase words joined by hyphens, which becomes its session's and
@@ -87,10 +86,9 @@ main issue.
 5. Left out: each issue the Leave out rules removed or that waits on a conflict, one line each,
    then the other Ready issues not offered on one line.
 
-Then ask which set to start, and with leftovers, which to remove. The user may pick a set as it
-is or change it. Remove the leftover worktrees the user picked as
-[worktrees.md](../../worktrees.md#removing-a-worktree) describes, which deletes their working
-files, and stop the picked sessions with `claude stop <id>`, which keeps their conversations.
+Then ask which set to start, and when prune listed idle sessions, which to stop. The user may
+pick a set as it is or change it. Stop the picked sessions with `claude stop <id>`, which keeps
+their conversations.
 
 ## Start
 

@@ -52,7 +52,7 @@ if [ -n "$here" ]; then
 else
   # add names the git-ignored files it copied, such as env files, on stderr. The session gets them
   # in its prompt, since it would otherwise check for them, which a rule denying reads of env files
-  # refuses. The rest of stderr, such as add's errors, still shows here.
+  # refuses. The rest of stderr, such as add's errors and what its prune did, still shows here.
   if ! worktree=$(bash "$worktree_sh" add "$name" "$target" 2>"$add_log"); then
     cat "$add_log" >&2
     exit 1

@@ -2,9 +2,10 @@
 
 Sessions change a repo only in a task's worktree: a linked worktree of its own for each task,
 under `.claude/worktrees/` of the main checkout and named after the task's work branch. A task
-adds its worktree before its first change and removes it when it is done. Worktrees aren't
-reused: installing dependencies in a new one takes well under a minute from the package managers'
-caches, and a new one never carries a previous task's state, such as old env files.
+adds its worktree before its first change and removes it when it is
+[done](#when-a-task-is-done). Worktrees aren't reused: installing dependencies in a new one takes
+well under a minute from the package managers' caches, and a new one never carries a previous
+task's state, such as old env files.
 
 A session changes only the repository it started in, since the EnterWorktree tool accepts only
 that repository's worktrees. Work in another repository, such as this plugin from a project's
@@ -40,10 +41,11 @@ it, carries on there, and one given a task's worktree enters it with the EnterWo
 
 1. Name the work branch after the task, in a few lowercase words joined by hyphens.
 2. Run `bash worktree.sh add <work branch> <target>` with the Bash tool from anywhere in the repo,
-   with the path of the `worktree.sh` beside this file. It creates the work branch from the
-   target in a new worktree, copies the git-ignored files `.worktreeinclude` names, such as env
-   files, and prints the worktree's path. It names each file it copied, so sessions working there
-   don't need to look for those files.
+   with the path of the `worktree.sh` beside this file. It creates the work branch from the target
+   in a new worktree, copies the git-ignored files `.worktreeinclude` names, such as env files,
+   and prints the worktree's path. It names each file it copied, so sessions working there don't
+   need to look for those files. Then it clears what finished tasks left, as
+   [Leftovers](#leftovers) describes.
 3. Move into it with the EnterWorktree tool's `path`.
 
 Then install dependencies with the project's install commands before running anything.
@@ -55,16 +57,25 @@ at the root of its worktree. A worktree holds one task, so everything there is t
 `worktree.sh` keeps the folder out of git, and it goes with the worktree. Files the user asks to
 keep go where the user says.
 
+## When a task is done
+
+A task is done once its work has landed and nothing waits on it. Work has landed when merging it
+into the task's target, or into the remote branch the target tracks, would change nothing, so a
+squash-merged pull request counts. Something waits on it while the landed change still needs the
+user's go-ahead to push it, the CI that push runs, or an answer that would change it. Work that
+comes up while it waits goes on the same branch and lands again. Offering optional follow-ups,
+such as "want me to…?", isn't waiting. A task without commits is done only when the user says so.
+
+Once its task is done, a session removes the task's worktree rather than keeping it in case
+something comes up: later work, such as a fix the user asks for after the report, is a new task
+in a new worktree. So a session stays in its task's worktree only while the task isn't done.
+
 ## Removing a worktree
 
-A task keeps its worktree and its work branch until it is done, which for a task without commits
-is when the user says so. Work that comes up before then, such as a fix the user asks for after
-the landing, goes on the same branch and lands again. Then leave the worktree with the
-ExitWorktree tool's `keep` action and run `bash worktree.sh remove <path>` with the Bash tool: it
-deletes the worktree with everything in it, and its branch. It refuses while a Claude Code session
-is in the worktree, or while it has uncommitted changes or work that hasn't landed on the task's
-target. Work has landed when merging it there, or into the remote branch the target tracks, would
-change nothing, so a squash-merged pull request counts.
+Leave the worktree with the ExitWorktree tool's `keep` action and run `bash worktree.sh remove
+<path>` with the Bash tool: it deletes the worktree with everything in it, and its branch. It
+refuses while a Claude Code session is in the worktree, while it has uncommitted changes or work
+that hasn't landed on the task's target, or while other work lands on its branch.
 
 Remove a subagent's worktree the same way once its work is merged, running the script from the
 worktree it was merged into: a subagent's worktree has no target, so its work must have landed on
@@ -72,5 +83,18 @@ that worktree's branch. To remove a worktree whose work was dropped, such as a t
 dropped or a subagent's work that wasn't merged as it is, detach it and delete its branch with
 `git branch -D` first.
 
-A session's next task adds a worktree again. Claude Code offers to remove a worktree it made,
-working files included, when the session ends.
+Claude Code offers to remove a worktree it made, working files included, when the session ends.
+
+## Leftovers
+
+`worktree.sh add` runs `worktree.sh prune`, so what finished tasks left in a repo goes
+whenever new work starts there, whether or not the repo has a project board. Prune removes each
+task or subagent worktree that `remove` would take from the main checkout, but never one with a
+running session in it, since its task isn't done; one whose branch never had a commit, which
+looks landed too, such as one whose session hasn't entered it yet or a plan stopped before
+building; or a detached one. A session that stopped, such as at a reboot, no longer holds its
+worktree, so a landed task that waited on the user loses its working files and branch at the
+next new work in its repo; its commit stays on the target. Prune stops no session, since
+stopping one closes the window the user may be reading it in. Instead it lists each idle
+background session in the repo outside its worktrees, with the `claude stop <id>` command that
+stops it and keeps its conversation. Tell the user what it removed and the sessions it listed.

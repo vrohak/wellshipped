@@ -5,8 +5,9 @@ most other skills are steps it runs. The rest stand alone. Each of `/ship`'s rev
 verifications starts a new session, so no session's context carries the whole run.
 `models/roles.md` sets which model runs each review, exploration and build seat, and at what
 effort, and `agents/` holds the seat types they run as. `worktrees.md` sets where sessions
-change a repo and keep a task's working files, and which branch their work lands on, and
-`worktree.sh` adds and removes each task's worktree.
+change a repo and keep a task's working files, which branch their work lands on and when a task
+is done, and `worktree.sh` adds and removes each task's worktree and clears what finished tasks
+leave.
 
 ## Requirements
 

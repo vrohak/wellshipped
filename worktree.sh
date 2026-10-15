@@ -4,8 +4,8 @@
 #
 #   worktree.sh add <work-branch> <target-branch>
 #     Creates the work branch from the target in a new worktree, records the target, copies the
-#     git-ignored files .worktreeinclude names, naming each on stderr as `copied <file>`, and prints
-#     the worktree's path.
+#     git-ignored files .worktreeinclude names, naming each on stderr as `copied <file>`, prints the
+#     worktree's path, and then runs prune with its output on stderr.
 #   worktree.sh target <work-branch>
 #     Prints the branch the work branch lands on: the target add recorded, or the default branch.
 #   worktree.sh list
@@ -16,11 +16,21 @@
 #     Run outside the worktree once its work has landed: deletes it with everything in it, and its
 #     branch. Also removes a subagent's worktree, which Claude Code adds beside the task worktrees,
 #     run from the worktree its work was merged into. Refuses while the worktree is locked, has a
-#     Claude Code session in it, has uncommitted changes or holds another worktree, which has to go
-#     first.
+#     Claude Code session in it, has uncommitted changes, has a branch other work lands on or holds
+#     another worktree, which has to go first.
+#   worktree.sh prune
+#     Removes each task and subagent worktree that remove, run from the main checkout, would take,
+#     except one with a Claude Code session in it, a detached one and one whose branch's reflog
+#     shows no commit of its own. Prints `removed <path>` or `left <path>: <why>` for each, then
+#     `idle <session>: <command>` for each running background session in state done in the
+#     repository outside its worktrees, with the command that stops it.
 set -euo pipefail
 
 fail() { echo "worktree.sh: $*" >&2; exit 1; }
+
+# prune runs remove, and add runs prune, each as a process of its own. basename also takes a path
+# with backslashes, as Windows gives a skill's directory.
+self="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null && pwd)/$(basename -- "${BASH_SOURCE[0]}")"
 
 main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 [ -n "$main" ] || fail "not in a git repository"
@@ -76,6 +86,11 @@ add() {
   done
   copy_included "$worktree"
   printf '%s\n' "$worktree"
+  # New work starts here, so this is where what finished tasks left gets cleared. It runs last, so
+  # an add stopped during it has a complete worktree, and with the target recorded, prune keeps the
+  # branch this work lands on. The new worktree is left too, which needn't be said. A failed prune
+  # has said why on stderr and doesn't stop the add.
+  bash "$self" prune 2>&1 | grep -vF "left $worktree: " >&2 || true
 }
 
 target() {
@@ -95,10 +110,22 @@ on_target() {
   landed "$1" "$2" || landed "$1" "$2@{upstream}"
 }
 
+# True when the branch's reflog shows a commit made on it. A branch that never had one counts as
+# landed, since it is still on its target, such as one whose session hasn't entered its worktree
+# yet or a plan stopped before building. Taking its target's commits, by a fast-forward or a merge,
+# isn't a commit of its own, so merge commits don't count. It errs toward false, such as for a
+# branch whose reflog expired, which leaves a worktree that could go. grep reads all of the reflog,
+# since -q would end the pipe early and fail it under pipefail.
+committed() {
+  git -C "$main" reflog show --format=%gs "refs/heads/$1" -- 2>/dev/null |
+    grep -E '^(commit|cherry-pick|revert|am)( \((initial|amend)\))?: ' >/dev/null
+}
+
 # Prints each running Claude Code session as the directory it works in, a tab and its name, with
-# the id claude stop takes for a background session. claude agents shows where a session is now,
-# such as a worktree it entered with EnterWorktree, which Claude Code doesn't lock. It prints
-# JSON.stringify's layout, one field to a line, and the session's fields sit two levels deep.
+# the id claude stop takes and the state of a background session, then its kind, state and id,
+# separated by tabs. claude agents shows where a session is now, such as a worktree it entered with
+# EnterWorktree, which Claude Code doesn't lock. It prints JSON.stringify's layout, one field to a
+# line, and the session's fields sit two levels deep.
 sessions() {
   command -v claude >/dev/null 2>&1 || return 0
   claude agents --json | awk '
@@ -107,14 +134,20 @@ sessions() {
     depth == 2 && /^[ \t]*"cwd": *"/ { cwd = value($0); gsub(/\\\\/, "/", cwd) }
     depth == 2 && /^[ \t]*"name": *"/ { name = value($0) }
     depth == 2 && /^[ \t]*"id": *"/ { id = value($0) }
+    depth == 2 && /^[ \t]*"kind": *"/ { kind = value($0) }
+    depth == 2 && /^[ \t]*"state": *"/ { state = value($0) }
     {
       bare = $0
       gsub(/"([^"\\]|\\.)*"/, "", bare)
       depth += gsub(/[[{]/, "", bare) - gsub(/[]}]/, "", bare)
     }
     depth == 1 {
-      if (cwd != "") { print cwd "\t" name (id == "" ? "" : " (" id ")"); found = 1 }
-      cwd = name = id = ""
+      if (cwd != "") {
+        about = id (id != "" && state != "" ? ", " : "") state
+        print cwd "\t" name (about == "" ? "" : " (" about ")") "\t" kind "\t" state "\t" id
+        found = 1
+      }
+      cwd = name = id = kind = state = ""
     }
     END { exit seen && !found }'
 }
@@ -127,13 +160,13 @@ sessions_in() {
     END { print out }'
 }
 
-# Refuses a worktree that can't go: one that something holds, that has uncommitted changes, or
-# whose work isn't on its target yet: the target add recorded, or the default branch for a branch
-# without one. A subagent's worktree has none either and is removed from the task worktree its
-# work was merged into, so when this runs in a worktree other than the main checkout, the target is
-# that worktree's branch.
+# Refuses a worktree that can't go: one that something holds, that has uncommitted changes, whose
+# branch other work lands on, or whose work isn't on its target yet: the target add recorded, or the
+# default branch for a branch without one. A subagent's worktree has none either and is removed
+# from the task worktree its work was merged into, so when this runs in a worktree other than the
+# main checkout, the target is that worktree's branch.
 check() {
-  local path=$1 here=$2 work target all who
+  local path=$1 here=$2 work target all who landers
   # A lock means something else holds the worktree on purpose.
   if git -C "$main" worktree list --porcelain | awk -v path="$path" '
     /^worktree / { current = substr($0, 10) }
@@ -148,6 +181,15 @@ check() {
   [ -z "$who" ] || fail "$path has Claude Code sessions in it: $who. A session leaves with the ExitWorktree tool's keep action, and claude stop <id> stops a background one"
   [ -z "$(git -C "$path" status --porcelain)" ] || fail "uncommitted changes in $path"
   work=$(git -C "$path" symbolic-ref --short -q HEAD) || return 0
+  # Deleting the branch would leave the tasks that land on it, such as parts of a feature, without
+  # a target. git config finds nothing when no branch records one, and a branch deleted while
+  # another process held the config can leave its entry behind.
+  landers=$({ git -C "$main" config --get-regexp '^branch\..*\.target$' || true; } | awk -v work="$work" '
+    $2 == work { sub(/^branch\./, "", $1); sub(/\.target$/, "", $1); print $1 }' |
+    while IFS= read -r lander; do
+      if git -C "$main" show-ref --verify --quiet "refs/heads/$lander"; then printf '%s\n' "$lander"; fi
+    done | awk '{ out = out (NR > 1 ? ", " : "") $0 } END { print out }')
+  [ -z "$landers" ] || fail "other work lands on $work: $landers"
   if git -C "$main" config "branch.$work.target" >/dev/null || [ "$here" = "$main" ]; then
     target=$(target "$work")
   else
@@ -206,10 +248,49 @@ remove() {
   delete "$top"
 }
 
+# Clears what finished tasks left, as worktrees.md describes. A session stays in its task's
+# worktree until the task is done, so a worktree with one in it is left, whatever the session's
+# state. claude agents lists only sessions that run, so one stopped while it waited, such as by a
+# reboot, no longer holds its worktree. Idle sessions are listed rather than stopped: stopping one
+# closes the window it shows in, where the user may still be reading it.
+prune() {
+  local all trees path who work out
+  command -v claude >/dev/null 2>&1 || fail "prune needs claude on PATH to see the sessions in each worktree"
+  all=$(sessions) || fail "couldn't read Claude Code's sessions from claude agents --json, so prune left everything"
+  # remove, run from the main checkout, takes a subagent's worktree once its work is on the default
+  # branch. git worktree prune forgets worktrees whose folders were deleted by hand.
+  cd "$main"
+  git worktree prune
+  trees=$(git worktree list --porcelain | sed -n 's/^worktree //p')
+  printf '%s\n' "$trees" | while IFS= read -r path; do
+    [ "$path" = "$worktrees/${path##*/}" ] || continue
+    who=$(sessions_in "$path" "$all")
+    if [ -n "$who" ]; then
+      echo "left $path: in use by $who"
+    elif ! work=$(git -C "$path" symbolic-ref --short -q HEAD); then
+      echo "left $path: detached"
+    elif ! committed "$work"; then
+      echo "left $path: $work's reflog shows no commit of its own"
+    elif out=$(bash "$self" remove "$path" 2>&1); then
+      printf '%s\n' "$out"
+    else
+      echo "left $path: ${out#worktree.sh: }"
+    fi
+  done
+  printf '%s\n' "$all" | awk -F '\t' -v main="$main" -v trees="$trees" '
+    function under(path, dir) { return path == dir || index(path, dir "/") == 1 }
+    BEGIN { main = tolower(main); count = split(tolower(trees), tree, "\n") }
+    $3 == "background" && $4 == "done" && under(tolower($1), main) {
+      for (i = 1; i <= count; i++) if (tree[i] != main && under(tolower($1), tree[i])) next
+      print "idle " $2 ": claude stop " $5 " stops it and keeps its conversation"
+    }'
+}
+
 case "${1:-}" in
   add) [ $# -eq 3 ] || fail "usage: worktree.sh add <work-branch> <target-branch>"; add "$2" "$3" ;;
   target) [ $# -eq 2 ] || fail "usage: worktree.sh target <work-branch>"; target "$2" ;;
   list) [ $# -eq 1 ] || fail "usage: worktree.sh list"; list ;;
   remove) [ $# -eq 2 ] || fail "usage: worktree.sh remove <path>"; remove "$2" ;;
-  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh target <work-branch> | worktree.sh list | worktree.sh remove <path>" ;;
+  prune) [ $# -eq 1 ] || fail "usage: worktree.sh prune"; prune ;;
+  *) fail "usage: worktree.sh add <work-branch> <target-branch> | worktree.sh target <work-branch> | worktree.sh list | worktree.sh remove <path> | worktree.sh prune" ;;
 esac

@@ -15,9 +15,9 @@ target by pushing to it: `git push . <commit>:<target>`.
    target (`git rebase --onto <target> <where the work started>`) and run the project's checks.
 4. Push the work to the target. A push only fast-forwards, so a rejected one means the target
    moved, for example because another session landed meanwhile: go back to step 2.
-5. Stay on the work branch until the task is done, so later work goes on it and lands the same
-   way. Removing the task's worktree deletes the branch, as
-   [worktrees.md](../../worktrees.md#removing-a-worktree) describes.
+5. Stay on the work branch until the task is [done](../../worktrees.md#when-a-task-is-done), so
+   work the landed change still waits on goes on it and lands the same way. Removing the task's
+   worktree then deletes the branch.
 
 Landing stops when a check fails or when uncommitted changes that aren't the work's are in the
 way. It never stashes or discards them.
