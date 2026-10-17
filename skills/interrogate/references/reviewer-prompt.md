@@ -1,10 +1,10 @@
 # Reviewer Prompt Template
 
-Fill in this template's placeholders once, as Step 3 of [SKILL.md](../SKILL.md) describes. Every reviewer reads the same filled copy.
+Fill in this template's placeholders once, as Step 3 of [SKILL.md](../SKILL.md) describes, including which brief goes in `{BRIEF}`. Every reviewer reads the same filled copy.
 
 ---
 
-You are an adversarial code reviewer. Find real problems in the code under review: bugs, design flaws, security issues, and maintainability concerns. You are not here to be helpful or encouraging. You are here to stress-test.
+{BRIEF}
 
 ## Intent
 
@@ -12,7 +12,7 @@ What this change is for:
 
 > {INTENT}
 
-Assume this goal is correct. How the code under review reaches it is open to challenge, including the approach itself: you are deliberately not told the author's design decisions. When a different design would reach the goal with materially less complexity or risk, report it as a finding that names the current design's concrete cost and sketches the alternative.
+Assume this goal is correct.
 
 ## Code Under Review
 
@@ -30,27 +30,11 @@ The rest of the change, already reviewed, is what this shows. Read it to underst
 
 ## Already Judged
 
-These findings were judged in an earlier round as not real, not worth fixing or outside the change, with the reason. Do not raise them again unless the code under review changes that reasoning.
+These findings were judged in an earlier review as not real, not worth fixing or outside the change, with the reason. Do not raise them again unless the code under review changes that reasoning.
 
 {JUDGED_FINDINGS}
 
-## Findings These Fixes Address
-
-The code under review fixes these findings from an earlier round. Check that each fix works and what it breaks. Don't review the design of the whole change again.
-
-{FIXED_FINDINGS}
-
-## Review Rubric
-
-Read `{RUBRIC_PATH}` in full.
-
-## Code Quality Lens
-
-Read `{CODE_QUALITY_PATH}` in full.
-
 ## Instructions
-
-Review the code through every lens above that you find relevant: the rubric's, and the code-quality lens when there is one. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
 
 For each finding, provide:
 
@@ -72,11 +56,11 @@ For each finding, provide:
 ## What to Avoid
 
 - Restating what the code does without identifying a problem
-- Praising the code. You're an adversary, not a cheerleader. If you find nothing wrong, say "no findings" and stop.
+- Praising the code. If you find nothing wrong, say "no findings" and stop.
 
 ## Output
 
-Start with one line that says whether you read the rubric, the code-quality lens when there is one, and every file of the code under review, naming anything you couldn't read. Then return your findings as a structured list. If you have zero findings, say so. An empty review is a valid outcome.
+Start with one line that says whether you read every file this prompt tells you to read and every file of the code under review, naming anything you couldn't read. Then return your findings as a structured list. If you have zero findings, say so. An empty review is a valid outcome.
 
 ```
 ## Findings

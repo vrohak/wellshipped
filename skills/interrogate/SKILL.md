@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Interrogate
 
-Spawn one reviewer per configured model to adversarially review code changes. Each model gets the same prompt and rubric. The adversarial signal comes from model diversity, not assigned personas.
+Spawn one reviewer per configured model to adversarially review code changes. Each reviewer gets the same prompt. The adversarial signal comes from model diversity, not assigned personas.
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
@@ -34,18 +34,15 @@ Write one clear paragraph, plus the acceptance criteria when there are some. If 
 
 ## Step 3, Spawn Reviewers
 
-Launch all reviewers in a single message. Read [roles.md](../../models/roles.md) and start one read-only seat per `interrogate reviewers` entry, labeled Reviewer A, B, and so on.
+Launch all reviewers in a single message. Read [roles.md](../../models/roles.md) and start one read-only seat per entry of the caller's role, or of `interrogate reviewers` when it names none, labeled Reviewer A, B, and so on.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
-1. The stated intent
-2. The repo path and the scope from Step 1
-3. The absolute path of `references/rubric.md`
-4. The absolute path of `references/code-quality-review.md`, except in a fix round
-5. When the caller provides them: the already-reviewed context, as a command like the scope; findings judged in earlier rounds; and in a fix round, the findings the code fixes. Otherwise drop those sections
+1. The brief: the caller's when it passes one, otherwise the text of `references/full-review-brief.md`, with the absolute paths of `references/rubric.md` and `references/code-quality-review.md` filled in
+2. The stated intent
+3. The repo path and the scope from Step 1
+4. When the caller provides them: the already-reviewed context, as a command like the scope, and findings judged in earlier reviews. Otherwise drop those sections
 
 Every reviewer gets the filled template as one shared prompt file, as `roles.md` describes.
-
-A fix round reviews code that only fixes findings from an earlier round. Its reviewers check that each fix works and what it breaks, not the design of the whole change again, so they get no code-quality lens.
 
 When the caller names an output directory, each reviewer's findings go to `<dir>/<label>.md`: a GPT seat's through the output file of `codex-run.sh`, and an Opus seat's by writing that file itself and replying with only its path.
 

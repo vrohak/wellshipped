@@ -20,7 +20,9 @@ project's instructions and docs before rating anything.
 - Verify it against the current code, not the reviewer's line numbers or claims. It may already
   be fixed, point at code that no longer exists or simply be wrong. When a quick test or probe
   settles a doubt, run it.
-- Trace hypotheticals: "what if this is null?" is a finding only if a caller can pass null.
+- Trace hypotheticals: "what if this is null?" is a finding only if a caller can pass null, and
+  "a later change would break this" only if that change is likely, not just one someone might
+  make.
 - Merge findings that describe the same problem, including across reviewers, and note which
   reviewers raised it. Reviewers raising it independently, or a concrete execution path, is
   strong signal.
@@ -31,6 +33,8 @@ project's instructions and docs before rating anything.
 - A finding that proposes a different approach may contradict a decision the task or plan
   records. When the decision's recorded reason answers it, dismiss it. When it doesn't, the call
   is the user's: put it under Consider.
+- A fix that would widen what the task or plan promises, such as a stricter limit or a broader
+  guarantee, is the user's call too: put the widening under Consider.
 
 Common false positives:
 
@@ -47,16 +51,18 @@ With many findings, verify them in parallel with subagents, one per finding or g
 
 ## Sort into buckets
 
-- **Act on**: worth fixing in this change. Users lose data, privacy or security breaks, a core
-  flow fails, a feature misbehaves noticeably, or the code becomes materially harder to change
-  safely; and the fix is worth its cost.
+- **Act on**: worth fixing in this change. It does harm (users lose data, privacy or security
+  breaks, a core flow fails or a feature misbehaves noticeably) or it makes the code materially
+  harder to change safely, and the fix is worth its cost.
 - **Consider**: the call is the user's, such as a product, security, privacy or scope trade-off.
   Decide everything else as Act on or Not worth fixing.
 - **Not worth fixing**: real, but rare, cosmetic or minor, or the fix costs more than it buys.
-- **Out of scope**: real, but outside the change.
+- **Out of scope**: real, but outside the change. A problem that predates the change is outside
+  it, unless the change makes it worse or the task sets out to fix it.
 - **Dismissed**: not real, already fixed, a preference, or the reviewer missed context.
 
-More than five Act on findings usually means you aren't filtering hard enough.
+More than five problems under Act on, however you group them, usually means you aren't filtering
+hard enough.
 
 ## Report
 
@@ -81,8 +87,7 @@ fail, and the profile editor behaves the same.
 ```
 
 **Out of scope**: each with what goes wrong and a recommendation, file it as an issue or leave
-it, with the reason. One worth fixing in this change anyway is a scope trade-off: put it under
-Consider.
+it, with the reason.
 
 Omit Dismissed findings, including counts and summaries. If no findings remain, say "No findings
 to report."

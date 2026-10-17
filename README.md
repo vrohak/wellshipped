@@ -1,8 +1,8 @@
 # vrohak-skills
 
 My Claude Code skills as a plugin. `/ship` plans, builds, reviews, verifies and lands a change, and
-most other skills are steps it runs. The rest stand alone. Each of `/ship`'s review rounds and
-verifications starts a new session, so no session's context carries the whole run.
+most other skills are steps it runs. The rest stand alone. Each of `/ship`'s reviews, fix checks
+and verifications starts a new session, so no session's context carries the whole run.
 `models/roles.md` sets which model runs each review, exploration and build seat, and at what
 effort, and `agents/` holds the seat types they run as. `worktrees.md` sets where sessions
 change a repo and keep a task's working files, which branch their work lands on and when a task

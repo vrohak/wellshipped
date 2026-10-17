@@ -14,12 +14,12 @@ its outcome: the issue's link, or `left`.
 ```markdown
 # <Task title>
 
-Phase: <where the run goes on: plan | build | review <round> (cap <round>)[, fixing <triage file>] | verify <count> | report | shipped>
+Phase: <where the run goes on: plan | build | review <n> | fix check <n> | verify <n> | report | shipped>
 Mode: interactive | auto
 Delivery: page | pr
 Report: <link to the page or PR the report went to, or chat>
 Base: <commit the work branch was last fast-forwarded to>
-Last reviewed: <last commit the review loop covered>
+Last reviewed: <last commit a full review or fix check covered>
 Verified: <times verification ran> at <last commit it covered>
 
 ## Goal
