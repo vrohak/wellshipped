@@ -229,8 +229,9 @@ for:
 - **Docs, specs and comments** that describe the old behavior or restate the new code.
 - **Features** the plan's decisions made redundant.
 
-One seat covers all four however far the change reaches: a seat per area reads the whole change
-once for each area, and the reviewers find much of the same. Its prompt carries the plan file
+One seat covers all four however far the change reaches, even when interrogate splits the review
+into areas: a seat for each of the four would read the whole change four times, and the reviewers
+find much of the same. Its prompt carries the plan file
 path, the diff from Base as a command and its output file, `sweep.md` in the review's directory.
 Each finding needs `file:line` and evidence, such as a search that finds no remaining references.
 Triage judges them with the reviewers' findings: sweep findings are within the task's scope even

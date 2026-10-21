@@ -1,6 +1,6 @@
 # Reviewer Prompt Template
 
-Fill in this template's placeholders once, as Step 3 of [SKILL.md](../SKILL.md) describes, including which brief goes in `{BRIEF}`. Every reviewer reads the same filled copy.
+Fill in this template's placeholders as Step 3 of [SKILL.md](../SKILL.md) describes, including which brief goes in `{BRIEF}` and which reviewers share a filled copy.
 
 ---
 
@@ -24,7 +24,7 @@ Read all of it before you start, then read the code around it as you need. Tool 
 
 ## Context, Not Under Review
 
-The rest of the change, already reviewed, is what this shows. Read it to understand the code under review. Raise a finding in it only when the code under review breaks it.
+The rest of the change, which other reviews cover, is what this shows. Read it to understand the code under review. Raise a finding in it only when the code under review breaks it.
 
 {CONTEXT}
 
