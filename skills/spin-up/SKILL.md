@@ -35,7 +35,9 @@ for notifications.
    quote the user's request for it, so the new session sees the user asked for that work. Leave
    out what those instructions already say. To have the session run a skill, such as `/ship`,
    start the brief with its command.
-4. **Launch** it with the Bash tool from anywhere in the repository the task changes:
+4. **Check for conflicts** when other tasks start with this one or already run in the
+   repository, as [Conflicts](#conflicts) describes.
+5. **Launch** it with the Bash tool from anywhere in the repository the task changes:
    `bash <this skill's directory>/launch.sh [--remote-control] <name> <target> <brief-file>`. It
    adds the session's worktree in the repository it runs in, which also clears what finished
    tasks left, as [worktrees.md](../../worktrees.md#leftovers) describes, and tells the session to
@@ -44,7 +46,7 @@ for notifications.
    the user can reach the new session the same way. It is on when Claude Code has given this
    session a claude.ai/code session link, such as a `Claude-Session` line in its commit
    attribution.
-5. **Tell the user** the name, the id the script printed, the target and the worktree, and what
+6. **Tell the user** the name, the id the script printed, the target and the worktree, and what
    the prune stopped and removed.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped.
    With Remote Control, it is also in the claude.ai/code session list and the Claude app under
@@ -55,6 +57,32 @@ The script opens the session in a new tmux window when it runs inside tmux, whic
 gets one. On a Windows desktop, it opens the session in a new tab of the task's Windows Terminal
 window, named after its work branch. Anywhere else, such as over SSH without tmux, it prints the
 attach command for the user to run.
+
+## Conflicts
+
+Tasks that change the same code heavily side by side each force the others to adapt their work
+when they land, often through conflicts. So before starting sessions for tasks of their own,
+several at once or one while other tasks run in the repository, check them against each other and
+the running work:
+
+- **The new tasks:** estimate each one's files from its brief and the issues it names, or with a
+  quick code search where they name none.
+- **The running work:** open pull requests, and the worktrees `bash worktree.sh list` prints, run
+  with the Bash tool from the repository the tasks change, with the path of
+  [worktree.sh](../../worktree.sh). A worktree's plan file,
+  `.claude/work/plan.md`, names its issues, the code it stays out of and its Phase; its
+  uncommitted changes and `git diff --stat <target>...<branch>`, with the target `list` prints,
+  show the code it touches.
+
+Two tasks conflict when they would change the same code heavily. Some files conflict whatever the
+code: dependency manifests and their lockfiles, a migration chain both would extend, and
+translation catalogs. A light overlap, such as a few lines of one shared file, only sets a landing
+order, and so does a generated file, which regenerating after catching up settles.
+
+When tasks conflict, tell the user before launching, naming the code they share, and offer to
+merge them into one task, to start the later one once the earlier lands, or to start them anyway.
+[next-issues](../next-issues/SKILL.md) checks its batches as it forms them, so check only what the
+user changed in the set it offered. Continuing a task skips the check: it is the same task.
 
 ## Continuing a task
 
@@ -67,7 +95,7 @@ write its brief as in step 3. Launch it with the Bash tool from the task's workt
 `bash <this skill's directory>/launch.sh [--remote-control] --here <name> <brief-file>`, which
 gives it this worktree, its branch and its target. Then:
 
-1. Tell the user the new session's name and id, as in step 5: the task goes on there.
+1. Tell the user the new session's name and id, as in step 6: the task goes on there.
 2. Leave the worktree with the ExitWorktree tool's `keep` action. Windows can't delete a folder a
    session is in, so a session left in it would keep the task from removing its worktree.
 3. If the script printed a `claude stop` command for this session, run it. The new session's

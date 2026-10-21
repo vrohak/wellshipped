@@ -25,11 +25,9 @@ anywhere in the repo with the path of [worktree.sh](../../worktree.sh), as
 - **The next milestone:** the next release's milestone as the README defines it, otherwise the
   open milestone with the lowest version (`gh api 'repos/{owner}/{repo}/milestones' --jq
   '.[].title'`).
-- **Running work:** the issues In progress (the same listing with that column), open pull
-  requests, and the worktrees `bash worktree.sh list` prints. A worktree's plan file,
-  `.claude/work/plan.md`, names its issues, the code it stays out of and its Phase; its
-  uncommitted changes and `git diff --stat <target>...<branch>`, with the target `list` prints,
-  show the code it touches.
+- **Running work:** the issues In progress (the same listing with that column), and the open
+  pull requests and worktrees, read as [Conflicts](../spin-up/SKILL.md#conflicts) in spin-up
+  describes.
 
 ## Leave out
 
@@ -58,15 +56,12 @@ main issue.
 - **Size:** judge a batch by the change it needs, not by its count. It has to fit one `/ship`
   run's plan, review and verification, so a large main issue goes alone. Size wins over every
   rule that would add to a batch.
-- **Conflicts:** estimate each batch's files from its issues' evidence, or with a quick code
-  search where an issue names none. No two batches, and no batch and the running work, should
-  change the same code heavily. Some files conflict whatever the code: dependency manifests and
-  their lockfiles, a migration chain two batches would both extend, and translation catalogs.
-  A light overlap, such as a few lines of one shared file, only sets a landing order, and so
-  does a generated file, which regenerating after catching up settles. The recommended set takes
-  the highest-priority main issues that can run side by side. One that would collide heavily
-  with running work waits; one that would collide with a batch above it joins that batch as an
-  extra, if its size allows, or waits.
+- **Conflicts:** no two batches, and no batch and the running work, should conflict as
+  [Conflicts](../spin-up/SKILL.md#conflicts) in spin-up defines it, with each batch's files
+  estimated from its issues' evidence. The recommended set takes the highest-priority main
+  issues that can run side by side. One that would conflict with running work waits; one that
+  would conflict with a batch above it joins that batch as an extra, if its size allows, or
+  waits.
 
 ## Offer
 
