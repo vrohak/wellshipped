@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Interrogate
 
-Spawn one reviewer per configured model to adversarially review code changes. Reviewers of the same code get the same prompt. The adversarial signal comes from model diversity, not assigned personas. A change too big for one reviewer to read closely is split into areas, each with reviewers of its own (Step 3).
+Spawn one reviewer per configured model to adversarially review code changes. Reviewers of the same code get the same prompt. The adversarial signal comes from model diversity, not assigned personas. A change too big for one reviewer to read closely is split into areas, each with reviewers of its own, and one more reviewer looks at how they fit together (Step 3).
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
@@ -36,10 +36,10 @@ Write one clear paragraph, plus the acceptance criteria when there are some. If 
 
 Launch all reviewers in a single message. Read [roles.md](../../models/roles.md) and start one read-only seat per entry of the caller's role, or of `interrogate reviewers` when it names none, labeled Reviewer A, B, and so on.
 
-With `interrogate reviewers`, split a change too big for one reviewer to read closely, such as several features or thousands of changed lines of code and tests (not counting lockfiles and data files), into areas, such as the features or subsystems it changes. Every changed file belongs to one area. Each area gets one seat per entry of the role, with the area as its scope, such as the diff limited to the area's paths, and the rest of the change as context. Keep the seats within the fan-out limit in `roles.md`, merging areas when there are too many.
+With `interrogate reviewers`, split a change too big for one reviewer to read closely, such as several features or thousands of changed lines of code and tests (not counting lockfiles and data files), into areas, such as the features or subsystems it changes. Every changed file belongs to one area. Each area gets one seat per entry of the role, with the area as its scope, such as the diff limited to the area's paths, and the rest of the change as context. One more seat, on the `interrogate whole-change reviewer` role, reviews the whole change for what no area's reviewers can see: the seams between areas and the design as a whole. Keep the seats within the fan-out limit in `roles.md`, merging areas when there are too many.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
-1. The brief: the caller's when it passes one, otherwise the text of `references/full-review-brief.md`, with the absolute paths of `references/rubric.md` and `references/code-quality-review.md` filled in
+1. The brief: the caller's when it passes one, otherwise the text of `references/full-review-brief.md`, with the absolute paths of `references/rubric.md` and `references/code-quality-review.md` filled in. The whole-change reviewer's brief continues with the text of `references/whole-change-brief.md`, with each area's name and paths filled in
 2. The stated intent
 3. The repo path and the scope from Step 1, or the area's
 4. The context, as a command like the scope: the already-reviewed context when the caller provides it, and for an area, the rest of the change
@@ -73,7 +73,7 @@ Present the verdict in this structure:
 > [The stated intent paragraph from Step 2]
 
 ### Reviewers
-- Reviewer [label]: [model name], [its area, when the change was split], [N findings] (one bullet per reviewer)
+- Reviewer [label]: [model name], [its area or the whole change, when the change was split], [N findings] (one bullet per reviewer)
 
 ### Findings
 [The triage-findings report.]

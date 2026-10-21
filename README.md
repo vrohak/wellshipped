@@ -47,8 +47,8 @@ leave, background sessions whose window was closed included.
 - **The GitHub CLI**, signed in, for `issues`, `next-issues`, `pr`, `wayfinder` and pull requests
   from `/ship`.
 - **Usage to spare.** A `/ship` run starts many Opus subagents: reviewers, checkers and a
-  verifier, and a big change gets its reviewers once for each of its areas. Expect it to take a
-  large share of a smaller plan's limits.
+  verifier, and a big change gets its reviewers once for each of its areas, plus one for how
+  they fit together. Expect it to take a large share of a smaller plan's limits.
 - **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
   account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
   which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
