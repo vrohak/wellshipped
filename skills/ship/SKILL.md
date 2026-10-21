@@ -85,13 +85,37 @@ declined, so File can offer it.
 Ship works in the task's worktree, entered or added as
 [worktrees.md](../../worktrees.md#adding-a-worktree) describes. While the work branch has no
 commits of its own, a session that starts updates the target as step 1 of
-[Land](../commit/LAND.md#land) describes and fast-forwards the work branch to it. The plan's Base
-is the commit the work branch was last fast-forwarded to: record it when writing the plan, and
-again after a later fast-forward.
+[Land](../commit/LAND.md#land) describes and fast-forwards the work branch to it. Once it has
+commits, the run takes in the target's new commits by [catching up](#catching-up). The plan's
+Base is the target's commit the work sits on: record it when writing the plan, and again after a
+later fast-forward or catch-up.
 After each phase, commit the task's changes as a `wip(<phase>): <what it did>` checkpoint
 ([commit](../commit/SKILL.md)), so each review sees only what changed since the last one.
 Push only to deliver a PR when Delivery is `pr`, or to push landed work as [CLOSE.md](CLOSE.md)
 describes.
+
+## Catching up
+
+The run catches up on its target at the start of each Verify step, so a verification covers the
+code that will land and landing usually finds nothing new. Landing and pushing catch up on what
+came in since, as [CLOSE.md](CLOSE.md#land-and-push) describes. The timing is this rule's, so
+don't ask the user when to catch up.
+
+At Verify, unless the work has an open pull request, which the user lands by merging, update the
+target and catch up on it as steps 1 and 2 of [Land](../commit/LAND.md#land) describe. When it
+has commits the work doesn't, rebase the work's own commits onto it as step 3 there does, keeping
+the checkpoints. Record the calls the catch-up made without asking under Decisions, with the
+user's message each rests on, so the report shows them.
+
+Each catch-up that rebases the work, at Verify, landing or pushing, sets Base to the target's
+commit the work now sits on, and:
+
+- When it adapted the work, clear Last reviewed, so a full review covers the work against the
+  new code: go through [Reviews](#reviews), then Verify again. When the rebase resolved conflicts
+  in commits that aren't the work's, that full review also covers how those commits changed,
+  from their range-diff.
+- Otherwise the rebase changed nothing the work does: set Last reviewed to the commit that took
+  its place, as `git range-diff` pairs them. A squash, such as landing's, moves it the same way.
 
 ## Phases
 
@@ -107,12 +131,15 @@ phase: see Handing off. Report and Close run in the session that reaches them.
 2. **Implement**: follow [implement](../implement/SKILL.md).
 3. **Reviews**: a full review of the build, then fix checks of its fixes, as
    [Reviews](#reviews) describes. When they end, go on to Verify.
-4. **Verify**: go on to Report when Verified has a commit and nothing since it changes behavior,
-   or when Verified's count is twice the number of full reviews the run has had. In that second
-   case, note under the plan's Verification the commits since Verified's commit that change
-   behavior, since no verification covered them. Otherwise follow
-   [verification](../verification/SKILL.md) on the whole change, or on what changed since
-   Verified's commit when it has one. Save the report the verifier returns to
+4. **Verify**: first [catch up](#catching-up) on the target, which sends work it adapts through
+   Reviews before this step goes on. Then go on to Report when Verified's commit is on the work
+   branch and nothing since it changes behavior, or when Verified's count is twice the number of
+   full reviews the run has had. In that second case, note under the plan's Verification the
+   behavior changes no verification covered, such as the commits since Verified's commit or a
+   rebase onto the target. Otherwise follow [verification](../verification/SKILL.md) on the
+   whole change, or on what changed since Verified's commit while it is on the branch: a rebase
+   or squash takes it off, so the verification after one covers the whole change. Save the
+   report the verifier returns to
    `.claude/work/verify/<n>/report.md`, with the number from the Phase, and set Verified to
    `<n> at <the commit verified>`. Then triage the report's issues and handle them as in Reviews,
    with the report in place of the review files and the triage beside it. Once their fixes and

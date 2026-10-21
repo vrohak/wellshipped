@@ -33,14 +33,12 @@ follow its CI as [pr](../pr/SKILL.md) describes. The landing and the push each s
 permission prompt, and the user's answer there is the go-ahead. Work with items still waiting
 stays on its branch until the answers ship it.
 
-Catching up can ask twice: when landing, about new commits on the local target, and before the
-push, about new commits on its upstream. When catching up adapts the work,
-rebase it, set Base to the commit it now sits on and clear Last reviewed, so a full review covers
-the work against the new code. Make the changes where the work is, on its branch or already
-landed, and go through [Reviews](SKILL.md#reviews) and Verify, as for a Waiting for you answer.
-When the rebase resolved conflicts in commits that aren't the work's, that full review also
-covers how those commits changed, from their range-diff. Then squash the work back into one
-commit with the title and go on with the landing or the push.
+Verify caught up on the target, so catching up here covers only what came in since: when landing,
+new commits on the local target, and before the push, new commits on its upstream. Each changes
+the run as [Catching up](SKILL.md#catching-up) describes. When one adapts the work, make the
+changes where the work is, on its branch or already landed, and once its reviews and
+verification are done, squash the work back into one commit with the title and go on with the
+landing or the push.
 
 A failing check the plan records as not caused by the change doesn't stop landing.
 

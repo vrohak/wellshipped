@@ -18,7 +18,7 @@ Phase: <where the run goes on: plan | build | review <n> | fix check <n> | verif
 Mode: interactive | auto
 Delivery: page | pr
 Report: <link to the page or PR the report went to, or chat>
-Base: <commit the work branch was last fast-forwarded to>
+Base: <the target's commit the work sits on>
 Last reviewed: <last commit a full review or fix check covered>
 Verified: <times verification ran> at <last commit it covered>
 
