@@ -32,7 +32,11 @@ evidence goes and this brief:
   otherwise with the evidence. In the report, name each such step a drive proved, with that drive
   and where both are kept.
 - Name a step you couldn't write that way, such as one that needs product code or a change to an
-  existing step or fixture, as a harness gap: a follow-up, not an issue with the change.
+  existing step or fixture that was already wrong, as a harness gap: a follow-up, not an issue
+  with the change.
+- Report an existing step or fixture that fails because of the change as an issue with the
+  change, whether the step or the change is wrong. It fails because of the change when it relies
+  on a label, route or flow the change altered, or passes on the commit before the change.
 
 Run on its own, report the results to the user, judge the issues with the `triage-findings`
 skill and offer to move the proved steps the report names into the harness, as below. Under
@@ -42,6 +46,7 @@ ship, hand the results back to ship, which moves the steps itself.
 
 The session that started the verifier moves each proved step the report names into the project's
 verification harness, as additions only: existing steps and fixtures stay as they are, and the
-project's checks and the suites that import the harness must pass. A step that can't move that
-way is a harness gap too. Verification must not change what it verifies, and additions that leave
-those suites passing don't.
+project's checks and the suites that import the harness must pass, apart from the failures the
+report names as issues with the change. A step that can't move that way is a harness gap too.
+Verification must not change what it verifies, and additions that break none of those suites
+don't.
