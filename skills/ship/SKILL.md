@@ -139,11 +139,14 @@ phase: see Handing off. Report and Close run in the session that reaches them.
    rebase onto the target. Otherwise follow [verification](../verification/SKILL.md) on the
    whole change, or on what changed since Verified's commit while it is on the branch: a rebase
    or squash takes it off, so the verification after one covers the whole change. Save the
-   report the verifier returns to
-   `.claude/work/verify/<n>/report.md`, with the number from the Phase, and set Verified to
-   `<n> at <the commit verified>`. Then triage the report's issues and handle them as in Reviews,
-   with the report in place of the review files and the triage beside it. Once their fixes and
-   fix checks are done, start this step again.
+   report the verifier returns to `.claude/work/verify/<n>/report.md`, with the number from the
+   Phase, and set Verified to `<n> at <the commit verified>`. Move the proved steps the report
+   names into the harness, as
+   [verification](../verification/SKILL.md#moving-steps-into-the-harness) describes, and commit
+   them as this verification's checkpoint. Record under Follow-ups each harness gap the report
+   names or the move leaves, unless it is there already. Then triage the report's issues and
+   handle them as in Reviews, with the report in place of the review files and the triage beside
+   it. Once their fixes and fix checks are done, start this step again.
 5. **Report**: set Phase to `report` unless a stop condition left it at `plan`, do what File says
    comes before the report, then follow [report](../report/SKILL.md). The triage files of the
    reviews, fix checks and verifications say what each fixed. Set Phase to `shipped` only when
@@ -188,7 +191,8 @@ New work gets one full review, and fixes get fix checks until they hold:
 The commits after Last reviewed get a fix check when they only fix judged findings, and a full
 review otherwise. A fix changes behavior unless it touches only tests, comments or docs, or
 changes nothing the code does, such as a refactor whose output is identical; when unsure, it
-does. Test helpers, fixtures and harness code count as tests.
+does. Test helpers, fixtures and harness code count as tests. So the steps a verification moves
+into the harness need no review of their own, and they don't turn a fix check into a full review.
 
 A full review or fix check:
 

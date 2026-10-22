@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. /ship runs it.
+description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. The steps it writes for later verifications go into the project's verification harness. /ship runs it.
 disable-model-invocation: true
 ---
 
@@ -25,9 +25,23 @@ evidence goes and this brief:
   stored data and concurrent use.
 - Report PASS, ISSUES or BLOCKED for each check, with evidence, and list what remains unverified
   and why. The report is your reply, not a file: Claude Code refuses a subagent's report file.
-- Name each step or helper you had to write that the project's verification skill or harness
-  lacks, and that later verifications would need again, as a harness gap: a follow-up, not an
-  issue with the change.
+- Write each step or helper your drives need that the project's verification harness lacks, and
+  that later verifications would need again, where the project's verification skill says,
+  otherwise beside your drives. Write it as it would sit in the harness, and use it in your
+  drives. Keep it and the drives that use it where that skill keeps drives after cleanup,
+  otherwise with the evidence. In the report, name each such step a drive proved, with that drive
+  and where both are kept.
+- Name a step you couldn't write that way, such as one that needs product code or a change to an
+  existing step or fixture, as a harness gap: a follow-up, not an issue with the change.
 
-Run on its own, report the results to the user and judge the issues with the `triage-findings`
-skill. Under ship, hand them back to ship.
+Run on its own, report the results to the user, judge the issues with the `triage-findings`
+skill and offer to move the proved steps the report names into the harness, as below. Under
+ship, hand the results back to ship, which moves the steps itself.
+
+## Moving steps into the harness
+
+The session that started the verifier moves each proved step the report names into the project's
+verification harness, as additions only: existing steps and fixtures stay as they are, and the
+project's checks and the suites that import the harness must pass. A step that can't move that
+way is a harness gap too. Verification must not change what it verifies, and additions that leave
+those suites passing don't.
