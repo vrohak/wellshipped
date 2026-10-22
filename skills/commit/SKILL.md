@@ -27,6 +27,10 @@ a push, a PR, a landing or a request for a final commit, squash them into commit
 on their own, usually one: `git reset --soft` to the commit before the first checkpoint, then
 commit. Never squash past a commit that was pushed.
 
+In PowerShell, pass the message as `git commit -m @'…'@`. With `-F -`, git reads the message from
+stdin, and a here-string after it is an argument that git takes as a pathspec: the commit fails,
+and after a `git reset --soft` it leaves the squash uncommitted.
+
 ## Landing and catching up
 
 To land a work branch on its target, or to catch up on commits the work doesn't have

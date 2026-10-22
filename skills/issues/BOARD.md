@@ -47,6 +47,7 @@ board lists with no options, such as Priority or Effort in an organization, is t
 organization's issue field and is set on the issue, one field per run:
 
 ```sh
+owner=$(gh repo view --json owner --jq .owner.login)
 name=Priority
 value=High
 ids=$(gh api graphql -f owner="$owner" -f query='query($owner: String!) {
@@ -61,7 +62,27 @@ gh api graphql -f issue="$issue" -f field="${ids% *}" -f option="${ids#* }" -f q
     issue { number } } }'
 ```
 
-To suggest a value instead of setting it, add `suggest: true, confidence: LOW|MEDIUM|HIGH,
-rationale: "<why>"` to the field input; the user accepts or declines it on the issue. Suggesting
-isn't setting: it needs no decision from the user. Where priority or effort is a board field
-rather than an issue field, there are no suggestions; give it in your report instead.
+Suggest a value instead of setting it with this, where `confidence` is `LOW`, `MEDIUM` or `HIGH`;
+the user accepts or declines it on the issue. Suggesting isn't setting: it needs no decision from
+the user. Where priority or effort is a board field rather than an issue field, there are no
+suggestions; give it in your report instead.
+
+```sh
+owner=$(gh repo view --json owner --jq .owner.login)
+name=Priority
+value=High
+confidence=MEDIUM
+rationale='<why, in 280 characters at most>'
+ids=$(gh api graphql -f owner="$owner" -f query='query($owner: String!) {
+  organization(login: $owner) { issueFields(first: 50) { nodes {
+    ... on IssueFieldSingleSelect { id name options { id name } } } } } }' \
+  --jq ".data.organization.issueFields.nodes[] | select(.name == \"$name\")
+    | \"\(.id) \(.options[] | select(.name == \"$value\") | .id)\"")
+issue=$(gh issue view <n> --json id --jq .id)
+gh api graphql -f issue="$issue" -f field="${ids% *}" -f option="${ids#* }" \
+  -f confidence="$confidence" -f rationale="$rationale" -f query='
+  mutation($issue: ID!, $field: ID!, $option: ID!, $confidence: IssueEventConfidenceLevel!,
+    $rationale: String!) { setIssueFieldValue(input: { issueId: $issue, issueFields: [{
+    fieldId: $field, singleSelectOptionId: $option, suggest: true, confidence: $confidence,
+    rationale: $rationale }] }) { issue { number } } }'
+```

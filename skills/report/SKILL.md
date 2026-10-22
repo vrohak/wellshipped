@@ -50,6 +50,11 @@ it: its id, recommendation and outcome. The reader answers, for example, "F3: fi
 Publish a private Artifact. It is an HTML page, not a document: start with the Artifact tool's
 quickstart with intent `other`, and follow the design guidance it returns.
 
+Write the page in `.claude/work/report/`, change it with Edit and publish it by its path, without
+the Artifact tool's `edits`, which it refuses in auto mode. Publish screenshots from where the
+verification evidence keeps them in the worktree, not copies elsewhere, such as in the job's
+`tmp` folder, which the tool refuses.
+
 ## Pull request
 
 The PR body is the report in GitHub Markdown. Open or update the PR with

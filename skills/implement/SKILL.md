@@ -25,5 +25,12 @@ broke. In the plan file, record each with the reason: a failure the change didn'
 Left to fix; a check that can't run under Verification, and also under Left to fix when the repo
 itself keeps it from running, such as a broken harness. Never weaken a test to make it pass.
 
+To show that a test fails without the change, commit the work as a checkpoint, since restoring
+over uncommitted work loses it. Put the old code back with
+`git restore --source=<commit before the change> -- <files>`, leaving the test out, run the test,
+then bring the change back with `git restore -- <files>`. Don't write the old code from
+`git show` through PowerShell, which rewrites its line breaks, or set the change aside with
+`git stash`, whose stack every worktree of the repo shares.
+
 Then check the diff against each acceptance criterion and decision in the plan, and finish what
 it misses.

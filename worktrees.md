@@ -20,6 +20,11 @@ tells the user so instead of going on as if that work were done.
 A checkout that work lands on, such as the main checkout, stays clean: a landing updates its files
 and is refused while it has uncommitted changes. Sessions never write in the main checkout.
 
+Auto mode refuses a change when it can't tell where the change writes, such as a Bash heredoc, a
+Python edit script or `git -C "$(…)"`, even where other instructions suggest those. So edit files
+with Edit or Write, run git as plain commands in the worktree, one at a time, and write a script to
+a file with Write, such as in `.claude/work/`, before running it.
+
 A subagent works where it is started and leaves landing to the session that started it. One that
 works in a worktree of its own, which Claude Code adds beside the task worktrees, leaves removing
 it to that session too.

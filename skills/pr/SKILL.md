@@ -85,9 +85,10 @@ do not know rather than guess.
 
 ## After pushing
 
-After the push or PR, watch the relevant CI checks for the latest pushed commit. If checks fail,
-inspect the logs, fix failures within the requested work's scope, run appropriate local
-validation, commit and push the fixes, then watch again. The original request covers these
+After the push or PR, watch the relevant CI checks for the latest pushed commit. Find its runs by
+the full SHA, such as `gh run list --commit $(git rev-parse HEAD)`: a short one matches no run.
+If checks fail, inspect the logs, fix failures within the requested work's scope, run appropriate
+local validation, commit and push the fixes, then watch again. The original request covers these
 follow-up pushes to the same branch, and each stops on the prompt again.
 
 Finish when the relevant checks pass on the latest commit. Stop and report a concrete blocker
