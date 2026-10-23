@@ -1,7 +1,7 @@
 ---
 name: ship
-description: Take a task end to end. Plan it with the user and build it, review new work in full once and check the fixes, verify, report, file follow-up issues and land the commit. Each review, fix check and verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user approves its permission prompt.
-argument-hint: "[auto] [pr] [task]"
+description: Take a task end to end. Plan it with the user and build it, review new work in full once and check the fixes, verify, report, file follow-up issues and land the commit. Each review, fix check and verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user approves its permission prompt. `noverify` skips the verification, leaving the project's checks.
+argument-hint: "[auto] [pr] [noverify] [task]"
 disable-model-invocation: true
 ---
 
@@ -15,15 +15,17 @@ Seats follow [roles.md](../../models/roles.md).
 
 ## Arguments
 
-`/ship [auto] [pr] [task]`. The options are leading words, in any order; the task starts at the
-first other word, so a task that mentions "pr" sets no option. Options go into the plan file and
-hold for the rest of the run, in every session it runs in. A run that continues without them
-keeps the plan's.
+`/ship [auto] [pr] [noverify] [task]`. The options are leading words, in any order; the task
+starts at the first other word, so a task that mentions "pr" sets no option. Options go into the
+plan file and hold for the rest of the run, in every session it runs in. A run that continues
+without them keeps the plan's.
 
 - `auto` sets Mode to `auto`, which runs in autopilot (see Questions). A new run without it is
   interactive.
 - `pr` sets Delivery to `pr`: the report goes into a pull request instead of a page, opened once
   the user approves its permission prompt.
+- `noverify` sets Verify to `skip`, which leaves the verification out of the Verify step (see
+  Phases). A new run without it verifies.
 
 No option stands in for the user's go-ahead to land, push or open a PR: that is their answer on
 its permission prompt, as [pr](../pr/SKILL.md) says.
@@ -132,13 +134,16 @@ phase: see Handing off. Report and Close run in the session that reaches them.
 3. **Reviews**: a full review of the build, then fix checks of its fixes, as
    [Reviews](#reviews) describes. When they end, go on to Verify.
 4. **Verify**: first [catch up](#catching-up) on the target, which sends work it adapts through
-   Reviews before this step goes on. Then go on to Report when Verified's commit is on the work
-   branch and nothing since it changes behavior, or when Verified's count is twice the number of
-   full reviews the run has had. In that second case, note under the plan's Verification the
-   behavior changes no verification covered, such as the commits since Verified's commit or a
-   rebase onto the target. Otherwise follow [verification](../verification/SKILL.md) on the
-   whole change, or on what changed since Verified's commit while it is on the branch: a rebase
-   or squash takes it off, so the verification after one covers the whole change. Save the
+   Reviews before this step goes on. When Verify is `skip`, go on to Report in this session, with
+   a note under the plan's Verification that the user skipped verification and the only checks
+   were the project checks the build and its fixes ran. Otherwise go on to Report when Verified's
+   commit is on the work branch and nothing since it changes behavior, or when Verified's count
+   is twice the number of full reviews the run has had. In that second case, note under the
+   plan's Verification the behavior changes no verification covered, such as the commits since
+   Verified's commit or a rebase onto the target. Failing both, follow
+   [verification](../verification/SKILL.md) on the whole change, or on what changed since
+   Verified's commit while it is on the branch: a rebase or squash takes it off, so the
+   verification after one covers the whole change. Save the
    report the verifier returns to `.claude/work/verify/<n>/report.md`, with the number from the
    Phase, and set Verified to `<n> at <the commit verified>`. Move the proved steps the report
    names into the harness, as

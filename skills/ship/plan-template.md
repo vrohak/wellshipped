@@ -17,6 +17,7 @@ its outcome: the issue's link, or `left`.
 Phase: <where the run goes on: plan | build | review <n> | fix check <n> | verify <n> | report | shipped>
 Mode: interactive | auto
 Delivery: page | pr
+Verify: run | skip
 Report: <link to the page or PR the report went to, or chat>
 Base: <the target's commit the work sits on>
 Last reviewed: <last commit a full review or fix check covered>
