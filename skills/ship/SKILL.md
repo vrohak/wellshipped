@@ -75,9 +75,14 @@ declined, so File can offer it.
 - **Review cap**: a fix check's or a verification's triage has an Act on finding whose fix
   changes behavior (see [Reviews](#reviews)), either at or after the run's fourth fix check, or
   in the same mechanism as such a finding of the fix check or verification before it. Don't fix
-  it: serious findings that keep coming point to the design. Interactive: ask whether to run
-  more fix checks, go back to Plan to rethink the design or stop here. Autopilot: go on without
-  fixing it.
+  it: serious findings that keep coming point to the design. Its question offers fixing it with
+  another fix check, going back to Plan to rethink the design or leaving it under Left to fix,
+  and the recommendation weighs how often users would hit the finding and how badly. Recommend
+  going back to Plan when the findings keep coming from the mechanism's design rather than from
+  paths into it an earlier fix missed. Otherwise recommend fixing it when users hit it on a
+  common path, or when it loses data or breaks privacy or security, and leaving it when it takes
+  a rare chain of events and the harm is recoverable. Interactive: ask it. Autopilot: go on
+  without fixing it.
 - **Blocking decision**, autopilot only: while planning, a decision autopilot may not take holds up
   the core of the task. Leave the plan at Phase `plan` and go straight to the report; with
   nothing committed, a `pr` report goes on a page.
@@ -174,7 +179,8 @@ Before each full review, fix check and verification, hand the run to a new sessi
    starts: `review <n>` or `fix check <n>`, as [Reviews](#reviews) tells them apart, or
    `verify <n>`, each numbered across the run, one more than the last of its kind. Before a fix
    check, write the findings its commits fix to `.claude/work/fix-checks/<n>/fixed-findings.md`,
-   each as its triage file or the plan states it, with where it came from.
+   each as its triage file or the plan states it, with where it came from and the paths into its
+   mechanism that Fix found.
 2. Continue the task in a new session as [spin-up](../spin-up/SKILL.md#continuing-a-task)
    describes, named after the task and the phase, such as `fix-invite-expiry-fix-check-2`. The
    brief is `/vrohak-skills:ship` alone: the new session reads the rest from the plan file and
@@ -196,7 +202,8 @@ New work gets one full review, and fixes get fix checks until they hold:
   `.claude/work/fix-checks/<n>/`.
 
   > You are checking fixes. The code under review fixes the findings listed below. For each one,
-  > check that its fix does what the finding needed. Then look for what the fixes break: a bug,
+  > check that its fix does what the finding needed on each path listed with it, and look for a
+  > path into the same mechanism the list misses. Then look for what the fixes break: a bug,
   > a security hole, lost data or a flow that stops working, in the fixes or in code they touch.
   > Trace each problem you report through the code. Report nothing else, such as design, code
   > quality, style or missing tests. When the fixes work, "no findings" is the expected result.
@@ -231,8 +238,11 @@ A full review or fix check:
    Consider findings are decisions, handled as in Questions.
 4. **Fix**: fix the Act on findings and the Consider findings decided as fixes, except what the
    [Review cap](#stop-conditions) holds back, and nothing else, so a Not worth fixing finding
-   never goes in with them. Only the user's decisions change the plan's goal and acceptance
-   criteria. Run the project's checks and commit.
+   never goes in with them. When a finding is in a mechanism with several ways in, such as focus,
+   scroll, layout, lifecycle or request routing, find every path into it from the code, not only
+   the one the finding names, and fix the finding on each: that is still fixing the finding. Only
+   the user's decisions change the plan's goal and acceptance criteria. Run the project's checks
+   and commit.
 
 When the fixes change behavior, a fix check follows. Otherwise the reviews end.
 
