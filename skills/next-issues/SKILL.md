@@ -75,7 +75,10 @@ main issue.
      together, or why the main issue goes alone;
    - the code it touches, and the work it must land after, if any;
    - anything the user decides, applies or checks themselves: an open question the issues
-     leave, a deploy or setting the fix needs, or a check no session here can run.
+     leave, a deploy or setting the fix needs, or a check no session here can run;
+   - the mode to start its run in, `auto` or interactive, recommended as ship's
+     [Approve](../ship/PLAN.md#approve) recommends one, with its issues and what the user settles
+     while picking as the decisions.
 4. Two or three alternative sets, each with a line on what it trades and when it's the better
    pick, such as other main issues, another grouping or other extras.
 5. Left out: each issue the Leave out rules removed or that waits on a conflict, one line each,
@@ -86,7 +89,7 @@ Then ask which set to start. The user may pick a set as it is or change it.
 ## Start
 
 Start each picked batch with [spin-up](../spin-up/SKILL.md), under the name offered, with a brief
-that starts with `/ship` and any options the user gave for it, such as `auto`. The brief gives:
+that starts with `/ship` and the options picked for it, such as `auto`. The brief gives:
 
 - each issue with a line on what it needs; the session reads the issue itself;
 - why the issues go together, and their order when one builds on another;

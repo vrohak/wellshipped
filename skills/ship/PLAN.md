@@ -27,13 +27,20 @@ Put every decision it changes back to the user in grilling's question format.
 ## Approve
 
 Show the goal, decisions and acceptance criteria, say whether ultracheck ran, and ask the user to
-approve the plan by choosing how the rest of the run goes, recommending the mode it runs in now:
+approve the plan by choosing how the rest of the run goes:
 
 - **Interactive**, which asks as decisions come up.
 - **Autopilot**, which asks nothing until the report.
 - **Autopilot with a PR**, which also delivers the report as a pull request once the user
   approves its permission prompt.
 - **Stop here**, which keeps the plan for a `/ship` started later in this worktree.
+
+Recommend Autopilot when the plan's decisions are ones the user already made, in the issues the
+task works on, a brief that carries what they settled or their answers while grilling, and what
+the build leaves are calls autopilot may take, as
+[Autopilot decisions](SKILL.md#autopilot-decisions) defines them. Recommend Interactive
+otherwise, such as when the build will likely raise product or UX decisions the plan couldn't
+settle.
 
 On approval, set Phase to `build`, and Mode to the choice and Delivery to `pr` for a PR. Then go
 on to Implement. For Stop here, which leaves Mode to the later run, tell the user to continue
