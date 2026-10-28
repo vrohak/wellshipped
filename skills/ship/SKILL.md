@@ -115,9 +115,11 @@ commit the work now sits on, and:
 - When it adapted the work, clear Last reviewed, so a full review covers the work against the
   new code: go through [Reviews](#reviews), then Verify again. When the rebase resolved conflicts
   in commits that aren't the work's, that full review also covers how those commits changed,
-  from their range-diff.
-- Otherwise the rebase changed nothing the work does: set Last reviewed to the commit that took
-  its place, as `git range-diff` pairs them. A squash, such as landing's, moves it the same way.
+  from their range-diff. Verified's commit stays as it was, off the branch, so that
+  verification covers the whole change.
+- Otherwise the rebase changed nothing the work does: set Last reviewed and Verified's commit to
+  the commits that took their places, as `git range-diff` pairs them, keeping Verified's count.
+  A squash, such as landing's, moves them the same way.
 
 ## Phases
 
@@ -134,19 +136,25 @@ phase: see Handing off. Report and Close run in the session that reaches them.
 3. **Reviews**: a full review of the build, then fix checks of its fixes, as
    [Reviews](#reviews) describes. When they end, go on to Verify.
 4. **Verify**: first [catch up](#catching-up) on the target, which sends work it adapts through
-   Reviews before this step goes on. When Verify is `skip`, go on to Report in this session, with
-   a note under the plan's Verification that the user skipped verification and the only checks
-   were the project checks the build and its fixes ran. Otherwise go on to Report when Verified's
-   commit is on the work branch and nothing since it changes behavior, or when Verified's count
-   is twice the number of full reviews the run has had. In that second case, note under the
-   plan's Verification the behavior changes no verification covered, such as the commits since
-   Verified's commit or a rebase onto the target. Failing both, follow
-   [verification](../verification/SKILL.md) on the whole change, or on what changed since
-   Verified's commit while it is on the branch: a rebase or squash takes it off, so the
-   verification after one covers the whole change. Save the
-   report the verifier returns to `.claude/work/verify/<n>/report.md`, with the number from the
-   Phase, and set Verified to `<n> at <the commit verified>`. Move the proved steps the report
-   names into the harness, as
+   Reviews before this step goes on. Then go on to Report in this session when one of these
+   holds, with the note it names under the plan's Verification:
+   - Verify is `skip`. Note that the user skipped verification and the only checks were the
+     project checks the build and its fixes ran.
+   - Verified's commit is on the work branch and nothing since it changes behavior.
+   - Verified's commit is on the work branch, and each behavior change since it fixes a judged
+     finding, has a test shown to fail without the fix and changes no screen or flow beyond what
+     its finding names. Rerun on the fixes the drives earlier verifications kept for the screens
+     and flows they touch: this holds once each of those screens and flows has a kept drive and
+     the drives pass. Note each fix this rests on, with its test and the drives rerun for it.
+   - Verified's count is twice the number of full reviews the run has had. Note the behavior
+     changes no verification covered, such as the commits since Verified's commit or what a
+     catch-up adapted.
+
+   Otherwise follow [verification](../verification/SKILL.md) on what changed since Verified's
+   commit while it is on the branch, otherwise on the whole change, passing where the earlier
+   verifications' reports say they kept their drives. Save the report the verifier returns to
+   `.claude/work/verify/<n>/report.md`, with the number from the Phase, and set Verified to
+   `<n> at <the commit verified>`. Move the proved steps the report names into the harness, as
    [verification](../verification/SKILL.md#moving-steps-into-the-harness) describes, and commit
    them as this verification's checkpoint. Record under Follow-ups each harness gap the report
    names or the move leaves, unless it is there already. Then triage the report's issues and

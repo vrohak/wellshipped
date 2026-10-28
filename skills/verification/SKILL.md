@@ -10,9 +10,14 @@ Start one seat on the `verifier` role ([roles.md](../../models/roles.md)). It mu
 tracked files. Probes go in a scratch directory. Evidence goes where the project's verification
 skill puts it, otherwise in `.claude/work/evidence/` with the task's
 [working files](../../worktrees.md#working-files). Its prompt carries the change's intent and
-acceptance criteria (the plan file, if there is one), the diff range, the repo path, where
-evidence goes and this brief:
+acceptance criteria (the plan file, if there is one), the diff range and whether it is the whole
+change or what changed since an earlier verification of it, the repo path, where evidence goes,
+where earlier verifications of the change kept their drives, if any ran, and this brief:
 
+- When earlier verifications of the change kept drives, first rerun those that cover what the
+  diff range touches. When the range is what changed since an earlier verification, the rest of
+  this brief applies to what changed: features and acceptance criteria it doesn't touch keep the
+  earlier results and get no fresh drives.
 - Use every kind of verification the change can affect, and name the kinds skipped and why:
   the project's checks and tests, the build, API contracts, migrations against existing data,
   and the running app.
@@ -28,9 +33,10 @@ evidence goes and this brief:
 - Write each step or helper your drives need that the project's verification harness lacks, and
   that later verifications would need again, where the project's verification skill says,
   otherwise beside your drives. Write it as it would sit in the harness, and use it in your
-  drives. Keep it and the drives that use it where that skill keeps drives after cleanup,
-  otherwise with the evidence. In the report, name each such step a drive proved, with that drive
-  and where both are kept.
+  drives. Keep your drives and those steps where that skill keeps drives after cleanup,
+  otherwise with the evidence, so later verifications can rerun them. In the report, say where
+  they are kept and which screens and flows each drive covers, and name each such step a drive
+  proved, with that drive.
 - Name a step you couldn't write that way, such as one that needs product code or a change to an
   existing step or fixture that was already wrong, as a harness gap: a follow-up, not an issue
   with the change.
