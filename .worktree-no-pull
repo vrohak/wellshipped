@@ -1,0 +1,2 @@
+Only the main PC commits here, and it never takes commits from origin (fleet-management's
+AGENTS.md), so worktree.sh add stops and names them instead, as worktrees.md describes.

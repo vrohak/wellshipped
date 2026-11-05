@@ -46,14 +46,32 @@ it, carries on there, and one given a task's worktree enters it with the EnterWo
 
 1. Name the work branch after the task, in a few lowercase words joined by hyphens.
 2. Run `bash worktree.sh add <work branch> <target>` with the Bash tool from anywhere in the repo,
-   with the path of the `worktree.sh` beside this file. It creates the work branch from the target
-   in a new worktree, copies the git-ignored files `.worktreeinclude` names, such as env files,
-   and prints the worktree's path. It names each file it copied, so sessions working there don't
-   need to look for those files. Then it clears what finished tasks left, as
-   [Leftovers](#leftovers) describes.
+   with the path of the `worktree.sh` beside this file. It catches the target up with its remote,
+   as [Catching up](#catching-up) describes, creates the work branch from the target in a new
+   worktree, copies the git-ignored files `.worktreeinclude` names, such as env files, and prints
+   the worktree's path. It names each file it copied, so sessions working there don't need to look
+   for those files. Then it clears what finished tasks left, as [Leftovers](#leftovers) describes.
 3. Move into it with the EnterWorktree tool's `path`.
 
 Then install dependencies with the project's install commands before running anything.
+
+### Catching up
+
+A task starts from the latest work on its target, wherever that work was made, such as a pull
+request merged on GitHub, which never reaches a machine's local target otherwise. So `add`
+fetches the remote branch the target tracks, and when the target only lacks commits from it,
+fast-forwards the target to them, along with the files of a checkout that has the target checked
+out. It names the commits it took; tell the user. A target ahead of its remote, such as one with
+landings not pushed yet, stays as it is, and one without a remote branch isn't fetched. When the
+fetch fails, such as offline, `add` warns and catches up only with what was fetched before.
+
+`add` never starts a task from a target it knows is behind. It fails and names the commits when
+the target and its remote branch have each moved on, when the commits would overwrite uncommitted
+changes in a checkout that has the target checked out, and when the target has a
+`.worktree-no-pull` file committed at the repository's root, where `add` never takes commits
+from the remote, even ones that remove the file. That file goes in a repository whose own rules
+say commits from its remote must never arrive unseen. Show the user the commits and leave the
+target as it is: whether and how to take them is the user's call.
 
 ## Working files
 

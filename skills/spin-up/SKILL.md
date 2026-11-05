@@ -46,8 +46,8 @@ for notifications.
    the user can reach the new session the same way. It is on when Claude Code has given this
    session a claude.ai/code session link, such as a `Claude-Session` line in its commit
    attribution.
-6. **Tell the user** the name, the id the script printed, the target and the worktree, and what
-   the prune stopped and removed.
+6. **Tell the user** the name, the id the script printed, the target and the worktree, the
+   commits the target took from its remote, and what the prune stopped and removed.
    `claude attach <id>` opens it in any terminal on this machine, and restarts it if it stopped.
    With Remote Control, it is also in the claude.ai/code session list and the Claude app under
    its name. `claude agents` lists the sessions, and `claude rm <id>` deletes one once its task's

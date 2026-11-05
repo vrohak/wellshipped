@@ -88,6 +88,9 @@ Skills link to each other, `models/` and `worktrees.md` by relative path, so the
 wherever the plugin is installed. The manifest has no `version`, so every commit counts as a new
 version.
 
+After changing how `worktree.sh add` catches a target up with its remote, run
+`bash worktree-test.sh`, which checks it in scratch repositories.
+
 ## Credits
 
 Some skills started as copies of MIT-licensed skills. They are maintained here and don't follow

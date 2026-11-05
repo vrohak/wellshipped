@@ -3,7 +3,8 @@
 # main checkout, named after its work branch. worktrees.md beside this script says when to use them.
 #
 #   worktree.sh add <work-branch> <target-branch>
-#     Creates the work branch from the target in a new worktree, records the target, copies the
+#     Catches the target up with the remote branch it tracks, naming on stderr the commits it took,
+#     creates the work branch from the target in a new worktree, records the target, copies the
 #     git-ignored files .worktreeinclude names, naming each on stderr as `copied <file>`, prints the
 #     worktree's path, and then runs prune with its output on stderr.
 #   worktree.sh target <work-branch>
@@ -65,12 +66,81 @@ default_branch() {
   fi
 }
 
+# Names the commits in the range $1, the latest first and ten at most. They're indented, so add's
+# callers can't take one for another of its lines, such as `copied <file>`.
+commits() {
+  local count
+  count=$(git -C "$main" rev-list --count "$1")
+  git -C "$main" --no-pager log --format='  %h %s' -10 "$1"
+  [ "$count" -le 10 ] || echo "  and $((count - 10)) more"
+}
+
+# Fast-forwards the branch $1 from $2 to $3, and the files of the checkout $4 that has it checked
+# out, if one does. Merge keeps uncommitted changes there and refuses ones the commits would
+# overwrite, without git's advice to stash them, which sessions mustn't do in another checkout. It
+# runs the checkout's post-merge hook, as a pull there would.
+fast_forward() {
+  if [ -n "$4" ]; then
+    git -C "$4" -c advice.commitBeforeMerge=false merge --ff-only --no-autostash --quiet "$3"
+  else
+    git -C "$main" update-ref -m "worktree.sh add: fast-forward" "refs/heads/$1" "$3" "$2"
+  fi
+}
+
+# Catches the target up with the remote branch it tracks, as worktrees.md describes. It fails
+# rather than going on from a target it knows is behind. The marker counts only in the target's
+# own commit, so commits from the remote can't remove it before they're taken.
+catch_up() {
+  local target=$1 upstream name remote merge head tip checkout err tries=0
+  upstream=$(git -C "$main" for-each-ref --format='%(upstream)' "refs/heads/$target")
+  case $upstream in refs/remotes/?*) ;; *) return 0 ;; esac
+  name=${upstream#refs/remotes/}
+  remote=$(git -C "$main" config "branch.$target.remote")
+  merge=$(git -C "$main" config "branch.$target.merge")
+  # A fetch that would ask for credentials fails rather than waits for an answer no one gives.
+  GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git -C "$main" fetch --quiet --no-write-fetch-head "$remote" "$merge" ||
+    echo "couldn't fetch $name, so $target catches up only with what was fetched before" >&2
+  git -C "$main" rev-parse --quiet --verify "$upstream" >/dev/null || return 0
+  while :; do
+    head=$(git -C "$main" rev-parse "refs/heads/$target")
+    tip=$(git -C "$main" rev-parse "$upstream")
+    [ -n "$(git -C "$main" rev-list -1 "$head..$tip")" ] || return 0
+    [ -z "$(git -C "$main" rev-list -1 "$tip..$head")" ] ||
+      fail "$target and $name have diverged. Only $name has:"$'\n'"$(commits "$head..$tip")"$'\n'"Only $target has:"$'\n'"$(commits "$tip..$head")"
+    ! git -C "$main" cat-file -e "$head:.worktree-no-pull" 2>/dev/null ||
+      fail "$name has new commits, and .worktree-no-pull keeps add from taking them into $target:"$'\n'"$(commits "$head..$tip")"
+    # awk reads all of the list, since leaving early would fail the pipe under pipefail. A worktree
+    # whose folder or .git file was deleted by hand has no files to update, and git -C there would
+    # find the repository around it.
+    checkout=$(git -C "$main" worktree list --porcelain | awk -v branch="branch refs/heads/$target" '
+      /^worktree / { path = substr($0, 10) }
+      $0 == branch && !found { print path; found = 1 }')
+    [ -z "$checkout" ] || [ "$(git -C "$checkout" symbolic-ref -q HEAD 2>/dev/null)" = "refs/heads/$target" ] ||
+      checkout=
+    if err=$(fast_forward "$target" "$head" "$tip" "$checkout" 2>&1); then
+      { echo "$target took $name's new commits:"; commits "$head..$tip"; } >&2
+      return 0
+    fi
+    # Another add, a landing or any git command holding a lock git needs here, or moving the
+    # target, fails a try, and the next try reads the branches again. git names the lock file in
+    # any language. Anything else, such as uncommitted changes the commits would overwrite, fails
+    # add at once.
+    tries=$((tries + 1))
+    if [ "$tries" -gt 20 ] ||
+      { [ "${err#*.lock}" = "$err" ] && [ "$(git -C "$main" rev-parse "refs/heads/$target")" = "$head" ]; }; then
+      fail "couldn't take $name's new commits into $target${checkout:+ in $checkout}:"$'\n'"$(commits "$head..$tip")"$'\n'"$err"
+    fi
+    sleep 0.1
+  done
+}
+
 add() {
   local work=$1 target=$2 worktree="$worktrees/$1" exclude dir tries=0
   case $work in
     '' | -* | *[!a-z0-9-]*) fail "work branch must be lowercase letters, digits and hyphens, got: $work" ;;
   esac
   git -C "$main" rev-parse --verify --quiet "refs/heads/$target" >/dev/null || fail "no local branch $target"
+  catch_up "$target"
 
   # Keeps worktrees and working files out of git in a repo that doesn't ignore them.
   exclude=$(git -C "$main" rev-parse --path-format=absolute --git-path info/exclude)
