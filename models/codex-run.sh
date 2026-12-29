@@ -50,7 +50,7 @@ log=$(mktemp "$tmp/codex-run.XXXXXX")
 # The timeout turns a hung seat into a failure, so the skill falls back to Opus.
 if ! timeout 60m "$codex" exec --ignore-user-config -c 'windows.sandbox="elevated"' \
   --disable apps --disable plugins --disable computer_use --disable browser_use \
-  -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"' -s "$sandbox" --ephemeral \
+  -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' -s "$sandbox" --ephemeral \
   --skip-git-repo-check -C "$workdir" -o "$out" - <"$prompt" >"$log" 2>&1; then
   echo "codex exec failed or timed out; last lines of $log:" >&2
   tail -n 20 "$log" >&2

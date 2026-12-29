@@ -50,9 +50,9 @@ leave, background sessions whose window was closed included.
   verifier, and a big change gets its reviewers once for each of its areas, plus one for how
   they fit together. Expect it to take a large share of a smaller plan's limits.
 - **Optional: the [Codex CLI](https://github.com/openai/codex)**, signed in, for GPT seats. The
-  account needs the model `models/codex-run.sh` sets, and the script needs `timeout` on PATH,
-  which macOS doesn't include. Without Codex, GPT seats run on Opus, and a GPT seat that fails
-  is rerun on Opus.
+  account needs the model `models/codex-run.sh` sets, in a CLI version recent enough to offer
+  it, and the script needs `timeout` on PATH, which macOS doesn't include. Without Codex, GPT
+  seats run on Opus, and a GPT seat that fails is rerun on Opus.
 - **For `spin-up`, which `/ship` uses between phases and `next-issues` uses to start batches:**
   Windows Terminal on Windows, or tmux on Linux with Claude Code running inside it, to open a
   window for the session. Without them, it prints the command that opens the session. Turn on
