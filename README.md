@@ -62,8 +62,7 @@ leave, background sessions whose window was closed included.
 
 ## Install
 
-You need read access to this repo, and git credentials Claude Code can use for it
-(`gh auth setup-git` sets them up). In each repo where you want the skills:
+In each repo where you want the skills:
 
 ```sh
 claude plugin install wellshipped --marketplace vrohak/wellshipped --scope local
