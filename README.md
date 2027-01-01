@@ -1,13 +1,99 @@
 # wellshipped
 
-My Claude Code skills as a plugin. `/start` plans, builds, reviews, verifies and lands a change, and
-most other skills are steps it runs. The rest stand alone. Each of `/start`'s reviews, fix checks
-and verifications starts a new session, so no session's context carries the whole run.
-`models/roles.md` sets which model runs each review, exploration and build seat, and at what
-effort, and `agents/` holds the seat types they run as. `worktrees.md` sets where sessions
-change a repo and keep a task's working files, which branch their work lands on and when a task
-is done, and `worktree.sh` adds and removes each task's worktree and clears what finished tasks
-leave, background sessions whose window was closed included.
+Give Claude Code a task once. You get back a finished change that other agents reviewed and that
+was tried in your running app, with a report of what was proved and what wasn't.
+
+```text
+/start let people rename a saved search
+```
+
+## What a run does
+
+1. **It settles the plan with you.** Claude looks up the facts in your code and asks you only for
+   decisions, at most three at a time, each with a recommended answer. You approve the plan and
+   its acceptance criteria before it writes any code.
+2. **It builds the change** in a git worktree of its own, so you can keep working in yours.
+3. **Agents that didn't write the code review it.** They know what the change is for, but not the
+   decisions behind it. A fresh session judges which findings are real and fixes them, and other
+   agents check the fixes.
+4. **It tries the change in the running app** the way a user would, and checks each acceptance
+   criterion. This works best in a project with end-to-end tests or run instructions.
+   In one that has neither, run `/create-verification-skill` first.
+5. **It reports** what changed, what was proved, what wasn't, and what you still need to decide.
+6. **It lands the change** as one commit, once you approve the permission prompt.
+
+`/start auto <task>` asks nothing until the report. It takes the choices that can be undone, lists
+each one with how to undo it, and leaves the others to you. `/start pr <task>` delivers the report
+as a pull request.
+
+A run starts many Opus subagents and can use a large share of a smaller plan's limits. For a
+one-line fix, plain Claude Code is the better choice.
+
+## What it looks like
+
+An invented example, shortened:
+
+```text
+> /start let people rename a saved search
+
+  Where do people rename it?
+    1. In place, in the sidebar (Recommended)
+    2. In the search's settings
+  What happens when the name is already taken?
+    1. Allow it, since searches have their own ids (Recommended)
+    2. Refuse it with a message
+
+> 1 and 1
+
+  The plan has 4 acceptance criteria. How should the rest of the run go?
+> Autopilot
+
+  ...
+
+  Done. People can rename a saved search in the sidebar.
+
+  Proved in the app    renaming, cancelling with Escape, refusing an empty name,
+                       keeping the new name after a reload
+  Fixed after review   renaming in two tabs at once lost one of the names
+  Not verified         Safari, which isn't installed here
+  Decided for you      names are cut at 80 characters, change MAX_NAME to undo
+  Waiting for you      nothing
+  Lands as             feat(search): people can rename a saved search
+```
+
+## Skills that are useful on their own
+
+| Skill | What you use it for |
+|---|---|
+| `/grilling` | Get questioned about a plan or an idea until nothing in it is assumed |
+| `/interrogate` | Have several agents review a change you already made |
+| `/triage-findings` | Find out which code review findings are real and worth fixing |
+| `/blast-radius` | See what a change could break outside its own diff |
+| `/how` | Have a part of the codebase explained |
+| `/prototype` | Answer a design question with a throwaway build |
+| `/next-issues` | Pick GitHub issues that can run side by side, each in its own session |
+| `/unslop` | Remove the signs of AI writing from a text |
+
+Most of the others are steps `/start` runs.
+
+## Install
+
+In each repo where you want the skills:
+
+```sh
+claude plugin install wellshipped --marketplace vrohak/wellshipped --scope local
+```
+
+`--scope local` turns the plugin on for you in that repo only; `--scope user` turns it on
+everywhere. Call skills by name, such as `/start`. If another command has the same name, use
+`/wellshipped:start`.
+
+Before your first run, add the [ask rules](#requirements) for landing and pushing to your settings.
+Without them, a session lands and pushes without asking you.
+
+Turn on updates once: `/plugin` → Marketplaces → wellshipped → Enable auto-update. Every push
+here is a new version. To update by hand, run `claude plugin marketplace update wellshipped`
+and `claude plugin update wellshipped@wellshipped`, then restart Claude Code.
 
 ## Requirements
 
@@ -60,21 +146,14 @@ leave, background sessions whose window was closed included.
   so a session reaches your phone when it stops on a permission prompt or question. It pushes
   only over Remote Control, which `spin-up` turns on for a session started from one that has it.
 
-## Install
+## How it's put together
 
-In each repo where you want the skills:
-
-```sh
-claude plugin install wellshipped --marketplace vrohak/wellshipped --scope local
-```
-
-`--scope local` turns the plugin on for you in that repo only; `--scope user` turns it on
-everywhere. Call skills by name, such as `/start`. If another command has the same name, use
-`/wellshipped:start`.
-
-Turn on updates once: `/plugin` → Marketplaces → wellshipped → Enable auto-update. Every push
-here is a new version. To update by hand, run `claude plugin marketplace update wellshipped`
-and `claude plugin update wellshipped@wellshipped`, then restart Claude Code.
+Each of `/start`'s reviews, fix checks and verifications starts a new session, so no session's
+context carries the whole run. `models/roles.md` sets which model runs each review, exploration
+and build seat, and at what effort, and `agents/` holds the seat types they run as.
+`worktrees.md` sets where sessions change a repo and keep a task's working files, which branch
+their work lands on and when a task is done. `worktree.sh` adds and removes each task's worktree
+and clears what finished tasks leave, background sessions whose window was closed included.
 
 ## Editing
 
