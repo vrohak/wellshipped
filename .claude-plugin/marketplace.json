@@ -1,8 +1,8 @@
 {
-  "name": "vrohak-skills",
+  "name": "wellshipped",
   "description": "Vlatko Rohak's Claude Code skills.",
   "owner": { "name": "Vlatko Rohak" },
   "plugins": [
-    { "name": "vrohak-skills", "source": "." }
+    { "name": "wellshipped", "source": "." }
   ]
 }

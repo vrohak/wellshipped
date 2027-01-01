@@ -13,7 +13,7 @@ session, starts in a session launched in that repository with [spin-up](skills/s
 which adds the worktree there. A session launches it only when the user asked for that work: the
 new session works its brief as its task and lands it, so it would build and land a change the user
 never asked for, such as one to this plugin, which steers every later session. Other work a
-session finds there goes to the user as a follow-up, as ship does with work outside its task. The
+session finds there goes to the user as a follow-up, as `/start` does with work outside its task. The
 launching session goes on with its own task, and when that task depends on the other work, it
 tells the user so instead of going on as if that work were done.
 

@@ -1,6 +1,6 @@
 ---
 name: report
-description: Present finished work for a reader who skims, as a private HTML page or, when asked, in the chat or as a pull request with screenshots. Decisions waiting come first and nothing is overstated. /ship runs it.
+description: Present finished work for a reader who skims, as a private HTML page or, when asked, in the chat or as a pull request with screenshots. Decisions waiting come first and nothing is overstated. /start runs it.
 disable-model-invocation: true
 ---
 
@@ -39,10 +39,10 @@ what's risky and what they must decide.
 7. **Not worth fixing**: one visible line with the count, such as "10 real findings left unfixed
    on purpose", and every entry collapsed below it, one line each: what goes wrong, then why it
    isn't worth fixing. The reader scans them to check the calls, and can name one to file.
-8. **Next step**, for work ship lands: the commit title it lands as and, in a repo with a remote,
+8. **Next step**, for work `/start` lands: the commit title it lands as and, in a repo with a remote,
    the push after it, each waiting for the user to approve its permission prompt.
 
-Show each item ship can file, in the follow-ups or Left to fix, with what the plan template gives
+Show each item `/start` can file, in the follow-ups or Left to fix, with what the plan template gives
 it: its id, recommendation and outcome. The reader answers, for example, "F3: file".
 
 ## Page
@@ -73,5 +73,5 @@ showing screenshots.
 ## In the terminal
 
 After a page or a PR, give the link; then, as a short list, the Waiting for you items, the
-undecided items to file under Follow-ups and Left to fix and, for work ship lands, the commit
+undecided items to file under Follow-ups and Left to fix and, for work `/start` lands, the commit
 title; then anything the user's or project's instructions say to tell the user in the session.

@@ -40,7 +40,7 @@ where they:
 
 - conflict with the work: `git merge-tree --write-tree <target> <work>` lists conflicts without
   touching the working tree, and `git show <tree>:<file>` shows each one in the tree it wrote;
-- contradict the work or a decision behind it, from a ship plan or this session;
+- contradict the work or a decision behind it, from a `/start` plan or this session;
 - add something the work should also cover, such as a new caller, screen or path where its
   behavior or rule belongs.
 

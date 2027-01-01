@@ -35,7 +35,7 @@ the user picks:
   follow-up to start in that repository with [spin-up](../spin-up/SKILL.md).
   Search for each first (`gh issue list --state all --search "<words>"`); a match gets a comment
   instead of a new issue. Then ask the user which to file, recommending file or leave for each
-  with the reason, and file only those. Under ship, its File section decides which items get
+  with the reason, and file only those. Under `/start`, its File section decides which items get
   filed and when. Create an issue with `gh issue create --title <title> --body-file <file>`,
   adding `--type Bug|Task|Feature` when the repo's owner defines issue types, `--parent <n>`
   when it belongs to a larger issue, `--label` for each existing label whose description fits, and

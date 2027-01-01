@@ -1,6 +1,6 @@
 ---
 name: long-seat
-description: A vrohak-skills seat that waits on long jobs or is sent more work later, such as /ship's verifier. It keeps its prompt cache for an hour, so a wait doesn't make it pay for its whole context again.
+description: A wellshipped seat that waits on long jobs or is sent more work later, such as /start's verifier. It keeps its prompt cache for an hour, so a wait doesn't make it pay for its whole context again.
 tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, WebFetch, WebSearch, ToolSearch
 experimental:
   cacheTtl: 1h

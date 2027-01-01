@@ -1,6 +1,6 @@
 ---
 name: spin-up
-description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /ship does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task, including work in another repository than the session's. Pieces of the current task go to subagents instead.
+description: Start a separate Claude Code session in the background, and open it in a terminal window the user can watch, for a task of its own or to carry on the current task in a fresh context, as /start does between phases. Use when the user asks to spin up, start or open a new session, agent or worktree for a task, including work in another repository than the session's. Pieces of the current task go to subagents instead.
 ---
 
 # Spin up
@@ -33,7 +33,7 @@ for notifications.
    what done looks like, the issue it comes from, the relevant files, and the decisions and
    constraints this conversation settled. For work in [another repository](../../worktrees.md),
    quote the user's request for it, so the new session sees the user asked for that work. Leave
-   out what those instructions already say. To have the session run a skill, such as `/ship`,
+   out what those instructions already say. To have the session run a skill, such as `/start`,
    start the brief with its command.
 4. **Check for conflicts** when other tasks start with this one or already run in the
    repository, as [Conflicts](#conflicts) describes.

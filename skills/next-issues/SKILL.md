@@ -1,13 +1,13 @@
 ---
 name: next-issues
-description: Find the next issues to tackle on a repo's GitHub project board, as batches of one to three Ready issues, one batch for each worktree session the user wants to run in parallel, and start the batches the user picks with /ship. Use when the user asks what to work on next, or for issues to tackle in one or more sessions or worktrees.
+description: Find the next issues to tackle on a repo's GitHub project board, as batches of one to three Ready issues, one batch for each worktree session the user wants to run in parallel, and start the batches the user picks with /start. Use when the user asks what to work on next, or for issues to tackle in one or more sessions or worktrees.
 argument-hint: "[number of worktrees]"
 ---
 
 # Next issues
 
 Offer batches of Ready issues, one for each worktree session the user wants to run, or one when
-they don't say. A batch is one to three issues that one `/ship` run takes on together. Give a
+they don't say. A batch is one to three issues that one `/start` run takes on together. Give a
 recommended set of batches and a few alternative sets, then start the set the user picks.
 
 Find the board and read its README as [issues](../issues/SKILL.md) says. Without a board there is
@@ -53,7 +53,7 @@ main issue.
   issue's change (the same cause, a shared fix, one blocking the other) or in the same part of
   the code, so taking them together costs less than taking them apart. Issues one fix would
   settle together, such as duplicates, always share a batch.
-- **Size:** judge a batch by the change it needs, not by its count. It has to fit one `/ship`
+- **Size:** judge a batch by the change it needs, not by its count. It has to fit one `/start`
   run's plan, review and verification, so a large main issue goes alone. Size wins over every
   rule that would add to a batch.
 - **Conflicts:** no two batches, and no batch and the running work, should conflict as
@@ -76,8 +76,8 @@ main issue.
    - the code it touches, and the work it must land after, if any;
    - anything the user decides, applies or checks themselves: an open question the issues
      leave, a deploy or setting the fix needs, or a check no session here can run;
-   - the mode to start its run in, `auto` or interactive, recommended as ship's
-     [Approve](../ship/PLAN.md#approve) recommends one, with its issues and what the user settles
+   - the mode to start its run in, `auto` or interactive, recommended as `/start`'s
+     [Approve](../start/PLAN.md#approve) recommends one, with its issues and what the user settles
      while picking as the decisions.
 4. Two or three alternative sets, each with a line on what it trades and when it's the better
    pick, such as other main issues, another grouping or other extras.
@@ -89,7 +89,7 @@ Then ask which set to start. The user may pick a set as it is or change it.
 ## Start
 
 Start each picked batch with [spin-up](../spin-up/SKILL.md), under the name offered, with a brief
-that starts with `/ship` and the options picked for it, such as `auto`. The brief gives:
+that starts with `/start` and the options picked for it, such as `auto`. The brief gives:
 
 - each issue with a line on what it needs; the session reads the issue itself;
 - why the issues go together, and their order when one builds on another;
@@ -100,5 +100,5 @@ that starts with `/ship` and the options picked for it, such as `auto`. The brie
   batch must land after.
 
 Before starting a batch with `auto`, which asks nothing until the report, settle the questions
-its issues leave open with the user. `/ship` moves the issues to In progress when it starts
+its issues leave open with the user. `/start` moves the issues to In progress when it starts
 them.

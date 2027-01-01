@@ -1,4 +1,4 @@
-# Closing a ship run
+# Closing a run
 
 What happens after the report: the closing round, landing and pushing, and applying answers. The
 phases, Questions, Reviews and File are in [SKILL.md](SKILL.md).

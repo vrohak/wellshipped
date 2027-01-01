@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. The steps it writes for later verifications go into the project's verification harness. /ship runs it.
+description: Verify a change by every means that fits it, from the project's checks to driving the affected features in the running app, and report with evidence. The steps it writes for later verifications go into the project's verification harness. /start runs it.
 disable-model-invocation: true
 ---
 
@@ -46,7 +46,7 @@ where earlier verifications of the change kept their drives, if any ran, and thi
 
 Run on its own, report the results to the user, judge the issues with the `triage-findings`
 skill and offer to move the proved steps the report names into the harness, as below. Under
-ship, hand the results back to ship, which moves the steps itself.
+`/start`, hand the results back to it: it moves the steps itself.
 
 ## Moving steps into the harness
 

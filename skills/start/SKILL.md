@@ -1,11 +1,11 @@
 ---
-name: ship
+name: start
 description: Take a task end to end. Plan it with the user and build it, review new work in full once and check the fixes, verify, report, file follow-up issues and land the commit. Each review, fix check and verification runs in a session of its own. Asks as decisions come up; `auto` asks nothing until the report. `pr` delivers the report as a pull request once the user approves its permission prompt. `noverify` skips the verification, leaving the project's checks.
 argument-hint: "[auto] [pr] [noverify] [task]"
 disable-model-invocation: true
 ---
 
-# Ship
+# Start
 
 Take a task to a plan, a verified change, a report and a landed commit. The run keeps its state
 in the plan file, `.claude/work/plan.md` in the task's worktree (format:
@@ -15,7 +15,7 @@ Seats follow [roles.md](../../models/roles.md).
 
 ## Arguments
 
-`/ship [auto] [pr] [noverify] [task]`. The options are leading words, in any order; the task
+`/start [auto] [pr] [noverify] [task]`. The options are leading words, in any order; the task
 starts at the first other word, so a task that mentions "pr" sets no option. Options go into the
 plan file and hold for the rest of the run, in every session it runs in. A run that continues
 without them keeps the plan's.
@@ -32,7 +32,7 @@ its permission prompt, as [pr](../pr/SKILL.md) says.
 
 ## Continuing a run
 
-In a task's worktree that has a plan file, ship continues that run. A request that names a
+In a task's worktree that has a plan file, `/start` continues that run. A request that names a
 task's worktree or its work branch means that worktree: enter it with the EnterWorktree tool's
 `path` before anything else. The line spin-up adds to a continuing session's brief is such a
 request, not a task. The run continues:
@@ -43,7 +43,7 @@ request, not a task. The run continues:
 - otherwise at the plan's Phase. A phase that started before goes on from its first step not
   done, as its files and the branch show, such as a fix check's review files.
 
-Anywhere else, the request describes a task, which starts at Plan; without one, ask what to ship.
+Anywhere else, the request describes a task, which starts at Plan; without one, ask what the task is.
 
 ## Questions
 
@@ -89,7 +89,7 @@ declined, so File can offer it.
 
 ## Worktree, branch and checkpoints
 
-Ship works in the task's worktree, entered or added as
+`/start` works in the task's worktree, entered or added as
 [worktrees.md](../../worktrees.md#adding-a-worktree) describes. While the work branch has no
 commits of its own, a session that starts updates the target as step 1 of
 [Land](../commit/LAND.md#land) describes and fast-forwards the work branch to it. Once it has
@@ -183,7 +183,7 @@ Before each full review, fix check and verification, hand the run to a new sessi
    mechanism that Fix found.
 2. Continue the task in a new session as [spin-up](../spin-up/SKILL.md#continuing-a-task)
    describes, named after the task and the phase, such as `fix-invite-expiry-fix-check-2`. The
-   brief is `/vrohak-skills:ship` alone: the new session reads the rest from the plan file and
+   brief is `/wellshipped:start` alone: the new session reads the rest from the plan file and
    the branch.
 3. If the launch fails, say why and run the phase in this session.
 
@@ -266,12 +266,12 @@ in files the diff doesn't touch, and removing a user-facing feature is the user'
 
 ## File
 
-Ship can file the plan's Follow-ups and Left to fix findings, each in the repository it is about,
+`/start` can file the plan's Follow-ups and Left to fix findings, each in the repository it is about,
 as File in [issues](../issues/SKILL.md) describes, where that repository tracks work in GitHub
 issues. The report lists the rest, and nothing is asked or filed for them; one about another
 repository is a follow-up for the user to start there. A run that stops before Implement files
 nothing. Out of scope work and Not worth fixing findings are never offered, but
-ship files one the user names, for example "file the one about the cleanup cron", and adds the
+`/start` files one the user names, for example "file the one about the cleanup cron", and adds the
 issue's link to its line.
 
 Each item gets an id and a recommendation when it is recorded, as the plan template describes.

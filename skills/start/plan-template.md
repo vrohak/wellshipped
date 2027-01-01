@@ -1,11 +1,11 @@
 # Plan file template
 
 The plan file is `.claude/work/plan.md` in the task's worktree, with the task's other
-[working files](../../worktrees.md#working-files). Ship writes it in its [Plan](PLAN.md) phase
+[working files](../../worktrees.md#working-files). `/start` writes it in its [Plan](PLAN.md) phase
 and keeps it current as the run goes on, from one session to the next. Leave a section empty
 rather than deleting it.
 
-Follow-ups and Left to fix hold the items ship can file as issues, each in the repository it is
+Follow-ups and Left to fix hold the items `/start` can file as issues, each in the repository it is
 about, which an item about another repository than the task's names. Each item whose repository
 tracks work in GitHub issues has an id (F1, F2... across both sections) that it keeps, so a new
 item takes the next number; a recommendation, file or leave, with the reason; and once decided,

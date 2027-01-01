@@ -1,17 +1,17 @@
 ---
 name: implement
-description: Build a planned change and check it against the plan. /ship runs it.
+description: Build a planned change and check it against the plan. /start runs it.
 disable-model-invocation: true
 ---
 
 # Implement
 
 Build from the plan file `.claude/work/plan.md` (format:
-[plan-template.md](../ship/plan-template.md)), or from the request in the conversation when
+[plan-template.md](../start/plan-template.md)), or from the request in the conversation when
 there is none. Seats follow [roles.md](../../models/roles.md).
 
 When a decision comes up that the plan doesn't settle, follow the Questions section of
-[ship](../ship/SKILL.md) if ship is running this skill; otherwise ask the user.
+[start](../start/SKILL.md) if `/start` is running this skill; otherwise ask the user.
 
 ## Build
 
