@@ -91,10 +91,11 @@ version.
 After changing how `worktree.sh add` catches a target up with its remote, run
 `bash worktree-test.sh`, which checks it in scratch repositories.
 
-## Credits
+## License and credits
 
-Some skills started as copies of MIT-licensed skills. They are maintained here and don't follow
-upstream. The license texts are in [LICENSES](LICENSES).
+This plugin is under the [MIT license](LICENSE). Some skills started as copies of MIT-licensed
+skills. They are maintained here and don't follow upstream. Their copyright notices are in
+[LICENSES](LICENSES) and must stay with any copy of them.
 
 - arena, blast-radius, create-verification-skill, how, interrogate, maintain-verification-skill
   and unslop come from [pstack](https://github.com/cursor/plugins/tree/main/pstack),
